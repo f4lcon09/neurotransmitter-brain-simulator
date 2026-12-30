@@ -31,6 +31,8 @@ Responde a perguntas com base nos guias e no caderno deste repositório, e nos r
 
 A pergunta e os trechos escolhidos são enviados à Groq: não escreva dados pessoais. A IA pode errar. Ela cita os trechos usados, e a página avisa quando aparece um link que não está no nosso material.
 
+**Memória:** ela lembra as últimas três perguntas enquanto a página está aberta. Nada é guardado sozinho: use "Guardar resposta" ou escreva uma anotação. As anotações ficam em `notes/notes.json`, fora do GitHub, e você pode apagá-las na página. As que combinam com a pergunta são enviadas à Groq, a menos que você desmarque a opção. Elas não valem como fonte.
+
 ### O que a v0 mostra
 As mudanças bruscas de sincronia aparecem perto de onde o [artigo-base](https://doi.org/10.1371/journal.pcbi.1008737) as relata, mesmo com outro mapa de conexões:
 
@@ -54,7 +56,7 @@ Simulates 100 cortical regions, one Jansen-Rit model each, coupled by a real con
 
 3D brain: after `fetch` and `run`, start `python -m brain_executor serve` and open `http://127.0.0.1:8000/brain`. The shape is an average template, not a person's brain.
 
-Optional AI assistant: set `GROQ_API_KEY` ([create a key](https://console.groq.com/keys)) as an environment variable, never in a file here, and run `python -m brain_executor serve` or `python -m brain_executor ask "..." --lang en`. It answers from this repository's guides and the last run. Questions and passages are sent to Groq, so write no personal data; answers can be wrong.
+Optional AI assistant: set `GROQ_API_KEY` ([create a key](https://console.groq.com/keys)) as an environment variable, never in a file here, and run `python -m brain_executor serve` or `python -m brain_executor ask "..." --lang en`. It answers from this repository's guides and the last run. Questions and passages are sent to Groq, so write no personal data; answers can be wrong. It remembers the last three questions while the page is open. Only what you choose is saved, in `notes/notes.json` (ignored by git); matching notes are sent to Groq unless you untick the option, and they never count as a source.
 
 Sharp synchrony transitions appear near those in the [reference paper](https://doi.org/10.1371/journal.pcbi.1008737), despite a different connectome: α onset 0.14 to 0.18 (paper 0.3), α offset 0.7 to 0.8 (0.8), β 0.10 to 0.15 (0.1), r0 0.3 to 0.4 (0.33).
 

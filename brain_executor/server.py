@@ -8,7 +8,7 @@ import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import atlas, surface
+from . import atlas, notes, surface
 from .assistant import ROOT, AssistantError, ask
 from .params import load_scenario
 
@@ -67,6 +67,11 @@ class Handler(BaseHTTPRequestHandler):
                     self.reply(200, region_data())
             except (FileNotFoundError, ValueError, KeyError):
                 self.reply(404, {"error": MISSING})
+        elif name == "notes":
+            try:
+                self.reply(200, {"notes": notes.load()})
+            except notes.NotesError as error:
+                self.reply(500, {"error": str(error)})
         elif name == "status":
             self.reply(200, {"key": bool(os.environ.get("GROQ_API_KEY", "").strip()),
                              "reports": [r for r in REPORTS if (ROOT / "output" / r).exists()]})
@@ -78,21 +83,36 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local():
             return
+        actions = {"/ask": self.ask, "/notes": self.add_note, "/notes/delete": self.delete_note}
         try:
             size = int(self.headers.get("Content-Length", 0))
-            if self.path != "/ask" or not 0 < size <= MAX_BODY or self.headers.get_content_type() != "application/json":
+            if self.path not in actions or not 0 < size <= MAX_BODY or self.headers.get_content_type() != "application/json":
                 raise ValueError
             data = json.loads(self.rfile.read(size))
-            question, lang = data["question"], data.get("lang", "pt")
-            if not isinstance(question, str) or not isinstance(lang, str):
-                raise ValueError
+            answer = actions[self.path](data)
+        except (AssistantError, notes.NotesError) as error:
+            return self.reply(502, {"error": str(error)})
         except (ValueError, KeyError, TypeError, RecursionError):
             self.close_connection = True
             return self.reply(400, {"error": "Pedido inválido. / Invalid request."})
-        try:
-            self.reply(200, ask(question, lang))
-        except AssistantError as error:
-            self.reply(502, {"error": str(error)})
+        self.reply(200, answer)
+
+    @staticmethod
+    def text(*values):
+        if not all(isinstance(v, str) for v in values):
+            raise ValueError
+        return values
+
+    def ask(self, data):
+        question, lang = self.text(data["question"], data.get("lang", "pt"))
+        history = [self.text(q, a) for q, a in data.get("history", [])]
+        return ask(question, lang, history, notes.load() if data.get("use_notes") is True else [])
+
+    def add_note(self, data):
+        return {"notes": notes.add(*self.text(data["text"], data.get("question", "")))}
+
+    def delete_note(self, data):
+        return {"notes": notes.delete(*self.text(data["id"]))}
 
     def log_message(self, *args):
         pass  # questions are not logged

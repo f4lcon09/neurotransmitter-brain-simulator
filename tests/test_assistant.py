@@ -2,9 +2,11 @@ import http.client
 import io
 import json
 import os
+import tempfile
 import threading
 import unittest
 import urllib.error
+from pathlib import Path
 from unittest import mock
 
 from brain_executor import assistant as a
@@ -119,6 +121,21 @@ class TestServer(unittest.TestCase):
         for body, kind in (("{}", "application/json"), ('{"question": "a"}', "text/plain"), ("[1]", "application/json"),
                            ('{"question": 1}', "application/json"), ("[" * 15000, "application/json")):
             self.assertEqual(self.send("POST", "/ask", body, Content_Type=kind)[0], 400)
+
+    def test_notes_through_the_page(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch("brain_executor.notes.PATH", Path(d) / "notes.json"):
+            status, text = self.send("POST", "/notes", '{"text": "minha nota"}', Content_Type="application/json")
+            self.assertEqual(status, 200)
+            self.assertEqual(self.send("POST", "/notes", '{"text": "x"}', Origin="http://example.com", Content_Type="application/json")[0], 403)
+            with mock.patch("brain_executor.server.ask", return_value={}) as asked:
+                for use in ("true", "false"):
+                    self.send("POST", "/ask", '{"question": "q", "history": [["a", "b"]], "use_notes": %s}' % use, Content_Type="application/json")
+            self.assertEqual([len(c[0][3]) for c in asked.call_args_list], [1, 0])
+            self.assertEqual(asked.call_args[0][2], [("a", "b")])
+            self.assertEqual(self.send("POST", "/ask", '{"question": "q", "history": [["a"]]}', Content_Type="application/json")[0], 400)
+            note = json.loads(text)["notes"][0]["id"]
+            self.send("POST", "/notes/delete", json.dumps({"id": note}), Content_Type="application/json")
+            self.assertEqual(json.loads(self.send("GET", "/notes")[1]), {"notes": []})
 
     def test_a_second_server_on_the_same_port_is_refused(self):
         with self.assertRaises(OSError):
