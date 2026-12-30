@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import atlas, report, surface
+from . import atlas, eeg_check, report, surface
 from .params import GROUPS, load_scenario, scenario_names
 from .run import METRICS, regional_results, run_scenarios, run_sweeps
 
@@ -74,8 +74,9 @@ def main():
             results = run_scenarios(names, args.seconds, seeds=args.seeds)
             save(results, args)
             second = [n for n in names if load_scenario(n).group != "reference"]
-            html = report.compare_report([load_scenario(n) for n in names], results,
-                                         run_scenarios(second, args.seconds, seeds=args.seeds, base="rest-experimental"))
+            rebased = run_scenarios(second, args.seconds, seeds=args.seeds, base=eeg_check.BASE)
+            (args.out / eeg_check.FILE).write_text(json.dumps(eeg_check.record(rebased, args.seeds, args.seconds)), encoding="utf-8")
+            html = report.compare_report([load_scenario(n) for n in names], results, rebased)
         else:
             html = report.sweep_report(run_sweeps(duration=args.seconds, seeds=args.seeds))
     except (FileNotFoundError, ValueError) as error:

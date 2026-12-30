@@ -5,14 +5,14 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from . import atlas
-from .measures import regional, summarize
+from .measures import BANDS, regional, summarize
 from .model import delay_steps, normalize_rows, receptor_gain, simulate
 from .params import ISP, NAMES, load_scenario
 
 FS = 200
 MOVIE_FS = 50  # frames per second of simulated time kept for the 3D page
 METRICS = ("peak_hz", "sd_mv", "aperiodic_slope", "integration", "metastability",
-           "pair_locking", "pair_control", "segregation")
+           "pair_locking", "pair_control", "segregation", *BANDS)
 # name -> (swept parameter, values, fixed parameters, transitions reported in the paper)
 SWEEPS = {
     "alpha": ("alpha", np.round(np.arange(0, 1.01, 0.1), 2), {"beta": 0.25}, (0.3, 0.8)),

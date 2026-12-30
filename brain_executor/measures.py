@@ -15,6 +15,18 @@ def peak_frequency(f, power):
     return f[m][power[m].argmax(axis=0)]
 
 
+BANDS = {"delta_pct": (1, 4), "theta_pct": (4, 8), "alpha_pct": (8, 13), "beta_pct": (13, 30), "gamma_pct": (30, 45)}
+
+
+def band_shares(f, power):
+    """Percent of the 1 to 45 Hz power in each band, median over regions.
+
+    Relative power, peaks and background together. The band limits are our choice.
+    """
+    total = power[(f >= 1) & (f < 45)].sum(axis=0)
+    return {name: float(np.median(100 * power[(f >= low) & (f < high)].sum(axis=0) / total)) for name, (low, high) in BANDS.items()}
+
+
 def aperiodic_slope(f, power, peak, low=2, high=40, width=1.5):
     """Log-log slope per region, leaving out the peak and its harmonics.
 
@@ -118,4 +130,4 @@ def summarize(v, fs):
         "pair_locking": locking,
         "pair_control": control,
         "segregation": segregation(ph),
-    }
+    } | band_shares(f, power)

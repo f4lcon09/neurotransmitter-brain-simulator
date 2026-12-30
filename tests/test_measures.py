@@ -13,6 +13,14 @@ class TestMeasures(unittest.TestCase):
         v = np.stack([np.sin(2 * np.pi * h * T) for h in (6, 10)], 1)
         np.testing.assert_allclose(m.peak_frequency(*m.spectrum(v, FS)), [6, 10], atol=0.1)
 
+    def test_band_shares_find_the_band_and_ignore_the_size(self):
+        v = np.stack([np.sin(2 * np.pi * h * T) for h in (2, 10)], 1).sum(1, keepdims=True)
+        shares = m.band_shares(*m.spectrum(v, FS))
+        self.assertAlmostEqual(shares["delta_pct"], 50, delta=0.5)
+        self.assertAlmostEqual(shares["alpha_pct"], 50, delta=0.5)
+        self.assertAlmostEqual(sum(shares.values()), 100, places=6)
+        self.assertAlmostEqual(m.band_shares(*m.spectrum(9 * v, FS))["alpha_pct"], shares["alpha_pct"])
+
     def test_aperiodic_slope_recovers_known_exponent(self):
         f = np.arange(0.05, 100, 0.05)
         power = (f**-2.0 + 0.5 * np.exp(-((f - 8) ** 2) / 0.1))[:, None]

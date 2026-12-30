@@ -19,7 +19,7 @@ from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 
-from . import checks
+from . import checks, eeg_check
 from .params import OPTIONAL, load_scenario, scenario_names
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -143,10 +143,11 @@ def named_scenarios(question, limit=4):
     return found[:limit]
 
 
-def caveats(question, lang="pt"):
+def caveats(question, lang="pt", folder=ROOT / "output"):
     """Warnings of the scenarios named in the question. Shown by us: the model skipped them in real tests."""
-    chosen = [load_scenario(n) for n in named_scenarios(question)]
-    return [f"{getattr(s, 'title_' + lang)}: {getattr(s, 'caveat_' + lang)}" for s in chosen]
+    chosen, verdicts = [load_scenario(n) for n in named_scenarios(question)], eeg_check.saved(folder)
+    return [f"{getattr(s, 'title_' + lang)}: {getattr(s, 'caveat_' + lang)}"
+            + (" " + eeg_check.describe(s.name, verdicts[s.name], lang) if s.name in verdicts else "") for s in chosen]
 
 
 def pick_notes(question, notes, previous=""):
@@ -175,6 +176,9 @@ def simulation_data(question="", folder=ROOT / "output"):
         lines.append(f"Last run, mean over {last['seeds']} seeds of {last['seconds']:g} s: {json.dumps(kept)}")
     except (OSError, ValueError, KeyError, TypeError):
         pass  # no run yet
+    verdicts = eeg_check.saved(folder)
+    lines += [f"EEG direction check of {n}, starting from {eeg_check.BASE}; agreement does not validate a scenario: {eeg_check.describe(n, verdicts[n], 'en')}"
+              for n in chosen if n in verdicts]
     return "\n".join(lines)
 
 

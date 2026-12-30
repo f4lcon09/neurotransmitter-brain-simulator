@@ -19,7 +19,7 @@ summary{min-height:44px;line-height:44px;cursor:pointer}
 <div id="app" hidden>
 <div class="row"><div><label for="scenario" data-t="scenario"></label><select id="scenario"></select></div>
 <div><label for="metric" data-t="metric"></label><select id="metric"></select></div><button id="play"></button></div>
-<p class="note" id="caveat"></p>
+<p class="note" id="caveat"></p><p class="note" id="check"></p>
 <div id="stage"><canvas id="gl" tabindex="0" role="img"></canvas><div id="tip" hidden></div></div>
 <div class="row" id="views"></div>
 <div id="ramp"></div><div class="ends"><span id="lo"></span><span id="hi"></span></div>
@@ -31,7 +31,7 @@ summary{min-height:44px;line-height:44px;cursor:pointer}
 const T={pt:{ask:"Perguntar à IA",title:"Cérebro 3D da simulação",warn:"Simulação educacional. Não é diagnóstico nem conselho médico.",
 template:"A forma é um cérebro médio, não o de uma pessoa. As cores vêm do nosso modelo.",scenario:"Cenário",metric:"O que as cores mostram",
 play:"Tocar",pause:"Pausar",table:"Ver os valores em tabela",help:"Arraste para girar, ou use as setas do teclado. Passe o mouse ou toque numa região para ver o nome e o valor. Cinza-escuro: área sem córtex, onde não há simulação.",
-credit:"Regiões: Schaefer 2018 (CBIG, MIT). Superfície: fsaverage5, feita com o FreeSurfer. Conexões e receptores: Hansen 2022 (CC BY-NC-SA 4.0).",
+check:"Checagem a partir do repouso experimental (as cores partem do cérebro típico). ",credit:"Regiões: Schaefer 2018 (CBIG, MIT). Superfície: fsaverage5, feita com o FreeSurfer. Conexões e receptores: Hansen 2022 (CC BY-NC-SA 4.0).",
 views:{left:"Esquerda",right:"Direita",front:"Frente",back:"Trás",top:"Cima",in:"Aproximar",out:"Afastar"},side:{LH:"esquerdo",RH:"direito"},region:"Região",value:"Valor",
 metrics:{movie:["Sinal ao longo do tempo (mV)","Quatro segundos de uma repetição, 10 vezes mais devagar. Vermelho: acima da média da região. Azul: abaixo. Tudo mudando de cor junto quer dizer que as regiões estão sincronizadas."],
 sd_mv:["Tamanho da oscilação (mV)","Quanto o sinal de cada região varia. A escala cobre só a faixa encontrada, entre todos os cenários: diferenças pequenas podem parecer grandes."],
@@ -42,7 +42,7 @@ nogl:"Este navegador não conseguiu abrir o 3D (WebGL).",fail:"Não consegui car
 en:{ask:"Ask the AI",title:"3D brain of the simulation",warn:"Educational simulation. Not a diagnosis or medical advice.",
 template:"The shape is an average brain, not a person's. The colors come from our model.",scenario:"Scenario",metric:"What the colors show",
 play:"Play",pause:"Pause",table:"See the values in a table",help:"Drag to rotate, or use the arrow keys. Hover over or tap a region for its name and value. Dark gray: no cortex there, so nothing is simulated.",
-credit:"Regions: Schaefer 2018 (CBIG, MIT). Surface: fsaverage5, made with FreeSurfer. Connections and receptors: Hansen 2022 (CC BY-NC-SA 4.0).",
+check:"Check starting from experimental rest (the colors start from the typical brain). ",credit:"Regions: Schaefer 2018 (CBIG, MIT). Surface: fsaverage5, made with FreeSurfer. Connections and receptors: Hansen 2022 (CC BY-NC-SA 4.0).",
 views:{left:"Left",right:"Right",front:"Front",back:"Back",top:"Top",in:"Zoom in",out:"Zoom out"},side:{LH:"left",RH:"right"},region:"Region",value:"Value",
 metrics:{movie:["Signal over time (mV)","Four seconds of one repetition, 10 times slower. Red: above the region's mean. Blue: below. Everything changing color together means the regions are synchronized."],
 sd_mv:["Size of the oscillation (mV)","How much each region's signal varies. The scale covers only the range found across scenarios, so small differences can look large."],
@@ -71,7 +71,7 @@ function texts(){const t=T[lang];document.documentElement.lang=lang==="pt"?"pt-B
 $("lang").textContent=lang==="pt"?"English":"Português";$("lang").lang=lang==="pt"?"en":"pt-BR";$("problem").hidden=!problem;$("problem").textContent=t[problem]||problem;if(!D)return;
 $("scenario").replaceChildren(...Object.entries(D.scenarios).map(([k,s])=>{const o=el("option",s["title_"+lang]);o.value=k;return o}));$("scenario").value=scenario;
 $("metric").replaceChildren(...Object.entries(t.metrics).map(([k,m])=>{const o=el("option",m[0]);o.value=k;return o}));$("metric").value=metric;
-$("play").textContent=playing?t.pause:t.play;$("play").hidden=metric!=="movie";$("caveat").textContent=D.scenarios[scenario]["caveat_"+lang];$("about").textContent=t.metrics[metric][1];
+$("play").textContent=playing?t.pause:t.play;$("play").hidden=metric!=="movie";$("caveat").textContent=D.scenarios[scenario]["caveat_"+lang];const verdict=D.scenarios[scenario]["check_"+lang];$("check").hidden=!verdict;$("check").textContent=verdict?t.check+verdict:"";$("about").textContent=t.metrics[metric][1];
 $("lo").textContent=show(span[0]);$("hi").textContent=show(span[1]);$("ramp").style.background=`linear-gradient(90deg,${colors().map(c=>`rgb(${c})`)})`;$("gl").setAttribute("aria-label",`${t.title}. ${t.metrics[metric][0]}`);
 [...$("views").children].forEach(b=>b.textContent=t.views[b.dataset.v]);table();paint()}
 function start(buffer){const c=$("gl");gl=c.getContext("webgl",{antialias:true});if(!gl){problem="nogl";$("stage").hidden=true;return}

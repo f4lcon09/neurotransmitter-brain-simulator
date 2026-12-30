@@ -8,7 +8,7 @@ import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import atlas, checks, notes, surface
+from . import atlas, checks, eeg_check, notes, surface
 from .assistant import ROOT, AssistantError, ask
 from .params import load_scenario
 
@@ -23,9 +23,12 @@ MAX_BODY = 20_000
 def region_data(folder=ROOT / "output"):
     """Results per region of the last `run`, with names, texts and the receptor map."""
     data = json.loads((folder / "regions.json").read_text(encoding="utf-8"))
+    verdicts = eeg_check.saved(folder)
     for name, values in data["scenarios"].items():
         s = load_scenario(name)
         values.update({k: getattr(s, k) for k in ("title_pt", "title_en", "caveat_pt", "caveat_en")})
+        if name in verdicts:
+            values.update({f"check_{lang}": eeg_check.describe(name, verdicts[name], lang) for lang in ("pt", "en")})
     return data | {"names": surface.region_names(), "a4b2": atlas.a4b2_z().round(3).tolist()}
 
 

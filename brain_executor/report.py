@@ -4,6 +4,7 @@ from html import escape
 
 import numpy as np
 
+from . import eeg_check
 from .run import METRICS, SWEEPS
 
 HEAD = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
@@ -46,11 +47,18 @@ METRIC_TEXT = {
     "pair_locking": ("Travamento por pares (0 a 1)**", "Pairwise locking (0 to 1)**"),
     "pair_control": ("Travamento por pares, controle**", "Pairwise locking, control**"),
     "segregation": ("Segregação, 2 grupos", "Segregation, 2 groups"),
+    "delta_pct": ("Delta, 1 a 4 Hz (% da potência)***", "Delta, 1 to 4 Hz (% of power)***"),
+    "theta_pct": ("Teta, 4 a 8 Hz (%)***", "Theta, 4 to 8 Hz (%)***"),
+    "alpha_pct": ("Alfa, 8 a 13 Hz (%)***", "Alpha, 8 to 13 Hz (%)***"),
+    "beta_pct": ("Beta, 13 a 30 Hz (%)***", "Beta, 13 to 30 Hz (%)***"),
+    "gamma_pct": ("Gama, 30 a 45 Hz (%)***", "Gamma, 30 to 45 Hz (%)***"),
 }
 SLOPE_NOTE = """<p>* Serve só para comparar simulações. Não prova equilíbrio entre excitação e inibição.</p>
 <p lang="en">* For comparing simulations only. It does not prove excitation/inhibition balance.</p>
 <p>** Mede se cada par de regiões mantém a mesma diferença de fase, mesmo quando as fases se cancelam e a integração fica baixa. O controle desloca cada região no tempo: só o que passa dele sugere ligação. Com ritmos muito regulares o controle também sobe, e uma diferença pequena não prova independência.</p>
-<p lang="en">** Whether each pair of regions keeps the same phase difference, even when phases cancel out and integration is low. The control shifts each region in time: only the excess over it suggests a link. With very regular rhythms the control rises too, and a small excess does not prove independence.</p>"""
+<p lang="en">** Whether each pair of regions keeps the same phase difference, even when phases cancel out and integration is low. The control shifts each region in time: only the excess over it suggests a link. With very regular rhythms the control rises too, and a small excess does not prove independence.</p>
+<p>*** Fatia da potência entre 1 e 45 Hz que cai em cada banda. Os limites das bandas são escolha nossa.</p>
+<p lang="en">*** Share of the 1 to 45 Hz power in each band. The band limits are our choice.</p>"""
 
 
 def both(pt, en):
@@ -147,6 +155,26 @@ def changed(runs, reference):
     return out
 
 
+def eeg_section(scenarios, rebased):
+    """Does each condition move the rhythms as published EEG studies describe?"""
+    values = lambda n: {m: [r[m] for r in rebased[n]] for m in eeg_check.METRICS}
+    limit = eeg_check.SMALLEST
+    h = ["<h2>As condições batem com os estudos de EEG?</h2>", '<p lang="en">Do the conditions match EEG studies?</p>',
+         both("Compara só a direção, a partir do repouso experimental. Concordar não valida um cenário: o tamanho da mudança é suposição nossa, e o mesmo mecanismo pode combinar com várias condições. Discordar mostra que esse mecanismo sozinho não produz, neste modelo, o padrão publicado. Os estudos descrevem médias de grupos, medidas no couro cabeludo; nada aqui serve para avaliar uma pessoa.",
+              "Compares direction only, starting from experimental rest. Agreement does not validate a scenario: the size of the change is our assumption, and one mechanism can match several conditions. Disagreement shows that this mechanism alone does not produce the published pattern in this model. The studies describe group averages measured on the scalp; nothing here can assess a person."),
+         both(f"Uma mudança só conta se todas as repetições se separam e se ela passa de {limit['peak_hz']:g} Hz no ritmo ou {limit['alpha_pct']:g} ponto percentual na banda. Esses limites são escolha nossa.".replace("0.2", "0,2"),
+              f"A change counts only if all repetitions separate and it is at least {limit['peak_hz']:g} Hz in rhythm or {limit['alpha_pct']:g} percentage point in a band. These limits are our choice.")]
+    for s in scenarios:
+        if s.name not in eeg_check.EXPECTED or s.name not in rebased:
+            continue
+        entry = eeg_check.EXPECTED[s.name]
+        v = eeg_check.verdict(s.name, values(s.name), values(eeg_check.BASE))
+        links = " · ".join(f'<a href="{escape(u)}">{escape(u.removeprefix("https://doi.org/"))}</a>' for u in entry["sources"])
+        h += [f"<h3>{escape(s.title_pt)}</h3>", both(*(eeg_check.describe(s.name, v, lang) for lang in ("pt", "en")))]
+        h += [f"<p>{links} ({escape(READ_TEXT[entry['read']])})</p>"] if links else []
+    return h
+
+
 def compare_report(scenarios, results, rebased):
     """Every scenario against the typical one and, with the same change, against the experimental one."""
     def rows(source, reference):
@@ -167,6 +195,7 @@ def compare_report(scenarios, results, rebased):
               "The size of every change is our assumption. Scenarios with the same mechanism give the same result: the model does not tell one condition from another."),
          "<h2>A partir do cérebro típico</h2>", '<p lang="en">Starting from the typical brain</p>', table(header, rows(results, results["typical"])),
          "<h2>A mesma mudança a partir do repouso experimental</h2>", '<p lang="en">The same change starting from experimental rest</p>', table(header, rows(rebased, rebased["rest-experimental"])),
+         *eeg_section(scenarios, rebased),
          "<h2>De onde vem cada cenário</h2>", '<p lang="en">Where each scenario comes from</p>']
     for s in scenarios:
         links = " · ".join(f'<a href="{escape(u)}">{escape(u.removeprefix("https://doi.org/"))}</a>' for u in s.sources) or "sem fonte própria / no source of its own"

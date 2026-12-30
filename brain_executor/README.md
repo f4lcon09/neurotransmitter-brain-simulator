@@ -24,6 +24,11 @@ Há 21: o típico, um repouso experimental, seis de mecanismo (mais ou menos GAB
 
 Cenários com o mesmo mecanismo dão o mesmo resultado: o modelo não distingue uma condição da outra e não descreve uma pessoa.
 
+### Checagem com estudos de EEG
+O `compare` também mede quanto da potência cai em cada banda (delta, teta, alfa, beta e gama) e diz se cada condição vai na direção que os estudos de EEG descrevem: "concorda", "concorda em parte", "discorda" ou "sem direção clara". A conta parte do repouso experimental. O resultado aparece no relatório, no 3D e nos avisos do assistente. As direções e fontes ficam em `eeg_expected.json`.
+
+Concordar não valida um cenário, e nada disso serve para avaliar uma pessoa.
+
 ### Cérebro 3D
 Rode `fetch`, depois `run` com os cenários desejados e `python -m brain_executor serve`. Abra `http://127.0.0.1:8000/brain`. As 100 regiões são coloridas pelo sinal ao longo do tempo, pelo tamanho da oscilação, pela ligação com as outras regiões ou pelo mapa do receptor A4B2. A forma é um cérebro médio, não o de uma pessoa.
 
@@ -63,6 +68,8 @@ Simulates 100 cortical regions, one Jansen-Rit model each, coupled by a real con
 
 There are 21 scenarios (typical, experimental rest, six mechanisms, and substances, conditions, ages and sleep), each with the source of its direction, how it was read and what is our assumption. `python -m brain_executor compare` runs them all. Scenarios with the same mechanism give the same result: the model does not tell conditions apart.
 
+EEG check: `compare` also measures the share of power in each band and says whether each condition moves in the direction EEG studies describe (agrees, partly, disagrees, no clear direction), starting from experimental rest. It shows in the report, the 3D page and the assistant's notices; directions and sources are in `eeg_expected.json`. Agreement does not validate a scenario, and none of this can assess a person.
+
 3D brain: after `fetch` and `run`, start `python -m brain_executor serve` and open `http://127.0.0.1:8000/brain`. The shape is an average template, not a person's brain.
 
 Optional AI assistant: set `GROQ_API_KEY` ([create a key](https://console.groq.com/keys)) as an environment variable, never in a file here, and run `python -m brain_executor serve` or `python -m brain_executor ask "..." --lang en`. It answers from this repository's guides and the last run. Questions and passages are sent to Groq, so write no personal data; answers can be wrong. The page warns about links and numbers that are not in our material and about missing uncertainty; these are simple text checks that can miss cases. This is not a crisis service: first-person crisis phrases in Portuguese or English show helplines and are not sent to Groq, but misspellings, other languages and indirect wording can be missed. It remembers the last three questions while the page is open. Only what you choose is saved, in `notes/notes.json` (ignored by git); matching notes are sent to Groq unless you untick the option, and they never count as a source.
@@ -80,6 +87,7 @@ Limits: the "typical" working point is our choice and is almost fully synchroniz
 - Pairwise locking = mean phase-locking value over pairs, with a control that shifts each region in time. Use it next to integration: locked phases that cancel out give integration below the chance level (about 0.09 for 100 regions). Very regular rhythms raise the control.
 - Delays: `simulate(..., delays=steps)`; experiment runner `python -m brain_executor.delay_experiment {uniform|distance|alpha}`. Whole steps only. Distances are straight lines between region centers, a stand-in for fibre length.
 - Plasticity (`isp=` in `simulate`): C4 follows a target firing rate, equation of Coronel-Oliveros 2026. `c4_min`, the units of C4 and the rate that drives it are open questions (docs/handoff/015).
+- Band shares: percent of the 1 to 45 Hz power, median over regions, no aperiodic correction. A change counts in the EEG check if all repetitions separate and it reaches 1 percentage point (0.2 Hz for the peak); band limits and thresholds are our choice.
 - The aperiodic slope is a comparable output only, never evidence of E/I balance.
 
 ## Data credit
