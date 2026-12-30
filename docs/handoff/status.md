@@ -39,3 +39,5 @@
 - 2026-12-30 13:48 (Claude Code): assistant memory: last three turns while the page is open, plus notes saved only by a click in `notes/` (ignored by git). 48 tests pass. Details: `011-assistant-memory.md`.
 
 - 2026-12-30 13:52 (Claude Code): applied the ten rule suggestions of 008 and moved what could be checked into code (`checks.py`): numbers, links, missing uncertainty, own health, crisis help. 54 tests pass; five real questions read. One request for the chat Claude: `012-assistant-rules.md`. The requests in 009 are still open.
+
+- 2026-12-30 14:02 (Claude Code): real vs shuffled distances and velocity 6 to 10 m/s. Alpha 0.65 synchronizes again at 10 m/s; alpha 0.7 is stable but almost uncoupled. No new typical point; scenarios unchanged. Notes with crisis phrases are never sent to Groq (gap found after a question from Vinicios). 55 tests pass. One request: `013-real-vs-shuffled-distances.md`; 009 and 012 still open.
