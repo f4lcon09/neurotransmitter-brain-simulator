@@ -403,4 +403,4 @@ Origem: `docs/handoff/015-answer.md` e `016-answer.md`. Nível de leitura entre 
 - Consequência para o executor: autismo, bipolar e borderline só podem falhar numa checagem se o executor medir **potência relativa por banda**.
 
 ### O que ainda precisa de leitura ou de pessoa
-- Du 2023 em texto completo (tamanhos por região); Davis 2025: valores por região (não vêm no artigo); Moran, Adams, Shaw, Su, Hamburg em texto completo.
+- Du 2023 é de acesso fechado e sem cópia aberta (conferido no OpenAlex): fica **só no nível de resumo**; para região e idade use o Thomson 2024 (aberto, lido por inteiro). Davis 2025: valores por região (não vêm no artigo); Moran, Adams, Shaw, Su, Hamburg em texto completo.

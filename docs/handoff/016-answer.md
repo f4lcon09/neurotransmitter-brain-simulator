@@ -69,6 +69,6 @@ Read depth: abstract or snippet unless stated. The directions are group averages
 ## Sources
 Coronel-Oliveros 2026 and Thomson 2024 and Davis 2025 via PubMed Central (the PubMed tool); others as linked, at the depth stated.
 
-## Needs a human (listed in the 2026-12-30 follow-up)
-- Du 2023 full text (Nature, not reachable by my tools): needed for per-region sizes of GABA and glutamate. Open it in your browser and paste or attach the results section and Fig. 4.
-- Davis 2025 per-region mGlu5 values (the paper gives one averaged value; supplement not seen).
+## Access limits (updated)
+- Du 2023 is closed access (OpenAlex: no open copy anywhere; the user has no institutional access and will not buy it). It stays at **abstract level**. Use Thomson 2024 (open, full text read) for region and age detail instead; Du 2023 is cited only for the abstract's regional statements, marked as such.
+- Davis 2025 per-region mGlu5 values are not in the paper; the supplement was not seen.

@@ -400,4 +400,4 @@ Source: `docs/handoff/015-answer.md` and `016-answer.md`. Read depth in parenthe
 - Consequence for the executor: autism, bipolar and borderline can fail a check only if the executor measures **relative band power**.
 
 ### Still needing reading or a person
-- Du 2023 full text (per-region sizes); Davis 2025 per-region values (not in the paper); full text of Moran, Adams, Shaw, Su, Hamburg.
+- Du 2023 is closed access with no open copy (checked in OpenAlex): it stays at **abstract level**; use Thomson 2024 (open, read in full) for region and age. Davis 2025 per-region values (not in the paper); full text of Moran, Adams, Shaw, Su, Hamburg.
