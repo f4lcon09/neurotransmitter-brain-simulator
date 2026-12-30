@@ -36,3 +36,18 @@ No study found that answers whether a synchrony-based working point is meaningfu
 
 ## Conclusion (one of the three you asked for)
 **A different measure to use**, plus "no usable value found" for the Kuramoto target: define the typical point by metastability plus intermediate synchrony plus a spectral peak in alpha, and test delays. No numeric range is supported by what I read.
+
+## Addendum (Q4 and Q5): the 2026 multi-frequency model, read in passages
+Source: [10.1371/journal.pcbi.1013463](https://doi.org/10.1371/journal.pcbi.1013463), open text via PubMed Central, passages (full details in `en/00-research-notebook.md`, Round 8 addendum).
+
+- It adds **inhibitory synaptic plasticity (ISP)**: one extra equation moves C4 so each region's pyramidal firing rate tracks a target rho (time constant tau). Authors' aim: avoid over-saturation of the sigmoid.
+- **rho moves the rhythm at fixed coupling** (K = 0.5 in their fig 4D): low rho gives delta-theta, intermediate alpha, high beta-gamma. rho is a rate target, not a frequency.
+- Q5 answer: in that family a working point is chosen by fitting (K, rho) to EEG band connectivity and power spectrum (and fMRI FC for sleep), not by a Kuramoto value. Values found: wake K = 1.44, rho = 2.56 Hz; N3 K = 0.52, rho = 2.1 Hz, on a different parameter set (AAL 90, two subpopulations, other A, B, a, b) than your v0. Do not transfer them.
+- The authors list homogeneous excitability as a limitation and propose receptor-map-based region-specific modulation: the direction of this project.
+- **Code:** GitHub carlosmig/EEG-Dementias, folder "JR ReDLat + Sleep", Zenodo 10.5281/zenodo.18841259. I could not open either. **License unknown**: check the LICENSE file on your side before reading or reusing anything; keep writing from the equations, as in v0.
+- Not found: where the 2026 twins paper (Herzog) released its code.
+
+### My reading for the decision (not a finding)
+- Delays (Williams 2023, Siebenhühner 2025, abstracts) address the 5 Hz versus alpha issue; they do not address synchrony saturation.
+- ISP targets a related saturation problem and gives one knob (rho) that separates rhythms at the same coupling, which would also make scenarios easier to tell apart. Smallest test: add the ISP equation to the existing single-rhythm v0 first, and look at the integration index, the peak and the effect of +-20% alpha/beta. Only if that is not enough, consider the two-subpopulation model (more parameters, other parameter set, AAL 90 fitting).
+- The two changes are separable. Decision belongs to you and Vinicios.
