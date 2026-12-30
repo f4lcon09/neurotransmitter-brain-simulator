@@ -144,3 +144,7 @@ Limites:
 - As faixas em Hz de alfa, teta e delta ainda precisam de fonte.
 - As analogias são minhas; não as cite.
 - Eu não sou um leitor leigo: marque onde travar.
+
+## Atualização da Rodada 11 (2026-12-30): potência absoluta ou relativa?
+
+Ao ler estudos de EEG, repare se a potência é **absoluta** (quanta energia há em cada banda) ou **relativa** (que fatia do total cada banda ocupa). Elas podem dizer coisas diferentes: no bipolar, por exemplo, a maioria dos estudos mede potência absoluta e vê aumento em várias bandas ao mesmo tempo ([Su 2024](https://doi.org/10.3389/fnins.2024.1424666)); isso não diz qual fatia sobe. Na infância, a potência total cai com a idade e o pico alfa fica mais rápido. E o modelo não tem o "fundo" 1/f do EEG real, então as fatias dele não são a mesma medida das de pessoas.

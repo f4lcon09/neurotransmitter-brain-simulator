@@ -401,3 +401,16 @@ Source: `docs/handoff/015-answer.md` and `016-answer.md`. Read depth in parenthe
 
 ### Still needing reading or a person
 - Du 2023 is closed access with no open copy (checked in OpenAlex): it stays at **abstract level**; use Thomson 2024 (open, read in full) for region and age. Davis 2025 per-region values (not in the paper); full text of Moran, Adams, Shaw, Su, Hamburg.
+
+## Round 11 (2026-12-30): EEG direction by age, sleep and nicotine
+
+Source: `docs/handoff/019-answer.md`. Read depth on each item; almost all abstract or snippets.
+
+**Summary:** (1) the 2026 ISP paper says only, in a sentence about a figure, that simulated N3 shows high-amplitude slow oscillations, and it reports **lower** connectivity in N3, not phase synchrony; (2) childhood: slower alpha peak and more relative delta and theta; (3) bipolar: most studies measure **absolute** power, so relative shares have no direction; (4) no numbers for band shares in healthy adults found; (5) nicotine: less delta and theta, more beta and a **faster** alpha peak.
+
+- **N3 sleep (ISP 2026, full text):** no amplitude number in the text; it speaks of "high amplitude slow oscillations" (Fig. 9D, figure not seen). fMRI and EEG-envelope connectivity fall in N3 (K = 0.52 against 1.44 in wake). No phase-synchrony measure. Our model with low rho **locks** the network (R 0.93 to 0.98), the opposite of what the paper fits. Hypothesis; mark as a limit.
+- **N3 in people:** 0.5 to 2 Hz waves, peak-to-peak above 75 µV, frontal, in at least 20% of a 30 s epoch ([Ishii 2024](https://doi.org/10.3389/frsle.2024.1322995), abstract and snippets). The microvolt limit does not apply to the model.
+- **Childhood and adolescence:** alpha peak rises with age and relative density moves to higher frequencies, with a general fall in power, mostly delta and theta ([Miskovic 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4554821), abstract); after separating the aperiodic signal, peak frequency rises, not power ([Cellier 2021](https://doi.org/10.1016/j.dcn.2021.100969), 96 people aged 3 to 24, abstract); in MEG at 9 to 17 years, in males delta and theta fall and beta and gamma rise ([Cerebral Cortex 2022](https://doi.org/10.1093/cercor/bhac023), abstract).
+- **Bipolar ([Su 2024](https://doi.org/10.3389/fnins.2024.1424666), Table 4 read):** 10 studies, mean quality 5.6 of 9; power mostly **absolute**; alpha down in 4, up in 4, not significant in 2. No clear direction for relative shares.
+- **Healthy adults at rest:** only source-level normative maps without numbers ([Scientific Reports 2023](https://doi.org/10.1038/s41598-023-39700-7), 17 people, eyes closed, bands 1-4, 4-8, 8-13, 13-30, 30-47.5 Hz). No source with a table to say how far 95% alpha is from real people.
+- **Acute nicotine:** less delta and theta, more beta and a higher dominant alpha frequency ([PMC2788071](https://pmc.ncbi.nlm.nih.gov/articles/PMC2788071), abstract); deprivation studies disagree on which bands change ([Foulds 2015](https://pubmed.ncbi.nlm.nih.gov/25491928/)). The model scenario lowers the alpha peak, the opposite. Acetylcholine: not searched.

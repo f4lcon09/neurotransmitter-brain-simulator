@@ -144,3 +144,7 @@ Limits:
 - The Hz ranges for alpha, theta and delta still need a source.
 - The analogies are mine; do not cite them.
 - I am not a lay reader: mark where you get stuck.
+
+## Round 11 update (2026-12-30): absolute or relative power?
+
+When reading EEG studies, check whether power is **absolute** (how much energy each band has) or **relative** (what share of the total each band takes). They can tell different stories: in bipolar disorder, for example, most studies measure absolute power and see increases in several bands at once ([Su 2024](https://doi.org/10.3389/fnins.2024.1424666)); that does not say which share rises. In childhood, total power falls with age and the alpha peak gets faster. And the model has no 1/f background like real EEG, so its shares are not the same measure as those of people.
