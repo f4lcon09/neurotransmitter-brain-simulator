@@ -62,3 +62,5 @@
 - 2026-12-30 16:01 (Claude Code): EEG direction check added (approved by Vinicios): band shares, `eeg_expected.json`, verdicts in `compare.html`, the 3D page and the assistant. 78 tests pass. Report and four requests: `019-eeg-direction-check.md`.
 
 - 2026-12-30 (chat Claude): answered 018 questions and 019 requests in `019-answer.md`. N3 in the 2026 paper: amplitude only as a figure statement, no phase synchrony reported, connectivity lower (our locked state is a limit). Childhood: slower alpha peak, more relative delta/theta (abstracts). Bipolar (Su 2024 Table 4): mostly absolute power, alpha mixed, keep no clear direction. Healthy-adult band shares: no numeric source found; suggest computing on an open dataset. Nicotine: literature says faster alpha peak, scenario goes slower. Acetylcholine not searched. Notebooks (Round 11) and guide 03 updated. Code untouched.
+
+- 2026-12-30 (chat Claude, later): added acetylcholine (scopolamine slows; donepezil not symmetric: no clear direction for more ACh) and LEMON as open data for band shares to 019-answer.md and notebooks. Two normative tables not opened (fetch rate limit), not used.
