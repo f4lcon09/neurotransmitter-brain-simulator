@@ -67,3 +67,40 @@ class TestModel(unittest.TestCase):
         np.testing.assert_array_equal(receptor_gain(0.5, 0, z), [0.5] * 3)
         np.testing.assert_allclose(receptor_gain(0.5, 0.1, z), [0.45, 0.5, 0.6])
         self.assertEqual(receptor_gain(0.5, 5, z)[0], 0)
+
+
+ISP = dict(rho=2.5, tau=2.0, bound=1.0, c4_min=3.375)
+
+
+class TestISP(unittest.TestCase):
+    def test_isp_off_is_bit_identical_to_v0(self):
+        # SHA-256 of the output of the v0 model (commit 1d2bfa1, before ISP existed), same inputs.
+        import hashlib
+        w = normalize_rows(RING)
+        out = simulate(values(alpha=np.array([[0.2], [0.7]])), w, 3, 1, seed=3)
+        self.assertEqual(hashlib.sha256(out.tobytes()).hexdigest(),
+                         "d1a722961ddfca37e78b96db64714f6eb39f883b55d14378a78c514ccc188d3a")
+        np.testing.assert_array_equal(out, simulate(values(alpha=np.array([[0.2], [0.7]])), w, 3, 1, seed=3, isp=None))
+
+    def test_isp_update_follows_the_equation(self):
+        # One step from rest: x = 0, so zeta_inh = S(0), zeta_pyr = S(0) with the sigmoid of the model.
+        v = values(alpha=0.0, beta=0.0)
+        info = {}
+        simulate(v, np.zeros((2, 2)), 0.002, 0, dt=1e-3, fs=1000, noise=False, isp=ISP, info=info)
+        s0 = 5 / (1 + np.exp(0.56 * 6))
+        expect = 33.75 + 1e-3 / 2 * s0 * (s0 - 2.5) * (33.75 - 3.375) / 135
+        self.assertAlmostEqual(info["c4_trace"][1, 0], expect, places=12)
+
+    def test_isp_stays_bounded_and_counts_clips(self):
+        w = normalize_rows(RING)
+        info = {}
+        out = simulate(values(), w, 4, 1, seed=1, isp=ISP | {"rho": 0.01, "tau": 0.01}, info=info)
+        self.assertTrue(np.isfinite(out).all())
+        self.assertGreaterEqual(info["c4_trace"].min(), 3.375)
+        self.assertEqual(info["clips"].shape, (1,))
+
+    def test_isp_with_huge_tau_stays_close_to_v0(self):
+        w = normalize_rows(RING)
+        a = simulate(values(), w, 2, 1, seed=2)
+        b = simulate(values(), w, 2, 1, seed=2, isp=ISP | {"tau": 1e9})
+        self.assertLess(np.abs(a - b).max(), 1e-3)

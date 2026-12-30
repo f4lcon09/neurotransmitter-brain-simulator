@@ -1,0 +1,22 @@
+{
+  "rho": {
+    "value": 2.5, "low": 1.0, "high": 4.0, "label": "passages",
+    "source": "https://doi.org/10.1371/journal.pcbi.1013463",
+    "note": "Section 4.4; paper default 2.5 s^-1, same unit as zeta_max. Explored 1 to 4 in the main simulations (2 to 3 for the sleep fit). The paper uses a different parameter set (two subpopulations, A 3.9, B 26.4, a 120, b 60) than v0."
+  },
+  "tau": {
+    "value": 2.0, "low": 0.01, "high": 50.0, "label": "passages",
+    "source": "https://doi.org/10.1371/journal.pcbi.1013463",
+    "note": "Section 4.4; paper default 2 s, explored 0.01 to 50 s (log scale). Seconds."
+  },
+  "isp_bound": {
+    "value": 1.0, "low": 1.0, "high": 1.0, "label": "passages",
+    "source": "https://doi.org/10.1371/journal.pcbi.1013463",
+    "note": "Paper's bounding exponent (beta_b). Not the model's beta (inhibition scaling)."
+  },
+  "c4_min": {
+    "value": 3.375, "low": 0.0, "high": 33.75, "label": "hypothesis",
+    "source": "Not stated in the text read; our choice: 0.1 * C4 initial (3.375), i.e. 0.025 * C. Range is anything from 0 to the initial value.",
+    "note": "HYPOTHESIS. Lower bound of C4 in the same units as C4 (33.75 initial = 0.25 C, as in the paper)."
+  }
+}
