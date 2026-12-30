@@ -32,6 +32,8 @@ def main():
         p.add_argument("--seconds", type=float, default=60, help="sinal guardado / signal kept (>= 20)")
         p.add_argument("--seeds", type=int, default=3)
         p.add_argument("--out", type=Path, default=Path("output"))
+    d = sub.add_parser("site", help="monta a demo pública em output/site / builds the public demo")
+    d.add_argument("--out", type=Path, default=Path("output"))
     q = sub.add_parser("ask", help="pergunta à IA (Groq) / asks the AI (Groq)")
     q.add_argument("question")
     q.add_argument("--lang", choices=("pt", "en"), default="pt")
@@ -51,6 +53,13 @@ def main():
         except AssistantError as error:
             parser.error(str(error))
         print(r["answer"], *r["notices"], *r["sources"], sep="\n")
+        return
+    if args.command == "site":
+        from .site_build import build
+        try:
+            print(f"Demo pronta / demo ready: {build(args.out)}")
+        except (FileNotFoundError, ValueError) as error:
+            parser.error(str(error))
         return
     if args.command == "fetch":
         new = atlas.fetch() + (['centroids.csv'] if atlas.fetch_centroids() else []) + surface.fetch()
@@ -76,6 +85,7 @@ def main():
             second = [n for n in names if load_scenario(n).group != "reference"]
             rebased = run_scenarios(second, args.seconds, seeds=args.seeds, base=eeg_check.BASE)
             (args.out / eeg_check.FILE).write_text(json.dumps(eeg_check.record(rebased, args.seeds, args.seconds)), encoding="utf-8")
+            (args.out / "rest_regions.json").write_text(json.dumps(regional_results(rebased)), encoding="utf-8")
             html = report.compare_report([load_scenario(n) for n in names], results, rebased)
         else:
             html = report.sweep_report(run_sweeps(duration=args.seconds, seeds=args.seeds))

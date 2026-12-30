@@ -32,6 +32,9 @@ Concordar não valida um cenário, e nada disso serve para avaliar uma pessoa.
 ### Cérebro 3D
 Rode `fetch`, depois `run` com os cenários desejados e `python -m brain_executor serve`. Abra `http://127.0.0.1:8000/brain`. As 100 regiões são coloridas pelo sinal ao longo do tempo, pelo tamanho da oscilação, pela ligação com as outras regiões ou pelo mapa do receptor A4B2. A forma é um cérebro médio, não o de uma pessoa.
 
+### Demo pública (em construção)
+`compare` e depois `python -m brain_executor site` montam as páginas em `output/site`, sem IA e com os resultados já calculados. Para ver: `python -m http.server 8140 -d output/site` e abra `http://127.0.0.1:8140`. Nada foi publicado. No cérebro dá para tocar numa região, ver as cinco conexões mais fortes dela, destacar uma rede, abrir ao meio, girar e aproximar.
+
 ### Assistente de IA (opcional)
 Responde a perguntas com base nos guias e no caderno deste repositório, e nos resultados da última simulação. Usa a Groq e não precisa de nada além do Python.
 
@@ -71,6 +74,8 @@ There are 21 scenarios (typical, experimental rest, six mechanisms, and substanc
 EEG check: `compare` also measures the share of power in each band and says whether each condition moves in the direction EEG studies describe (agrees, partly, disagrees, no clear direction), starting from experimental rest. It shows in the report, the 3D page and the assistant's notices; directions and sources are in `eeg_expected.json`. Agreement does not validate a scenario, and none of this can assess a person.
 
 3D brain: after `fetch` and `run`, start `python -m brain_executor serve` and open `http://127.0.0.1:8000/brain`. The shape is an average template, not a person's brain.
+
+Public demo (in progress, not published): run `compare`, then `python -m brain_executor site`, which writes static pages to `output/site`; view them with `python -m http.server 8140 -d output/site`.
 
 Optional AI assistant: set `GROQ_API_KEY` ([create a key](https://console.groq.com/keys)) as an environment variable, never in a file here, and run `python -m brain_executor serve` or `python -m brain_executor ask "..." --lang en`. It answers from this repository's guides and the last run. Questions and passages are sent to Groq, so write no personal data; answers can be wrong. The page warns about links and numbers that are not in our material and about missing uncertainty; these are simple text checks that can miss cases. This is not a crisis service: first-person crisis phrases in Portuguese or English show helplines and are not sent to Groq, but misspellings, other languages and indirect wording can be missed. It remembers the last three questions while the page is open. Only what you choose is saved, in `notes/notes.json` (ignored by git); matching notes are sent to Groq unless you untick the option, and they never count as a source.
 

@@ -159,7 +159,7 @@ def eeg_section(scenarios, rebased):
     """Does each condition move the rhythms as published EEG studies describe?"""
     values = lambda n: {m: [r[m] for r in rebased[n]] for m in eeg_check.METRICS}
     limit = eeg_check.SMALLEST
-    h = ["<h2>As condições batem com os estudos de EEG?</h2>", '<p lang="en">Do the conditions match EEG studies?</p>',
+    h = ["<h2>Os cenários batem com os estudos de EEG?</h2>", '<p lang="en">Do the scenarios match EEG studies?</p>',
          both("Compara só a direção, a partir do repouso experimental. Concordar não valida um cenário: o tamanho da mudança é suposição nossa, e o mesmo mecanismo pode combinar com várias condições. Discordar mostra que esse mecanismo sozinho não produz, neste modelo, o padrão publicado. Os estudos descrevem médias de grupos, medidas no couro cabeludo; nada aqui serve para avaliar uma pessoa.",
               "Compares direction only, starting from experimental rest. Agreement does not validate a scenario: the size of the change is our assumption, and one mechanism can match several conditions. Disagreement shows that this mechanism alone does not produce the published pattern in this model. The studies describe group averages measured on the scalp; nothing here can assess a person."),
          both(f"Uma mudança só conta se todas as repetições se separam e se ela passa de {limit['peak_hz']:g} Hz no ritmo ou {limit['alpha_pct']:g} ponto percentual na banda. Esses limites são escolha nossa.".replace("0.2", "0,2"),
@@ -169,7 +169,7 @@ def eeg_section(scenarios, rebased):
             continue
         entry = eeg_check.EXPECTED[s.name]
         v = eeg_check.verdict(s.name, values(s.name), values(eeg_check.BASE))
-        links = " · ".join(f'<a href="{escape(u)}">{escape(u.removeprefix("https://doi.org/"))}</a>' for u in entry["sources"])
+        links = " · ".join(f'<a href="{escape(u)}">{escape(u.removeprefix("https://"))}</a>' for u in entry["sources"])
         h += [f"<h3>{escape(s.title_pt)}</h3>", both(*(eeg_check.describe(s.name, v, lang) for lang in ("pt", "en")))]
         h += [f"<p>{links} ({escape(READ_TEXT[entry['read']])})</p>"] if links else []
     return h

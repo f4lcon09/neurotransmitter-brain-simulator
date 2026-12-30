@@ -1,4 +1,4 @@
-"""Does a condition scenario move the simulated rhythms the way published EEG studies do?
+"""Does a scenario about people move the simulated rhythms the way published EEG studies do?
 
 Compares DIRECTIONS only, always from `rest-experimental`. Agreement does not validate a
 scenario: the size of every change is ours, and one mechanism can match several conditions.
@@ -41,8 +41,8 @@ def verdict(name, runs, reference):
         moved = apart and abs(change) >= SMALLEST[m]
         result = "none" if not moved else "same" if (change > 0) == (wanted == "higher") else "opposite"
         items.append({"metric": m, "wanted": wanted, "before": float(np.mean(b)), "after": float(np.mean(a)), "result": result})
-    same = sum(i["result"] == "same" for i in items)
-    status = "unclear" if not items else "agrees" if same == len(items) else "partly" if same else "disagrees"
+    same, opposite = (sum(i["result"] == r for i in items) for r in ("same", "opposite"))
+    status = "unclear" if not items else "agrees" if same == len(items) else "partly" if same > opposite else "disagrees"
     return {"status": status, "items": items}
 
 
@@ -59,7 +59,7 @@ def describe(name, v, lang="pt"):
 def record(results, seeds, seconds):
     """What `compare` saves: each repetition, and the scenario numbers it was run with."""
     return {"seeds": seeds, "seconds": seconds, "scenarios": {
-        n: {"values": scenario_values(n, BASE), "runs": {m: [round(r[m], 4) for r in runs] for m in METRICS}} for n, runs in results.items()}}
+        n: {"values": scenario_values(n, BASE), "runs": {m: [round(r[m], 4) for r in runs] for m in (*METRICS, "sd_mv")}} for n, runs in results.items()}}
 
 
 def saved(folder):

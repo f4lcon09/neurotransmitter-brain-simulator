@@ -6,7 +6,7 @@ from pathlib import Path
 from brain_executor import assistant, eeg_check as e
 from brain_executor.params import LABELS, load_scenario, scenario_names
 
-REST = {m: [10.0, 10.1, 10.2] for m in e.METRICS}
+REST = {m: [10.0, 10.1, 10.2] for m in (*e.METRICS, "sd_mv")}
 
 
 def moved(**changes):
@@ -14,20 +14,21 @@ def moved(**changes):
 
 
 class TestEegCheck(unittest.TestCase):
-    def test_every_condition_and_age_has_an_entry_with_provenance(self):
-        wanted = {n for n in scenario_names() if load_scenario(n).group in ("condition", "age")}
+    def test_every_scenario_about_people_has_an_entry_with_provenance(self):
+        wanted = {n for n in scenario_names() if load_scenario(n).group in ("condition", "age", "substance", "state")}
         self.assertEqual(set(e.EXPECTED), wanted)
         for name, entry in e.EXPECTED.items():
             self.assertIn(entry["read"], LABELS)
             self.assertTrue(set(entry["checks"]) <= set(e.METRICS) and set(entry["checks"].values()) <= set(e.WANTED), name)
             self.assertTrue(entry["sources"] or not entry["checks"], name)
-            self.assertTrue(all(u.startswith("https://doi.org/") for u in entry["sources"]))
+            self.assertTrue(all(u.startswith(("https://doi.org/", "https://pmc.ncbi.nlm.nih.gov/articles/")) for u in entry["sources"]))
 
     def test_verdicts(self):
         status = lambda name, **c: e.verdict(name, moved(**c), REST)["status"]
         self.assertEqual(status("autism-gaba-lower", alpha_pct=-3, gamma_pct=2), "agrees")
         self.assertEqual(status("autism-gaba-lower", alpha_pct=-3), "partly")
         self.assertEqual(status("autism-gaba-lower", alpha_pct=3, gamma_pct=-2), "disagrees")
+        self.assertEqual(status("nicotine-2023", peak_hz=-1, theta_pct=2, beta_pct=2), "disagrees")  # more against than in favor
         self.assertEqual(status("bipolar-glutamate-higher", delta_pct=5), "unclear")
         self.assertIsNone(e.verdict("gaba-lower", REST, REST))
 
@@ -46,7 +47,7 @@ class TestEegCheck(unittest.TestCase):
     def test_saved_verdicts_reach_the_assistant_and_expire(self):
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(e.saved(folder), {})
-            runs = lambda r: [{m: r[m][i] for m in e.METRICS} for i in range(3)]
+            runs = lambda r: [{m: r[m][i] for m in r} for i in range(3)]
             data = e.record({e.BASE: runs(REST), "older-adults": runs(moved(peak_hz=-1)), "gaba-lower": runs(REST)}, 3, 60)
             path = Path(folder) / e.FILE
             path.write_text(json.dumps(data), encoding="utf-8")

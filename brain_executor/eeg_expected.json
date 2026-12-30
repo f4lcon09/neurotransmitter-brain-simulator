@@ -1,50 +1,141 @@
 [
   {
-    "scenarios": ["older-adults"],
-    "checks": {"peak_hz": "lower"},
+    "scenarios": [
+      "older-adults"
+    ],
+    "checks": {
+      "peak_hz": "lower"
+    },
     "read": "passages",
-    "sources": ["https://doi.org/10.1101/2021.08.31.458328"],
+    "sources": [
+      "https://doi.org/10.1101/2021.08.31.458328"
+    ],
     "note_pt": "A potência alfa fica fora: no estudo, a diferença some depois de uma correção do sinal de fundo.",
     "note_en": "Alpha power is left out: in the study, the difference disappears after correcting for the background signal."
   },
   {
-    "scenarios": ["autism-gaba-lower", "autism-glutamate-higher"],
-    "checks": {"alpha_pct": "lower", "gamma_pct": "higher"},
+    "scenarios": [
+      "autism-gaba-lower",
+      "autism-glutamate-higher"
+    ],
+    "checks": {
+      "alpha_pct": "lower",
+      "gamma_pct": "higher"
+    },
     "read": "abstract only",
-    "sources": ["https://doi.org/10.1038/s41398-023-02681-2"],
+    "sources": [
+      "https://doi.org/10.1038/s41398-023-02681-2"
+    ],
     "note_pt": "Média de 41 estudos, que variam muito entre si.",
     "note_en": "Average of 41 studies, which vary widely."
   },
   {
-    "scenarios": ["borderline-hyperexcitation"],
-    "checks": {"alpha_pct": "lower", "delta_pct": "higher"},
+    "scenarios": [
+      "borderline-hyperexcitation"
+    ],
+    "checks": {
+      "alpha_pct": "lower",
+      "delta_pct": "higher"
+    },
     "read": "passages",
-    "sources": ["https://doi.org/10.1007/s10548-023-01005-3", "https://doi.org/10.3390/ijms26178230"],
+    "sources": [
+      "https://doi.org/10.1007/s10548-023-01005-3",
+      "https://doi.org/10.3390/ijms26178230"
+    ],
     "note_pt": "Vem de um estudo pequeno (16 pessoas com o transtorno e 16 sem) e de uma revisão com métodos muito diferentes entre si.",
     "note_en": "From one small study (16 people with the disorder and 16 without) and a review of studies with very different methods."
   },
   {
-    "scenarios": ["down-inhibition-higher", "down-inhibition-lower", "down-noradrenaline-lower"],
-    "checks": {"delta_pct": "higher", "theta_pct": "higher", "alpha_pct": "lower"},
+    "scenarios": [
+      "down-inhibition-higher",
+      "down-inhibition-lower",
+      "down-noradrenaline-lower"
+    ],
+    "checks": {
+      "delta_pct": "higher",
+      "theta_pct": "higher",
+      "alpha_pct": "lower"
+    },
     "read": "abstract only",
-    "sources": ["https://doi.org/10.1186/s11689-021-09392-z"],
+    "sources": [
+      "https://doi.org/10.1186/s11689-021-09392-z"
+    ],
     "note_pt": "Um estudo com 25 adultos com a síndrome e 25 sem. A banda beta fica fora, porque outros estudos relatam o contrário.",
     "note_en": "One study of 25 adults with the syndrome and 25 without. Beta is left out because other studies report the opposite."
   },
   {
-    "scenarios": ["bipolar-glutamate-higher"],
+    "scenarios": [
+      "bipolar-glutamate-higher"
+    ],
     "checks": {},
-    "read": "abstract only",
-    "sources": ["https://doi.org/10.3389/fnins.2024.1424666"],
-    "note_pt": "A banda alfa varia entre os estudos. Nas outras bandas a potência costuma ser maior, mas não sabemos se isso vale para a fatia de cada banda, que é o que medimos.",
-    "note_en": "Alpha varies across studies. Other bands mostly show more power, but we do not know if that holds for each band's share, which is what we measure."
+    "read": "passages",
+    "sources": [
+      "https://doi.org/10.3389/fnins.2024.1424666"
+    ],
+    "note_pt": "Em 10 estudos, a banda alfa cai em 4, sobe em 4 e não muda em 2. Nas outras bandas a potência costuma subir, mas quase sempre em valor absoluto, e nós medimos a fatia de cada banda.",
+    "note_en": "Across 10 studies, alpha falls in 4, rises in 4 and does not change in 2. Power in other bands mostly rises, but nearly always as an absolute value, and we measure each band's share."
   },
   {
-    "scenarios": ["childhood-frontal", "childhood-parietal"],
+    "scenarios": [
+      "childhood-frontal",
+      "childhood-parietal"
+    ],
+    "checks": {
+      "peak_hz": "lower",
+      "delta_pct": "higher",
+      "theta_pct": "higher",
+      "alpha_pct": "lower",
+      "beta_pct": "lower"
+    },
+    "read": "abstract only",
+    "sources": [
+      "https://doi.org/10.1016/j.dcn.2021.100969",
+      "https://doi.org/10.1093/cercor/bhac023"
+    ],
+    "note_pt": "Comparação de crianças com adultos, em estudos lidos só no resumo. A mudança com a idade não é igual em meninos e meninas em um deles.",
+    "note_en": "Children compared with adults, in studies read as abstract only. In one of them the change with age differs between boys and girls."
+  },
+  {
+    "scenarios": [
+      "deep-sleep"
+    ],
+    "checks": {
+      "delta_pct": "higher"
+    },
+    "read": "abstract only",
+    "sources": [
+      "https://doi.org/10.3389/frsle.2024.1322995"
+    ],
+    "note_pt": "No sono profundo, o ritmo principal também deveria ficar abaixo de 4 Hz, o que este cenário não faz.",
+    "note_en": "In deep sleep the peak rhythm should also stay below 4 Hz, which this scenario does not do."
+  },
+  {
+    "scenarios": [
+      "nicotine-2023"
+    ],
+    "checks": {
+      "peak_hz": "higher",
+      "delta_pct": "lower",
+      "theta_pct": "lower",
+      "beta_pct": "higher"
+    },
+    "read": "abstract only",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2788071"
+    ],
+    "note_pt": "Vem de estudos com um ou dois cigarros, não com nicotina pura. O cenário vem de um modelo ajustado a outro tipo de exame (ressonância).",
+    "note_en": "From studies with one or two cigarettes, not pure nicotine. The scenario comes from a model fitted to another kind of scan (MRI)."
+  },
+  {
+    "scenarios": [
+      "acetylcholine-2021"
+    ],
     "checks": {},
-    "read": "hypothesis",
-    "sources": [],
-    "note_pt": "Ainda não pesquisamos o que os estudos de EEG mostram neste caso.",
-    "note_en": "We have not yet researched what EEG studies show in this case."
+    "read": "abstract only",
+    "sources": [
+      "https://doi.org/10.1038/s41598-017-06165-4"
+    ],
+    "note_pt": "Bloquear a acetilcolina deixa o EEG mais lento, mas aumentá-la com um remédio não fez o contrário em pessoas idosas saudáveis.",
+    "note_en": "Blocking acetylcholine slows the EEG, but raising it with a drug did not do the opposite in healthy older people."
   }
 ]

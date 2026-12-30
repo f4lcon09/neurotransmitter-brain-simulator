@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador cerebral</title>
+<meta name="description" content="Mude um mecanismo de um cérebro simulado e veja o que acontece. Educacional, não é diagnóstico.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8h3l2-5 3 10 2-5h4' fill='none' stroke='%23d9772f' stroke-width='2'/%3E%3C/svg%3E">
+<script>
+// Before the first paint, so that the page does not flash in the other theme.
+(() => { let t = "auto"; try { t = localStorage.getItem("theme") || t } catch {}
+document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : t })();
+</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo" data-t="skip"></a>
+<header>
+  <a class="brand" href="#inicio" data-t="name"></a>
+  <button id="menu" aria-expanded="false" aria-controls="nav" data-t="menu"></button>
+  <nav id="nav">
+    <a href="#percurso" data-t="path"></a><a href="#laboratorio" data-t="lab"></a><a href="#condicoes" data-t="conditions"></a><a href="#metodo" data-t="method"></a>
+    <label><span data-t="theme"></span> <select id="theme"><option value="auto" data-t="auto"></option><option value="light" data-t="light"></option><option value="dark" data-t="dark"></option></select></label>
+    <button id="lang"></button>
+  </nav>
+</header>
+<p id="problem" role="alert" hidden></p>
+<noscript><p>Esta página precisa de JavaScript. / This page needs JavaScript.</p></noscript>
+<main id="conteudo" tabindex="-1">
+
+<section id="inicio" class="cover">
+  <div class="words"><h1 data-t="h1"></h1><p class="lead" data-t="sub"></p>
+    <p class="go"><a class="btn" href="#percurso" data-t="start"></a><a href="#laboratorio" data-t="tolab"></a></p></div>
+  <figure class="big"><div class="brain" data-brain="cover"><svg class="names" aria-hidden="true"></svg></div>
+    <figcaption><span id="coverpick" aria-live="polite"></span><span id="covertools"></span><button class="pause"></button></figcaption></figure>
+</section>
+
+<section id="percurso" hidden>
+  <p id="count" class="quiet"></p>
+  <div class="step"><div class="words"><h1 id="steptitle"></h1><p class="lead" id="steptext"></p></div><div id="stepview"></div></div>
+  <p class="go"><button id="back" data-t="back"></button><button id="next" class="btn"></button><a href="#laboratorio" data-t="skiplab" id="skiplab"></a></p>
+</section>
+
+<section id="laboratorio" hidden>
+  <h1 data-t="labtitle"></h1>
+  <div class="bench">
+    <div class="controls"><div id="mechanisms"></div>
+      <details id="more"><summary data-t="more"></summary><div id="others"></div></details></div>
+    <figure class="now"><figcaption id="nowname"></figcaption><div class="brain" data-brain="now"></div><div id="tools"></div><p id="labpick"></p></figure>
+    <figure class="rest"><figcaption data-t="rest"></figcaption><div class="brain" data-brain="rest"></div></figure>
+    <dl class="facts"><div><dt data-t="rhythm"></dt><dd id="rhythm"></dd><dd class="quiet" id="rhythm0"></dd></div>
+      <div><dt data-t="strength"></dt><dd id="strength"></dd><dd class="quiet" id="strength0"></dd></div></dl>
+    <div class="said"><p id="said" aria-live="polite"></p><p class="quiet" id="origin"></p></div>
+  </div>
+  <p class="quiet"><button class="pause"></button> <span data-t="colors"></span></p>
+  <div class="region">
+    <div><h2 id="regionname" tabindex="-1" aria-live="polite"></h2><div id="regioninfo"></div></div>
+    <div><p id="wavecap" class="quiet"></p><div id="restwave" class="wave old"></div><div id="nowwave" class="wave"></div>
+      <p><label for="regionlist" data-t="chooselist"></label> <select id="regionlist"></select></p>
+      <p class="quiet" id="netlabel" data-t="chooseNet"></p><div id="nets" class="chips" role="group" aria-labelledby="netlabel"></div></div>
+  </div>
+  <p id="caveat"></p>
+  <div id="labcheck"></div>
+  <h2 data-t="bands"></h2><p class="quiet" data-t="bandsabout"></p><div id="bands"></div>
+  <p class="quiet" data-t="ready"></p>
+</section>
+
+<section id="condicoes" hidden>
+  <h1 data-t="condtitle"></h1><p class="lead" data-t="condlead"></p><p data-t="condabout"></p>
+  <div id="groups"></div>
+</section>
+
+<section id="metodo" hidden></section>
+</main>
+<footer><p data-t="warn"></p></footer>
+<script src="text.js"></script><script src="brain.js"></script><script src="app.js"></script>
+</body>
+</html>

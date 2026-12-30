@@ -1,6 +1,6 @@
 # Proposta da demo pública
 
-**Situação: rascunho para o Vinicios aprovar. Nada foi programado.** Escrito pelo Claude Code em 30/12/2026.
+**Situação: em construção, sem publicar.** Escrito pelo Claude Code em 30/12/2026. O Vinicios escolheu os visuais Noite (tema escuro) e Atlas (tema claro) entre quatro opções, e pediu um cérebro mais bonito e mais interativo. Os quatro modelos estão guardados no computador dele, em `C:\Claudinho\demo-mockups`.
 
 ## O que o Vinicios decidiu
 - **Público:** todos, de forma livre. O TCC só é entregue em cerca de 4 anos, então a demo cresce em versões.
@@ -156,7 +156,7 @@ Navegador ──> peça intermediária (guarda a chave, conta o uso) ──> Gro
 
 ## Dados e licenças
 - Conexões e receptores vêm de Hansen 2022, com licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br): dar crédito, não usar para fins comerciais e, em material adaptado, manter a mesma licença.
-- Proposta: publicar só resultados da simulação, com crédito, sem o mapa A4B2 nem a tabela de conexões na primeira versão. **A confirmar:** se os resultados contam como material adaptado. O repositório ainda não tem licença.
+- Proposta: publicar só resultados da simulação, com crédito, sem o mapa A4B2. **Mudou em 30/12/2026:** o cérebro mostra as cinco conexões mais fortes de cada região, tiradas do mapa de Hansen 2022. Antes de publicar, é preciso confirmar que a página segue a licença. **A confirmar:** se os resultados contam como material adaptado. O repositório ainda não tem licença.
 
 ## Antes de construir
 A checagem com EEG ainda não usa a resposta 019 do Claude Science, que traz direções para infância, sono e nicotina. Isso precisa entrar antes da tela de Condições.
