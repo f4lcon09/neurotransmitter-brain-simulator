@@ -27,3 +27,13 @@ class TestMeasures(unittest.TestCase):
         self.assertLess(m.integration(rng.uniform(-np.pi, np.pi, (4000, 100))), 0.15)
         self.assertLess(m.segregation(one), 0.01)
         self.assertGreater(m.segregation(two), 0.3)
+
+    def test_pair_locking_sees_phases_that_cancel_out(self):
+        rng = np.random.default_rng(0)
+        common = np.cumsum(rng.normal(0.2, 0.3, (12000, 1)), 0)
+        locking, control = m.pair_locking(common + 2 * np.pi * np.arange(20) / 20)
+        self.assertLess(m.integration(common + 2 * np.pi * np.arange(20) / 20), 0.01)
+        self.assertGreater(locking, 0.99)
+        self.assertLess(control, 0.2)
+        locking, control = m.pair_locking(np.cumsum(rng.normal(0.2, 0.3, (12000, 20)), 0))
+        self.assertAlmostEqual(locking, control, delta=0.02)

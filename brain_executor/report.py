@@ -43,10 +43,14 @@ METRIC_TEXT = {
     "aperiodic_slope": ("Inclinação aperiódica*", "Aperiodic slope*"),
     "integration": ("Integração (0 a 1)", "Integration (0 to 1)"),
     "metastability": ("Metaestabilidade (variação da sincronia)", "Metastability (variation of synchrony)"),
+    "pair_locking": ("Travamento por pares (0 a 1)**", "Pairwise locking (0 to 1)**"),
+    "pair_control": ("Travamento por pares, controle**", "Pairwise locking, control**"),
     "segregation": ("Segregação, 2 grupos", "Segregation, 2 groups"),
 }
 SLOPE_NOTE = """<p>* Serve só para comparar simulações. Não prova equilíbrio entre excitação e inibição.</p>
-<p lang="en">* For comparing simulations only. It does not prove excitation/inhibition balance.</p>"""
+<p lang="en">* For comparing simulations only. It does not prove excitation/inhibition balance.</p>
+<p>** Mede se cada par de regiões mantém a mesma diferença de fase, mesmo quando as fases se cancelam e a integração fica baixa. O controle desloca cada região no tempo: só o que passa dele sugere ligação. Com ritmos muito regulares o controle também sobe, e uma diferença pequena não prova independência.</p>
+<p lang="en">** Whether each pair of regions keeps the same phase difference, even when phases cancel out and integration is low. The control shifts each region in time: only the excess over it suggests a link. With very regular rhythms the control rises too, and a small excess does not prove independence.</p>"""
 
 
 def both(pt, en):
@@ -132,8 +136,8 @@ def sweep_report(results):
              "r0": "r0, inclinação da resposta / response slope (1/mV)"}
     h = [HEAD % "Comparação com o artigo-base", "<h1>As mudanças bruscas aparecem onde o artigo relata?</h1>",
          '<p lang="en">Do the sharp transitions appear where the paper reports them?</p>', DISCLAIMER,
-         both("Linhas tracejadas: transições do artigo, medidas com outro mapa de 90 regiões. Integração perto de 1: as regiões oscilam juntas.",
-              "Dashed lines: transitions in the paper, measured with a different 90-region map. Integration near 1: regions oscillate together."),
+         both("Linhas tracejadas: transições do artigo, medidas com outro mapa de 90 regiões. Integração perto de 1: as regiões oscilam juntas. Perto de 0: não estão na mesma fase, mas ainda podem estar ligadas (veja o travamento por pares na tabela).",
+              "Dashed lines: transitions in the paper, measured with a different 90-region map. Integration near 1: regions oscillate together. Near 0: not in the same phase, but they may still be linked (see pairwise locking in the table)."),
          '<p><a href="https://doi.org/10.1371/journal.pcbi.1008737">Coronel-Oliveros 2021</a></p>']
     for n, a in results.items():
         _, grid, fixed, reported = SWEEPS[n]

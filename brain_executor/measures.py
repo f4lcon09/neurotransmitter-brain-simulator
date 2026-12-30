@@ -53,6 +53,32 @@ def metastability(ph):
     return float(np.abs(np.exp(1j * ph).mean(axis=1)).std())
 
 
+def _pair_mean(z):
+    w = np.abs(z.T @ z.conj()) / len(z)
+    n = len(w)
+    return float((w.sum() - np.trace(w)) / (n * (n - 1)))
+
+
+def pair_locking(ph, shifts=10):
+    """(mean phase-locking value over pairs, same after breaking the pairing).
+
+    Each pair counts as locked when its phase difference stays constant, whatever the
+    difference is. The Kuramoto order parameter only sees phases that are EQUAL, so
+    locked phases that cancel out look the same as no synchrony there.
+
+    The control shifts each region in time by its own random amount. It keeps every
+    region's rhythm and removes the pairing. Only the excess over it suggests locking.
+    Two very regular rhythms stay locked even when shifted, so the control is then
+    high and a small excess does NOT prove that regions are independent.
+    """
+    z = np.exp(1j * ph)
+    n, regions = z.shape
+    rng = np.random.default_rng(0)
+    control = [_pair_mean(np.stack([np.roll(z[:, i], s) for i, s in enumerate(rng.integers(n // 10, n - n // 10, regions))], 1))
+               for _ in range(shifts)]
+    return _pair_mean(z), float(np.mean(control))
+
+
 def segregation(ph):
     """Modularity of the best two-way split of the phase-locking matrix.
 
@@ -73,6 +99,7 @@ def summarize(v, fs):
     peak = peak_frequency(f, power)
     slopes = aperiodic_slope(f, power, peak)
     ph = phases(v, fs, peak.mean())
+    locking, control = pair_locking(ph)
     return {
         "f": f, "power": power,
         "peak_hz": float(np.median(peak)),
@@ -80,5 +107,7 @@ def summarize(v, fs):
         "aperiodic_slope": float(np.nanmedian(slopes)) if np.isfinite(slopes).any() else float("nan"),
         "integration": integration(ph),
         "metastability": metastability(ph),
+        "pair_locking": locking,
+        "pair_control": control,
         "segregation": segregation(ph),
     }

@@ -10,6 +10,8 @@ class TestAtlas(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             with self.assertRaises(FileNotFoundError):
                 atlas.connectome(Path(d))
+            with self.assertRaises(FileNotFoundError):
+                atlas.distances(Path(d))
             (Path(d) / "a4b2.csv").write_text("1\n")
             with self.assertRaises(ValueError):
                 atlas.a4b2_z(Path(d))
