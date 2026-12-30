@@ -133,3 +133,10 @@ Limits:
 - The 2025 and 2026 articles are recent, and some may have new versions not yet checked.
 - No open textbook I read covers these conditions, and the definitions of terms are in Guides 1 to 3.
 - The analogies are mine; do not cite them. I am not a lay reader: mark where you get stuck.
+
+## Round 10 update (2026-12-30): what changed, in plain language
+
+- **Where in the brain (autism):** the [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728) meta-analysis (read in full) shows lower GABA mainly in **limbic** regions (tied to emotion) and in **children**. In the anterior cingulate the effect is small and statistically fragile. For glutamate there was no significant effect in any region. [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) (abstract only) reports lower GABA in frontal cortex and higher glutamate in prefrontal cortex; the two meta-analyses disagree on glutamate.
+- **Borderline:** the mGlu5 increase (18 %) in [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) is the **average** over several frontal and limbic regions (prefrontal, amygdala, insula, cingulate). The paper gives no per-region value, so the effect cannot be pinned to one region.
+- **Expected brain waves (EEG) by condition:** autism, lower relative alpha and higher gamma ([Neo 2023](https://doi.org/10.1038/s41398-023-02681-2)); bipolar, more power in several bands and alpha that varies across studies; Down syndrome, a slower spectrum ([Hamburg 2021](https://doi.org/10.1186/s11689-021-09392-z)); borderline, less alpha and more slow waves. All are group averages with much variation between studies, not rules for one person, and none is a diagnosis.
+- **From chemistry to the model:** no published formula yet converts the amount of GABA or glutamate measured by MRS into a parameter of our model. The 20 % used in the scenarios is our hypothesis.

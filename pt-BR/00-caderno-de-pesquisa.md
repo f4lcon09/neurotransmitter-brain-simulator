@@ -373,3 +373,34 @@ Não são achados de literatura: são simulações do nosso modelo, ainda não m
 **Dado empírico novo:** [Williams 2023](https://doi.org/10.1016/j.neuroimage.2023.120318) (texto aberto, lido por trechos) reporta, em MEG de fonte, alfa 8 a 12 Hz, 75 pessoas, olhos abertos e 148 regiões, parâmetro de ordem de Kuramoto com média 0,05 e desvio 0,03, e wPLI mediano de 0,09 entre pares. Não é meta nem validação: o número de regiões, o filtro e a reconstrução de fontes diferem dos nossos. Detalhes em `docs/handoff/007-answer.md`.
 
 **Adendo (Rodada 9): o que o Williams 2023 diz sobre atrasos.** [Williams 2023](https://doi.org/10.1016/j.neuroimage.2023.120318), texto aberto lido até a Seção 3.7 e a Discussão (figuras suplementares e números da Fig. 6 não vistos). O artigo compara três modelos de atraso (isócrono, misto, por distância) com oscilador Wilson-Cowan, pico de 12,8 Hz nos valores médios dos priors (dado: 9,83 Hz). wPLI mediano dos modelos ajustados: 0,35, 0,27 e 0,17, contra 0,09 medido; Kuramoto 0,05 a 0,06 contra 0,05. O modelo por distância ganhou da versão com atrasos embaralhados (Seção 3.7). Não encontrei: correlação entre rede simulada e medida, nem queda do travamento com a distância. Prior de velocidade 8 ± 2 m/s e de atraso 10 ± 3 ms (priors, não resultados). Detalhes em `docs/handoff/008-answer.md`.
+
+## Rodada 10 (2026-12-30): conferências do ISP e inventário de cenários
+
+Origem: `docs/handoff/015-answer.md` e `016-answer.md`. Nível de leitura entre parênteses.
+
+**Resumo:** (1) o modo "full" do nosso `zeta_pyr` é o do artigo ISP de 2026, que **não tem atrasos**; (2) C4 é absoluto e o artigo **não dá C4min**; (3) ρ = 3,25 a 3,75 fica fora da faixa do artigo (2,0 a 3,0); (4) nenhum artigo liga GABA/glutamato medidos por MRS aos parâmetros B/A do Jansen-Rit; (5) o 5-HT2A em Deco 2018 modula só o ganho excitatório; (6) só envelhecimento e síndrome de Down têm direção clara na frequência do pico alfa.
+
+### Modelo ISP (texto completo lido)
+- [Coronel-Oliveros 2026](https://doi.org/10.1371/journal.pcbi.1013463) (texto completo; figuras, suplemento e lista de referências não vistos; equações vêm de conversão de texto): ζ_pyr = S(x1 − x2) e o termo de longo alcance entra na equação de x1, então "full" bate com o artigo. A regra de C4 é τ·dC4/dt = ζ_inh (ζ_pyr − ρ)(C4/C − C4min/C)^β, com β = 1; C4 inicial = 0,25 C; **sem valor de C4min** no texto nem na Tabela 2 (o 3,375 é hipótese). Tabela 2: ρ = 2,5 (faixa 2,0 a 3,0). Ajustes: vigília ρ = 2,56 e K = 1,44; N3 ρ = 2,1 e K = 0,52 (82 regiões AAL, sem atrasos, r_alfa = 0,5). Em N3 o EEG simulado mostra oscilações lentas de grande amplitude.
+- [Stasinski 2024](https://doi.org/10.1371/journal.pcbi.1012595) (trechos): outra regra (wFIC multiplica y2 dentro da sigmoide), com atrasos (comprimento do trato / 5 m/s), ajustada a fMRI. É um precedente de JR + plasticidade inibitória + atrasos no TVB.
+- **Hipótese nossa:** sob ISP, C4 é uma variável de estado; "reduzir C4 em x %" não é perturbação válida. Acetilcolina e nicotina ficam com k = 0.
+
+### Ligação de neuroquímica a parâmetros (016)
+- Nenhum artigo de massa neural Jansen-Rit achado que converta GABA ou glutamato (MRS) em B ou A. Existem estudos de fármacos em modelos DCM, com direção mas sem tamanho transferível: [Moran 2011](https://doi.org/10.1371/journal.pone.0022790) (isoflurano em ratos; EPSP glutamatérgico cai linearmente, IPSP GABAérgico sobe e satura; resumo), [Adams 2020](https://doi.org/10.1523/jneurosci.1689-19.2019) (tiagabina; resumo), [Shaw 2020](https://doi.org/10.1016/j.neuroimage.2020.117189) (cetamina; resumo e trechos). Os 20 % do executor seguem como hipótese sem fonte para o tamanho.
+- [Deco 2018](https://doi.org/10.1016/j.cub.2018.07.083) (cópia aberta lida por resumo automático): o mapa de 5-HT2A multiplica **só** o ganho excitatório, g0 = 1 + sE × densidade, com sE ≈ 0,2 (ajuste a LSD; sinal inferido do valor positivo). Modelo de campo médio, não Jansen-Rit. Mapa embaralhado ajusta pior.
+
+### Regiões (016)
+- [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728) (texto completo): GABA mais baixo no grupo límbico, em crianças; no cingulado anterior g = −0,4 (p < 0,05, não sobrevive ao limiar rigoroso); glutamato e Glx sem efeito significativo em nenhuma região.
+- [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) (**só resumo**; texto não acessível): NAA e GABA menores no córtex frontal, glutamato maior no pré-frontal.
+- [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) (texto completo): ROIs do atlas AAL (CPF dorsolateral e ventromedial, orbitofrontal, amígdala, ínsula, cingulado anterior); resultado de mGlu5 é **um valor médio** (18,43 % acima dos controles, d = 0,84; 15,21 % acima da depressão); 18 por grupo, 13 mulheres e 5 homens em cada.
+
+### Direção esperada no EEG (016)
+- Envelhecimento: pico alfa mais lento ([Merkin 2021, preprint](https://www.biorxiv.org/content/10.1101/2021.08.31.458328v1.full-text): 85 jovens e 92 idosos; após correção aperiódica o pico segue mais lento e a potência de pico deixa de diferir).
+- Autismo: [Neo 2023](https://doi.org/10.1038/s41398-023-02681-2) (resumo e métodos lidos): alfa relativo menor (g = −0,35), gama maior (absoluto 0,37, relativo 1,06), delta, teta e beta semelhantes; idade, sexo e QI não moderaram; **não analisou frequência de pico**.
+- Bipolar: [Su 2024](https://doi.org/10.3389/fnins.2024.1424666) (resumo e trechos): potência geralmente aumentada em delta, teta, beta e gama; alfa heterogêneo.
+- Síndrome de Down: [Hamburg 2021](https://doi.org/10.1186/s11689-021-09392-z) (resumo): espectro mais lento, menos alfa e beta, maior variância da frequência do pico (adultos, 25 contra 25).
+- Borderline: ver Deiber 2023 e Chmiel 2025 acima; alfa relativo menor e delta maior.
+- Consequência para o executor: autismo, bipolar e borderline só podem falhar numa checagem se o executor medir **potência relativa por banda**.
+
+### O que ainda precisa de leitura ou de pessoa
+- Du 2023 em texto completo (tamanhos por região); Davis 2025: valores por região (não vêm no artigo); Moran, Adams, Shaw, Su, Hamburg em texto completo.

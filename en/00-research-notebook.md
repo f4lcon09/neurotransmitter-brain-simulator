@@ -370,3 +370,34 @@ These are not literature findings: they are simulations of our model, not yet me
 **New empirical value:** [Williams 2023](https://doi.org/10.1016/j.neuroimage.2023.120318) (open text, read in passages) reports, in source MEG, alpha 8 to 12 Hz, 75 people, eyes open, 148 regions, a Kuramoto order parameter with mean 0.05 and SD 0.03, and a median pairwise wPLI of 0.09. Not a target or a validation: region count, filter and source reconstruction differ from ours. Details in `docs/handoff/007-answer.md`.
 
 **Addendum (Round 9): what Williams 2023 says about delays.** [Williams 2023](https://doi.org/10.1016/j.neuroimage.2023.120318), open text read through Sec. 3.7 and the Discussion (supplementary figures and the numbers in Fig. 6 not seen). The paper compares three delay models (isochronous, mixed, distance-dependent) with a Wilson-Cowan oscillator, peak 12.8 Hz at prior means (data: 9.83 Hz). Median wPLI of the fitted models: 0.35, 0.27 and 0.17, against 0.09 measured; Kuramoto 0.05 to 0.06 against 0.05. The distance model beat the version with shuffled delays (Sec. 3.7). Not found: correlation between simulated and measured networks, or locking falling with distance. Velocity prior 8 +/- 2 m/s and delay prior 10 +/- 3 ms (priors, not results). Details in `docs/handoff/008-answer.md`.
+
+## Round 10 (2026-12-30): ISP checks and scenario inventory
+
+Source: `docs/handoff/015-answer.md` and `016-answer.md`. Read depth in parentheses.
+
+**Summary:** (1) our `zeta_pyr` "full" mode matches the 2026 ISP paper, which has **no delays**; (2) C4 is absolute and the paper gives **no C4min**; (3) rho 3.25 to 3.75 lies outside the paper's range (2.0 to 3.0); (4) no paper links MRS GABA/glutamate to Jansen-Rit B/A; (5) 5-HT2A in Deco 2018 modulates only the excitatory gain; (6) only aging and Down syndrome have a clear direction in alpha peak frequency.
+
+### ISP model (full text read)
+- [Coronel-Oliveros 2026](https://doi.org/10.1371/journal.pcbi.1013463) (full text; figures, supplement and reference list not seen; equations come from a text conversion): zeta_pyr = S(x1 - x2) and the long-range term enters the x1 equation, so "full" matches the paper. C4 rule: tau dC4/dt = zeta_inh (zeta_pyr - rho)(C4/C - C4min/C)^beta, beta = 1; initial C4 = 0.25 C; **no C4min value** in the text or Table 2 (3.375 is a hypothesis). Table 2: rho = 2.5 (range 2.0 to 3.0). Fits: wake rho = 2.56, K = 1.44; N3 rho = 2.1, K = 0.52 (82 AAL regions, no delays, r_alpha = 0.5). Simulated N3 EEG shows high-amplitude slow oscillations.
+- [Stasinski 2024](https://doi.org/10.1371/journal.pcbi.1012595) (passages): a different rule (wFIC multiplies y2 inside the sigmoid), with delays (tract length / 5 m/s), fitted to fMRI. A TVB precedent for JR + inhibitory plasticity + delays.
+- **Our hypothesis:** under ISP, C4 is a state variable; "reduce C4 by x %" is not a valid perturbation. Acetylcholine and nicotine stay at k = 0.
+
+### Linking neurochemistry to parameters (016)
+- No Jansen-Rit neural-mass paper found that converts GABA or glutamate (MRS) into B or A. DCM drug studies give direction without a transferable size: [Moran 2011](https://doi.org/10.1371/journal.pone.0022790) (isoflurane in rats; glutamatergic EPSP falls linearly, GABAergic IPSP rises and saturates; abstract), [Adams 2020](https://doi.org/10.1523/jneurosci.1689-19.2019) (tiagabine; abstract), [Shaw 2020](https://doi.org/10.1016/j.neuroimage.2020.117189) (ketamine; abstract and snippets). The executor's 20 % stays a hypothesis with no source for its size.
+- [Deco 2018](https://doi.org/10.1016/j.cub.2018.07.083) (open copy read through an automatic summary): the 5-HT2A map multiplies **only** the excitatory gain, g0 = 1 + sE x density, with sE about 0.2 (fit to LSD; sign inferred from the positive fitted value). Mean-field model, not Jansen-Rit. A shuffled map fits worse.
+
+### Regions (016)
+- [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728) (full text): GABA lower in the limbic group, in children; anterior cingulate g = -0.4 (p < 0.05, not at the strict threshold); glutamate and Glx no significant effect in any region.
+- [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) (**abstract only**; full text not reachable): NAA and GABA lower in frontal cortex, glutamate higher in prefrontal cortex.
+- [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) (full text): AAL atlas ROIs (dorsolateral and ventromedial PFC, orbitofrontal, amygdala, insula, anterior cingulate); the mGlu5 result is **one averaged value** (18.43 % above controls, d = 0.84; 15.21 % above depression); 18 per group, 13 women and 5 men in each.
+
+### Expected EEG direction (016)
+- Aging: slower peak alpha ([Merkin 2021, preprint](https://www.biorxiv.org/content/10.1101/2021.08.31.458328v1.full-text): 85 younger, 92 older; after aperiodic correction the peak stays slower and peak power no longer differs).
+- Autism: [Neo 2023](https://doi.org/10.1038/s41398-023-02681-2) (abstract and methods read): lower relative alpha (g = -0.35), higher gamma (absolute 0.37, relative 1.06), delta, theta and beta similar; age, sex and IQ did not moderate; **peak frequency not analysed**.
+- Bipolar: [Su 2024](https://doi.org/10.3389/fnins.2024.1424666) (abstract and snippets): power mostly increased in delta, theta, beta and gamma; alpha heterogeneous.
+- Down syndrome: [Hamburg 2021](https://doi.org/10.1186/s11689-021-09392-z) (abstract): slower spectrum, less alpha and beta, greater peak-frequency variance (adults, 25 vs 25).
+- Borderline: see Deiber 2023 and Chmiel 2025 above; lower relative alpha, higher delta.
+- Consequence for the executor: autism, bipolar and borderline can fail a check only if the executor measures **relative band power**.
+
+### Still needing reading or a person
+- Du 2023 full text (per-region sizes); Davis 2025 per-region values (not in the paper); full text of Moran, Adams, Shaw, Su, Hamburg.

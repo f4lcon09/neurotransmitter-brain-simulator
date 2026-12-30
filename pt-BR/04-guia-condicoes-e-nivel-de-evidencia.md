@@ -133,3 +133,10 @@ Limites:
 - Os artigos de 2025 e 2026 são recentes, e alguns podem ter versões novas ainda não conferidas.
 - Nenhum manual aberto que li cobre estas condições, e as definições de termos estão nos Guias 1 a 3.
 - As analogias são minhas; não as cite. Eu não sou um leitor leigo: marque onde travar.
+
+## Atualização da Rodada 10 (2026-12-30): o que mudou, em linguagem simples
+
+- **Onde no cérebro (autismo):** a meta-análise de [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728) (lida por inteiro) mostra GABA mais baixo sobretudo em regiões **límbicas** (ligadas à emoção) e em **crianças**. No cingulado anterior o efeito é pequeno e frágil estatisticamente. Para o glutamato não houve efeito significativo em nenhuma região. [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) (só resumo) fala em GABA menor no córtex frontal e glutamato maior no pré-frontal; as duas meta-análises não concordam sobre o glutamato.
+- **Borderline:** o aumento de mGlu5 (18 %) de [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) é a **média** de várias regiões frontais e límbicas (pré-frontal, amígdala, ínsula, cingulado). O artigo não dá um valor por região, então não dá para colocar o efeito numa região só.
+- **Ondas cerebrais esperadas (EEG), por condição:** no autismo, menos alfa relativo e mais gama ([Neo 2023](https://doi.org/10.1038/s41398-023-02681-2)); no bipolar, mais potência em várias bandas e alfa que varia entre estudos; na síndrome de Down, um espectro mais lento ([Hamburg 2021](https://doi.org/10.1186/s11689-021-09392-z)); no borderline, menos alfa e mais ondas lentas. Todos são médias de grupo com muita variação entre estudos, não regras para uma pessoa, e nenhum é diagnóstico.
+- **Do químico ao modelo:** ainda não há fórmula publicada que converta a quantidade de GABA ou glutamato medida por MRS em um parâmetro do nosso modelo. Os 20 % usados nos cenários são hipótese nossa.
