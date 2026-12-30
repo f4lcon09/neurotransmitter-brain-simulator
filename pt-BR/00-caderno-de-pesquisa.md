@@ -404,3 +404,16 @@ Origem: `docs/handoff/015-answer.md` e `016-answer.md`. Nível de leitura entre 
 
 ### O que ainda precisa de leitura ou de pessoa
 - Du 2023 é de acesso fechado e sem cópia aberta (conferido no OpenAlex): fica **só no nível de resumo**; para região e idade use o Thomson 2024 (aberto, lido por inteiro). Davis 2025: valores por região (não vêm no artigo); Moran, Adams, Shaw, Su, Hamburg em texto completo.
+
+## Rodada 11 (2026-12-30): direção do EEG por idade, sono e nicotina
+
+Origem: `docs/handoff/019-answer.md`. Nível de leitura em cada item; quase tudo só resumo ou trechos.
+
+**Resumo:** (1) o artigo ISP de 2026 só diz, numa frase sobre figura, que o N3 simulado tem oscilações lentas de grande amplitude, e reporta conectividade **menor** no N3, não sincronia de fase; (2) infância: pico alfa mais lento e mais delta/teta relativo; (3) bipolar: a maioria dos estudos mede potência **absoluta**, então não há direção para fatias relativas; (4) não achei números de fatias de banda para adultos saudáveis; (5) nicotina: menos delta e teta, mais beta e pico alfa **mais rápido**.
+
+- **Sono N3 (ISP 2026, texto completo):** o texto não traz número de amplitude; fala de "oscilações lentas de alta amplitude" (Fig. 9D, figura não vista). Conectividade fMRI e de envelope do EEG caem no N3 (K = 0,52 contra 1,44 em vigília). Não há medida de sincronia de fase. Nosso modelo, com ρ baixo, **trava** a rede (R de 0,93 a 0,98): é o oposto do que o artigo ajusta. Hipótese, marcar como limite.
+- **Sono N3 em gente:** ondas de 0,5 a 2 Hz, pico a pico acima de 75 µV, em frontal, em pelo menos 20 % de uma época de 30 s ([Ishii 2024](https://doi.org/10.3389/frsle.2024.1322995), resumo e trechos). O limite em µV não vale para o modelo.
+- **Infância e adolescência:** o pico alfa sobe com a idade e a densidade relativa migra para frequências mais altas, com queda geral de potência, sobretudo delta e teta ([Miskovic 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4554821), resumo); depois de separar o sinal aperiódico, sobe a frequência de pico, não a potência ([Cellier 2021](https://doi.org/10.1016/j.dcn.2021.100969), 96 pessoas de 3 a 24 anos, resumo); em MEG de 9 a 17 anos, nos meninos delta e teta caem e beta e gama sobem ([Cerebral Cortex 2022](https://doi.org/10.1093/cercor/bhac023), resumo).
+- **Bipolar ([Su 2024](https://doi.org/10.3389/fnins.2024.1424666), tabela 4 lida):** 10 estudos, qualidade média 5,6 de 9; potência na maioria **absoluta**; alfa cai em 4, sobe em 4 e não muda em 2. Sem direção clara para fatias relativas.
+- **Adultos saudáveis em repouso:** achei só mapas normativos em nível de fonte, sem números ([Scientific Reports 2023](https://doi.org/10.1038/s41598-023-39700-7), 17 pessoas, olhos fechados, bandas 1-4, 4-8, 8-13, 13-30, 30-47,5 Hz). Não há fonte com tabela para dizer quanto 95 % de alfa se afasta de pessoas reais.
+- **Nicotina aguda:** menos delta e teta, mais beta e frequência alfa dominante mais alta ([PMC2788071](https://pmc.ncbi.nlm.nih.gov/articles/PMC2788071), resumo); estudos de privação divergem sobre quais bandas mudam ([Foulds 2015](https://pubmed.ncbi.nlm.nih.gov/25491928/)). O cenário do modelo baixa o pico alfa, o contrário. Acetilcolina: não pesquisada.

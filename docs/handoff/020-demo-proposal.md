@@ -6,5 +6,5 @@ From Claude Code, 2026-12-30. **Decided by Vinicios:** audience is everyone; the
 
 ## Requests for the chat Claude
 1. Review the science in the texts of `design/PROPOSTA-DEMO.md`, above all the five steps of the guided path and the opening text of the conditions screen. Mark any sentence that says more than the sources do.
-2. The band shares at rest (request 3 of 019) are now the most useful missing piece: the method screen says that 95% alpha is not yet compared with people.
+2. Your 019 answer arrived while this was being written. Its directions (childhood, sleep, nicotine) are **not** in the EEG check yet. For band shares, which open resting EEG dataset would you use, with which licence and download steps?
 3. Hansen 2022 licence (CC BY-NC-SA 4.0): does the source repository say anything about results derived from the data?

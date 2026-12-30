@@ -90,7 +90,7 @@ Ação principal: escolher um mecanismo. A comparação com o repouso aparece so
 ```
 
 - Um mecanismo por vez, porque só simulamos assim. Os resultados já vêm calculados: **a tela deve dizer isso** ("Resultados calculados antes; a página não simula na hora").
-- "Mais opções" abre acetilcolina, nicotina e sono, cada um com o seu aviso.
+- "Mais opções" abre acetilcolina, nicotina e sono, cada um com o seu aviso. A nicotina precisa de um aviso próprio: no modelo o ritmo cai (9,0 para 8,7 Hz), e estudos de EEG lidos só no resumo relatam o contrário (`docs/handoff/019-answer.md`). O sono não mostra ondas lentas.
 - Se nada muda, a tela diz: "Quase nada mudou. Neste modelo, a noradrenalina tem pouco efeito a partir do repouso."
 - Estados: carregando, sem 3D (gráfico e números continuam) e erro ("Não consegui carregar os resultados. Tentar de novo.").
 
@@ -136,7 +136,7 @@ Não há anotações salvas na versão pública.
 ### 6. Método e fontes
 Ação principal: **Ver as fontes**. Seções: como o modelo funciona, o que é suposição nossa, onde ele erra, dados e licenças, quem fez e com que ajuda de IA.
 
-Texto de "Onde ele erra": "No repouso simulado, 95% da potência fica na banda alfa e quase nada nas outras. Achamos esse ponto por tentativa, sabendo o alvo. Ainda falta comparar com medidas de pessoas."
+Texto de "Onde ele erra": "No repouso simulado, 95% da potência fica na banda alfa e quase nada nas outras. Em pessoas, as bandas variam de uma região para outra, e o sinal tem um fundo que o modelo não tem. Achamos esse ponto por tentativa, sabendo o alvo. Ainda não temos números de pessoas para comparar."
 
 ## Temas
 Três escolhas no topo: **Igual ao aparelho** (padrão), **Claro** e **Escuro**. O claro usa tom de papel, sem branco puro, para leitura e projetor. O escuro dá destaque ao cérebro. A escolha fica guardada só no navegador. As cores exatas serão propostas com amostras das telas, depois desta aprovação.
@@ -157,6 +157,9 @@ Navegador ──> peça intermediária (guarda a chave, conta o uso) ──> Gro
 ## Dados e licenças
 - Conexões e receptores vêm de Hansen 2022, com licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br): dar crédito, não usar para fins comerciais e, em material adaptado, manter a mesma licença.
 - Proposta: publicar só resultados da simulação, com crédito, sem o mapa A4B2 nem a tabela de conexões na primeira versão. **A confirmar:** se os resultados contam como material adaptado. O repositório ainda não tem licença.
+
+## Antes de construir
+A checagem com EEG ainda não usa a resposta 019 do Claude Science, que traz direções para infância, sono e nicotina. Isso precisa entrar antes da tela de Condições.
 
 ## Ordem de construção
 1. **Versão 1, sem IA:** Início, Percurso, Laboratório, Condições, Método, temas e dois idiomas, no GitHub Pages.
