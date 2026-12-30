@@ -308,3 +308,9 @@ Continuam só em resumo ou registro, e estão marcados assim onde aparecem: Smar
 | 2026-12-30 | 1 | Primeira revisão da literatura, só com resumos |
 
 **Rodada 4 (2026-12-30):** capítulo de fundamentos (do tecido à sensação) com manuais abertos, seção de IA, interfaces cerebrais e próteses para o TCC, e correção de duas citações do capítulo de fundamentos que não tinham página aberta por trás.
+
+## Rodada 7 (2026-12-30): lacunas de verificação
+
+- **Shine 2021, correção.** A página da Nature para o [Author Correction](https://doi.org/10.1038/s41593-021-00891-9) diz que faltavam o crédito de imagem da Fig. 3f e uma referência (van den Brink, Pfeffer e Donner, 2019), corrigidos no PDF e no HTML. Li isso por um resumo automático da página, não pelo texto. Nada indica mudança em números; os números do Shine continuam "não lidos na íntegra".
+- **Coronel-Oliveros 2021, "nova versão".** O Crossref registra uma "new version" do [artigo](https://doi.org/10.1371/journal.pcbi.1008737) datada de 2021-03-02, duas semanas após a publicação; o registro não diz o que mudou. Li o texto da versão do PubMed Central (apenas trechos: introdução, partes do modelo e discussão). Ficou confirmado: conectoma de 90 regiões (atlas AAL); os parâmetros α, β e r0 são estáticos (neuromodulação tônica); os próprios autores propõem, como trabalho futuro, mapas de receptores para a expressão heterogênea, que é o que o executor fará com o atlas de Hansen 2022. Os valores numéricos dos parâmetros não foram lidos; conferir no artigo antes de codificar.
+- **Não resolvido nesta rodada:** PET por sexo e fase do ciclo (duas buscas no PubMed devolveram só trabalhos sem relação), texto completo do Du 2023 e traçador de PET de ocitocina (não repetidos), fonte primária do Neuralink. Seguem abertos.

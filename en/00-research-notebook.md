@@ -308,3 +308,9 @@ These remain abstract only or record only, and are marked so where they appear: 
 | 2026-12-30 | 1 | First literature review, with abstracts only |
 
 **Round 4 (2026-12-30):** fundamentals chapter (from tissue to sensation) with open textbooks, section on AI, brain interfaces and prostheses for the thesis, and correction of two citations in the fundamentals chapter that had no opened page behind them.
+
+## Round 7 (2026-12-30): verification gaps
+
+- **Shine 2021, correction.** The Nature page for the [Author Correction](https://doi.org/10.1038/s41593-021-00891-9) says the image credit for Fig. 3f and one reference (van den Brink, Pfeffer and Donner, 2019) were missing and were fixed in the PDF and HTML. I read this through an automatic summary of the page, not the text. Nothing indicates changed numbers; Shine's numbers stay "not read in full".
+- **Coronel-Oliveros 2021, "new version".** Crossref records a "new version" of the [article](https://doi.org/10.1371/journal.pcbi.1008737) dated 2021-03-02, two weeks after publication; the record does not say what changed. I read the PubMed Central text of the version (passages only: introduction, parts of the model and discussion). Confirmed: 90-region connectome (AAL atlas); the parameters α, β and r0 are static (tonic neuromodulation); the authors themselves propose receptor maps for heterogeneous expression as future work, which is what the executor will do with the Hansen 2022 atlas. The numerical parameter values were not read; check them in the paper before coding.
+- **Not resolved this round:** PET by sex and cycle phase (two PubMed searches returned only unrelated work), full text of Du 2023 and the oxytocin PET tracer (not retried), a primary Neuralink source. Still open.
