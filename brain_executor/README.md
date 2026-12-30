@@ -19,6 +19,15 @@ python -m unittest
 
 `fetch` baixa cerca de 80 KB do atlas de receptores e uma tabela com a posição das regiões. `run` cria `output/run.html`, e `sweep` cria `output/sweep.html`, com a comparação com o artigo. Cada um leva em torno de um minuto.
 
+### Assistente de IA (opcional)
+Responde a perguntas com base nos guias e no caderno deste repositório, e nos resultados da última simulação. Usa a Groq e não precisa de nada além do Python.
+
+1. Crie uma conta e uma chave em [console.groq.com](https://console.groq.com/keys).
+2. No Windows, abra "Editar as variáveis de ambiente para sua conta" e crie `GROQ_API_KEY` com a chave. Nunca coloque a chave em arquivos deste repositório.
+3. Abra um terminal novo e rode `python -m brain_executor serve`. A página fica em `http://127.0.0.1:8000`, só neste computador.
+
+A pergunta e os trechos escolhidos são enviados à Groq: não escreva dados pessoais. A IA pode errar. Ela cita os trechos usados, e a página avisa quando aparece um link que não está no nosso material.
+
 ### O que a v0 mostra
 As mudanças bruscas de sincronia aparecem perto de onde o [artigo-base](https://doi.org/10.1371/journal.pcbi.1008737) as relata, mesmo com outro mapa de conexões:
 
@@ -39,6 +48,8 @@ As mudanças bruscas de sincronia aparecem perto de onde o [artigo-base](https:/
 ## English
 
 Simulates 100 cortical regions, one Jansen-Rit model each, coupled by a real connectome. It shows the signal, the strength of each rhythm and how much the regions oscillate together. The commands are the ones above, run from the repository root; reports are written to `output/`.
+
+Optional AI assistant: set `GROQ_API_KEY` ([create a key](https://console.groq.com/keys)) as an environment variable, never in a file here, and run `python -m brain_executor serve` or `python -m brain_executor ask "..." --lang en`. It answers from this repository's guides and the last run. Questions and passages are sent to Groq, so write no personal data; answers can be wrong.
 
 Sharp synchrony transitions appear near those in the [reference paper](https://doi.org/10.1371/journal.pcbi.1008737), despite a different connectome: α onset 0.14 to 0.18 (paper 0.3), α offset 0.7 to 0.8 (0.8), β 0.10 to 0.15 (0.1), r0 0.3 to 0.4 (0.33).
 

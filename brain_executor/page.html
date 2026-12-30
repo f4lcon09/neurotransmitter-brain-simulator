@@ -1,0 +1,50 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Simulador cerebral: assistente</title><style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--ink2:#666;--grid:#ddd;--accent:#1f6fc7}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--ink2:#a3a3a3;--grid:#3a3a3a;--accent:#6bb0f5}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.5rem;line-height:1.25;margin:0 0 .5rem}.top{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.warn{border:1px solid var(--ink2);border-radius:8px;padding:10px 14px;margin:16px 0}a{color:var(--accent)}
+textarea{box-sizing:border-box;width:100%;min-height:84px;font:inherit;padding:10px;border:1px solid var(--ink2);border-radius:8px;background:var(--bg);color:var(--ink)}
+button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--ink2);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}.ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ex button{text-align:left}
+article{border-top:1px solid var(--grid);margin-top:20px;padding-top:12px}.answer{white-space:pre-wrap;overflow-wrap:anywhere}
+.src{color:var(--ink2);font-size:.9rem;margin:.5rem 0;padding-left:0;list-style:none}label{display:block;margin-bottom:6px}
+</style></head><body>
+<div class="top"><nav id="reports"></nav><button id="lang" lang="en">English</button></div>
+<h1 data-t="title"></h1>
+<div class="warn"><strong data-t="warn"></strong> <span data-t="privacy"></span></div>
+<p id="nokey" class="warn" hidden data-t="nokey"></p>
+<div class="ex" id="examples"></div>
+<form id="form"><label for="q" data-t="label"></label><textarea id="q" maxlength="1000" required></textarea>
+<p><button id="send" data-t="send"></button> <span id="state" role="status"></span></p></form>
+<main id="log" aria-live="polite"></main>
+<script>
+const T={pt:{title:"Pergunte sobre o cérebro e a simulação",warn:"Material educativo. Não é diagnóstico nem conselho médico.",
+privacy:"A pergunta e trechos dos nossos guias são enviados à Groq. Não escreva dados pessoais. A IA pode errar: confira os trechos citados.",
+nokey:"Falta a chave da Groq. Crie a variável GROQ_API_KEY no computador e abra o programa de novo.",label:"Sua pergunta",send:"Perguntar",wait:"Procurando nos guias e escrevendo…",
+src:"Trechos consultados",bad:"Estes links não estão no nosso material e podem ser inventados:",fail:"Não consegui falar com o programa. Veja se ele ainda está aberto.",
+"run.html":"Sinais simulados","sweep.html":"Comparação com o artigo",
+ex:["O que é uma sinapse?","Qual é a diferença entre neurotransmissor e hormônio?","O que muda no cenário da nicotina, e o que é hipótese?"]},
+en:{title:"Ask about the brain and the simulation",warn:"Educational material. Not a diagnosis or medical advice.",
+privacy:"Your question and passages from our guides are sent to Groq. Do not write personal data. The AI can be wrong: check the cited passages.",
+nokey:"The Groq key is missing. Create the GROQ_API_KEY variable on this computer and open the program again.",label:"Your question",send:"Ask",wait:"Searching the guides and writing…",
+src:"Passages used",bad:"These links are not in our material and may be invented:",fail:"Could not reach the program. Check that it is still open.",
+"run.html":"Simulated signals","sweep.html":"Comparison with the paper",
+ex:["What is a synapse?","How do neurotransmitters and hormones differ?","What changes in the nicotine scenario, and what is a hypothesis?"]}};
+let lang="pt",reports=[];const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+function draw(){const t=T[lang];document.documentElement.lang=lang==="pt"?"pt-BR":"en";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+$("lang").textContent=lang==="pt"?"English":"Português";$("lang").lang=lang==="pt"?"en":"pt-BR";
+$("examples").replaceChildren(...t.ex.map(x=>{const b=el("button",x);b.type="button";b.onclick=()=>{$("q").value=x;$("q").focus()};return b}));
+$("reports").replaceChildren(...reports.flatMap(r=>{const a=el("a",t[r]);a.href="/"+r;return [a," "]}))}
+$("lang").onclick=()=>{lang=lang==="pt"?"en":"pt";draw()};
+$("form").onsubmit=async e=>{e.preventDefault();const t=T[lang],q=$("q").value.trim();if(!q||$("send").disabled)return;$("send").disabled=true;$("state").textContent=t.wait;
+const a=el("article","");a.append(el("strong",q));
+try{const r=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,lang})}),d=await r.json();
+a.append(el("p",d.answer||d.error,"answer"));if(d.answer){$("q").value="";
+if(d.unknown_links.length)a.append(el("p",t.bad+" "+d.unknown_links.join(" "),"warn"));
+if(d.sources.length){a.append(el("div",t.src,"src"));const u=el("ul","","src");d.sources.forEach(s=>u.append(el("li",s)));a.append(u)}}
+}catch{a.append(el("p",t.fail,"answer"))}
+$("log").prepend(a);$("state").textContent="";$("send").disabled=false};
+draw();fetch("/status").then(r=>r.json()).then(s=>{$("nokey").hidden=s.key;reports=s.reports;draw()}).catch(()=>{$("state").textContent=T[lang].fail});
+</script></body></html>

@@ -1,0 +1,112 @@
+import http.client
+import io
+import json
+import os
+import threading
+import unittest
+import urllib.error
+from unittest import mock
+
+from brain_executor import assistant as a
+from brain_executor.server import Handler, Server
+
+KEY = {"GROQ_API_KEY": "test-value"}
+
+
+def groq(text, reason="stop"):
+    return io.BytesIO(json.dumps({"choices": [{"message": {"content": text}, "finish_reason": reason}]}).encode())
+
+
+class TestAssistant(unittest.TestCase):
+    def test_search_finds_the_right_guide_and_respects_the_limit(self):
+        found = a.search("O que é ocitocina?")
+        self.assertTrue(found[0][0].startswith("02-"))
+        self.assertIn("ocitocina", found[0][3].lower())
+        self.assertLessEqual(sum(len(t) for _, _, _, t in found), a.CONTEXT)
+        self.assertEqual(a.search("xyzabc"), [])
+
+    def test_no_text_is_lost_when_splitting(self):
+        for lang, folder in a.FOLDERS.items():
+            joined = "".join("".join(t.split()) for _, _, _, t in a.passages(lang))
+            original = "".join("".join(p.read_text(encoding="utf-8").split()) for p in sorted((a.ROOT / folder).glob("0[0-5]-*.md")))
+            self.assertEqual(joined, original)
+
+    def test_split_sections_keep_their_reading_note(self):
+        note = "read in open text in passages"
+        text = a.build_messages("What was the word error rate in speech decoding?", "en")[1]["content"]
+        self.assertIn(note, text)
+
+    def test_greek_letters_are_searchable(self):
+        self.assertTrue(a.search("α e β"))
+
+    def test_link_check_wants_the_exact_link(self):
+        known = "see https://doi.org/10.1371/journal.pcbi.1008737."
+        self.assertEqual(a.unknown_links("10.1371/journal.pcbi.1008737 (https://doi.org/10.1371/journal.pcbi.1008737)", known), [])
+        self.assertEqual(a.unknown_links("https://doi.org/10.1371/journal.pcbi.10087 e 10.1234/abc", known),
+                         ["10.1234/abc", "https://doi.org/10.1371/journal.pcbi.10087"])
+
+    def test_redirects_are_not_followed(self):
+        self.assertIsNone(a.NoRedirect().redirect_request(None, None, 302, "", {}, "http://example.com"))
+
+    def test_message_carries_rules_evidence_and_fits_the_plan(self):
+        for q, lang in (("O que é ocitocina?", "pt"), ("What does EEG measure?", "en")):
+            messages = a.build_messages(q, lang)
+            text = " ".join(m["content"] for m in messages)
+            for part in ("Never give a diagnosis", "[hypothesis]", "nicotine-2023"):
+                self.assertIn(part, text)
+            self.assertLess(len(text) / 3 + a.MAX_ANSWER, 8000)  # about 3 characters per token, 8,000 tokens a minute
+
+    def test_invented_links_are_flagged(self):
+        with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open", return_value=groq("Veja https://doi.org/10.1/falso.")) as sent:
+            result = a.ask("O que é ocitocina?")
+        self.assertEqual(result["unknown_links"], ["https://doi.org/10.1/falso"])
+        self.assertNotIn("test-value", sent.call_args[0][0].data.decode())
+
+    def test_problems_become_clear_messages(self):
+        with mock.patch.dict(os.environ, {"GROQ_API_KEY": ""}), self.assertRaisesRegex(a.AssistantError, "GROQ_API_KEY"):
+            a.ask("oi, sinapse")
+        limit = urllib.error.HTTPError(a.URL, 429, "", {"retry-after": "7"}, None)
+        with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open", side_effect=limit), \
+                self.assertRaisesRegex(a.AssistantError, "7 s"):
+            a.ask("sinapse")
+        with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open", side_effect=http.client.BadStatusLine("")), \
+                self.assertRaises(a.AssistantError):
+            a.ask("sinapse")
+        with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open", return_value=groq("meia", "length")):
+            self.assertIn("cortada", a.ask("sinapse")["answer"])
+        with self.assertRaises(a.AssistantError):
+            a.ask("x" * (a.MAX_QUESTION + 1))
+
+
+class TestServer(unittest.TestCase):
+    def setUp(self):
+        self.server = Server(("127.0.0.1", 0), Handler)
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.addCleanup(self.server.server_close)
+        self.addCleanup(self.server.shutdown)
+
+    def send(self, method, path, body=None, **headers):
+        c = http.client.HTTPConnection("127.0.0.1", self.server.server_address[1], timeout=5)
+        c.request(method, path, body, {k.replace("_", "-"): v for k, v in headers.items()})
+        r = c.getresponse()
+        text = r.read().decode()
+        c.close()
+        return r.status, text
+
+    def test_page_and_answer(self):
+        self.assertEqual(self.send("GET", "/")[0], 200)
+        self.assertEqual(self.send("GET", "/../CLAUDE.md")[0], 404)
+        with mock.patch("brain_executor.server.ask", return_value={"answer": "ok"}):
+            status, text = self.send("POST", "/ask", '{"question": "sinapse"}', Content_Type="application/json")
+        self.assertEqual((status, json.loads(text)), (200, {"answer": "ok"}))
+
+    def test_other_sites_and_bad_requests_are_refused(self):
+        self.assertEqual(self.send("GET", "/status", Host="example.com")[0], 403)
+        self.assertEqual(self.send("POST", "/ask", "{}", Origin="http://example.com", Content_Type="application/json")[0], 403)
+        for body, kind in (("{}", "application/json"), ('{"question": "a"}', "text/plain"), ("[1]", "application/json"),
+                           ('{"question": 1}', "application/json"), ("[" * 15000, "application/json")):
+            self.assertEqual(self.send("POST", "/ask", body, Content_Type=kind)[0], 400)
+
+    def test_a_second_server_on_the_same_port_is_refused(self):
+        with self.assertRaises(OSError):
+            Server(self.server.server_address, Handler)
