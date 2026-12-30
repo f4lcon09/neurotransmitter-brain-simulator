@@ -28,6 +28,15 @@ class TestMeasures(unittest.TestCase):
         self.assertLess(m.segregation(one), 0.01)
         self.assertGreater(m.segregation(two), 0.3)
 
+    def test_regional_locking_singles_out_the_free_region(self):
+        rng = np.random.default_rng(0)
+        shared = np.sin(2 * np.pi * 6 * T)[:, None]
+        v = np.repeat(shared, 5, 1) * [1, 1, 1, 2, 1] + rng.normal(0, 0.1, (len(T), 5))
+        v[:, 4] = rng.normal(0, 1, len(T))
+        r = m.regional(v, FS)
+        self.assertGreater(r["locking"][:4].min(), 2 * r["locking"][4])
+        self.assertAlmostEqual(r["sd_mv"][3] / r["sd_mv"][0], 2, delta=0.1)
+
     def test_pair_locking_sees_phases_that_cancel_out(self):
         rng = np.random.default_rng(0)
         common = np.cumsum(rng.normal(0.2, 0.3, (12000, 1)), 0)

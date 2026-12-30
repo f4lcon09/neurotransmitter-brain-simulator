@@ -95,6 +95,11 @@ class TestServer(unittest.TestCase):
 
     def test_page_and_answer(self):
         self.assertEqual(self.send("GET", "/")[0], 200)
+        self.assertEqual(self.send("GET", "/brain")[0], 200)
+        with mock.patch("brain_executor.server.region_data", side_effect=FileNotFoundError):
+            status, text = self.send("GET", "/regions")
+        self.assertEqual(status, 404)
+        self.assertIn("fetch", text)
         self.assertEqual(self.send("GET", "/../CLAUDE.md")[0], 404)
         with mock.patch("brain_executor.server.ask", return_value={"answer": "ok"}):
             status, text = self.send("POST", "/ask", '{"question": "sinapse"}', Content_Type="application/json")

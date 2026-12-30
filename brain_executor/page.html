@@ -11,7 +11,7 @@ button:disabled{opacity:.5;cursor:default}.ex{display:flex;flex-wrap:wrap;gap:8p
 article{border-top:1px solid var(--grid);margin-top:20px;padding-top:12px}.answer{white-space:pre-wrap;overflow-wrap:anywhere}
 .src{color:var(--ink2);font-size:.9rem;margin:.5rem 0;padding-left:0;list-style:none}label{display:block;margin-bottom:6px}
 </style></head><body>
-<div class="top"><nav id="reports"></nav><button id="lang" lang="en">English</button></div>
+<div class="top"><nav><a href="/brain" data-t="brain"></a> <span id="reports"></span></nav><button id="lang" lang="en">English</button></div>
 <h1 data-t="title"></h1>
 <div class="warn"><strong data-t="warn"></strong> <span data-t="privacy"></span></div>
 <p id="nokey" class="warn" hidden data-t="nokey"></p>
@@ -20,13 +20,13 @@ article{border-top:1px solid var(--grid);margin-top:20px;padding-top:12px}.answe
 <p><button id="send" data-t="send"></button> <span id="state" role="status"></span></p></form>
 <main id="log" aria-live="polite"></main>
 <script>
-const T={pt:{title:"Pergunte sobre o cérebro e a simulação",warn:"Material educativo. Não é diagnóstico nem conselho médico.",
+const T={pt:{brain:"Cérebro 3D",title:"Pergunte sobre o cérebro e a simulação",warn:"Material educativo. Não é diagnóstico nem conselho médico.",
 privacy:"A pergunta e trechos dos nossos guias são enviados à Groq. Não escreva dados pessoais. A IA pode errar: confira os trechos citados.",
 nokey:"Falta a chave da Groq. Crie a variável GROQ_API_KEY no computador e abra o programa de novo.",label:"Sua pergunta",send:"Perguntar",wait:"Procurando nos guias e escrevendo…",
 src:"Trechos consultados",bad:"Estes links não estão no nosso material e podem ser inventados:",fail:"Não consegui falar com o programa. Veja se ele ainda está aberto.",
 "run.html":"Sinais simulados","sweep.html":"Comparação com o artigo",
 ex:["O que é uma sinapse?","Qual é a diferença entre neurotransmissor e hormônio?","O que muda no cenário da nicotina, e o que é hipótese?"]},
-en:{title:"Ask about the brain and the simulation",warn:"Educational material. Not a diagnosis or medical advice.",
+en:{brain:"3D brain",title:"Ask about the brain and the simulation",warn:"Educational material. Not a diagnosis or medical advice.",
 privacy:"Your question and passages from our guides are sent to Groq. Do not write personal data. The AI can be wrong: check the cited passages.",
 nokey:"The Groq key is missing. Create the GROQ_API_KEY variable on this computer and open the program again.",label:"Your question",send:"Ask",wait:"Searching the guides and writing…",
 src:"Passages used",bad:"These links are not in our material and may be invented:",fail:"Could not reach the program. Check that it is still open.",

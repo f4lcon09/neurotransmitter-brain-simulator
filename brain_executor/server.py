@@ -1,4 +1,4 @@
-"""Local page for the assistant: http://127.0.0.1:8000. This computer only.
+"""Local pages, 3D brain and AI assistant: http://127.0.0.1:8000. This computer only.
 
 The page talks to this server and the server talks to Groq, so the key stays out of the
 browser. A public site would need its own server with a visitor limit; do not expose this one.
@@ -8,11 +8,25 @@ import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+from . import atlas, surface
 from .assistant import ROOT, AssistantError, ask
+from .params import load_scenario
 
 PAGE = Path(__file__).parent / "page.html"
+BRAIN = Path(__file__).parent / "brain.html"
+MISSING = ("Faltam os dados do 3D. Rode: python -m brain_executor fetch, depois python -m brain_executor run. / "
+           "3D data missing. Run the two commands above.")
 REPORTS = ("run.html", "sweep.html")
 MAX_BODY = 20_000
+
+
+def region_data(folder=ROOT / "output"):
+    """Results per region of the last `run`, with names, texts and the receptor map."""
+    data = json.loads((folder / "regions.json").read_text(encoding="utf-8"))
+    for name, values in data["scenarios"].items():
+        s = load_scenario(name)
+        values.update({k: getattr(s, k) for k in ("title_pt", "title_en", "caveat_pt", "caveat_en")})
+    return data | {"names": surface.region_names(), "a4b2": atlas.a4b2_z().round(3).tolist()}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -21,7 +35,7 @@ class Handler(BaseHTTPRequestHandler):
     def reply(self, code, body, kind="application/json"):
         data = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode()
         self.send_response(code)
-        self.send_header("Content-Type", f"{kind}; charset=utf-8")
+        self.send_header("Content-Type", kind if kind == "application/octet-stream" else f"{kind}; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("X-Content-Type-Options", "nosniff")
         self.end_headers()
@@ -43,6 +57,16 @@ class Handler(BaseHTTPRequestHandler):
         name = self.path.split("?")[0].lstrip("/")
         if name == "":
             self.reply(200, PAGE.read_bytes(), "text/html")
+        elif name == "brain":
+            self.reply(200, BRAIN.read_bytes(), "text/html")
+        elif name in ("mesh", "regions"):
+            try:
+                if name == "mesh":
+                    self.reply(200, surface.mesh_bytes(), "application/octet-stream")
+                else:
+                    self.reply(200, region_data())
+            except (FileNotFoundError, ValueError, KeyError):
+                self.reply(404, {"error": MISSING})
         elif name == "status":
             self.reply(200, {"key": bool(os.environ.get("GROQ_API_KEY", "").strip()),
                              "reports": [r for r in REPORTS if (ROOT / "output" / r).exists()]})

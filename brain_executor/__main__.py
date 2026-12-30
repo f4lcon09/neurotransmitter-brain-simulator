@@ -5,9 +5,9 @@ from pathlib import Path
 
 import numpy as np
 
-from . import atlas, report
+from . import atlas, report, surface
 from .params import load_scenario, scenario_names
-from .run import METRICS, run_scenarios, run_sweeps
+from .run import METRICS, regional_results, run_scenarios, run_sweeps
 
 
 def main():
@@ -26,7 +26,7 @@ def main():
     q = sub.add_parser("ask", help="pergunta à IA (Groq) / asks the AI (Groq)")
     q.add_argument("question")
     q.add_argument("--lang", choices=("pt", "en"), default="pt")
-    p = sub.add_parser("serve", help="abre a página local da IA / opens the local AI page")
+    p = sub.add_parser("serve", help="abre a página local: cérebro 3D e IA / opens the local page: 3D brain and AI")
     p.add_argument("--port", type=int, default=8000)
     args = parser.parse_args()
     if args.command == "serve":
@@ -46,7 +46,7 @@ def main():
             print("Links fora do nosso material / links not in our material:", *r["unknown_links"])
         return
     if args.command == "fetch":
-        new = atlas.fetch() + (['centroids.csv'] if atlas.fetch_centroids() else [])
+        new = atlas.fetch() + (['centroids.csv'] if atlas.fetch_centroids() else []) + surface.fetch()
         print(f"Baixados / downloaded: {', '.join(new) or 'nada novo / nothing new'} ({atlas.DATA_DIR})")
         return
     if args.seconds < 20 or args.seeds < 1:
@@ -62,6 +62,7 @@ def main():
             args.out.mkdir(parents=True, exist_ok=True)
             means = {n: {m: round(float(np.mean([x[m] for x in r])), 3) for m in METRICS} for n, r in results.items()}
             (args.out / "run.json").write_text(json.dumps(means), encoding="utf-8")  # read by the AI assistant
+            (args.out / "regions.json").write_text(json.dumps(regional_results(results)), encoding="utf-8")  # read by the 3D page
             for s in scenarios:
                 print(s.title_pt, *(f"{m}={report.spread([x[m] for x in results[s.name]])}" for m in METRICS), sep="\n  ")
         else:

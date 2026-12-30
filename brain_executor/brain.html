@@ -1,0 +1,109 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Simulador cerebral: cérebro 3D</title><style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#191919;--ink2:#666;--grid:#ddd;--accent:#1f6fc7}
+@media(prefers-color-scheme:dark){:root{--bg:#191919;--ink:#efefef;--ink2:#a3a3a3;--grid:#3a3a3a;--accent:#6bb0f5}}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:24px 16px}
+h1{font-size:1.5rem;line-height:1.25;margin:.5rem 0}.row{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:end;margin:12px 0}.top{justify-content:space-between}
+.warn{border:1px solid var(--ink2);border-radius:8px;padding:10px 14px;margin:16px 0}a{color:var(--accent)}label{display:block;font-size:.9rem;color:var(--ink2)}
+button,select{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--ink2);border-radius:8px;background:var(--bg);color:var(--ink);max-width:100%}button{cursor:pointer}
+#stage{position:relative}canvas{display:block;width:100%;height:min(62vh,520px);touch-action:none;cursor:grab;border:1px solid var(--grid);border-radius:8px;box-sizing:border-box}
+#tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--ink2);border-radius:6px;padding:4px 10px;font-size:.9rem;max-width:240px}
+#ramp{height:12px;border-radius:6px;max-width:360px}.ends{display:flex;justify-content:space-between;max-width:360px;font-size:.9rem}.note{color:var(--ink2);font-size:.9rem;margin:.4rem 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:.9rem;width:100%}th,td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--grid)}td{font-variant-numeric:tabular-nums}
+summary{min-height:44px;line-height:44px;cursor:pointer}
+</style></head><body>
+<div class="row top"><nav><a href="/" data-t="ask"></a></nav><button id="lang"></button></div>
+<h1 data-t="title"></h1>
+<div class="warn"><strong data-t="warn"></strong> <span data-t="template"></span></div>
+<p id="problem" class="warn" role="alert" hidden></p>
+<div id="app" hidden>
+<div class="row"><div><label for="scenario" data-t="scenario"></label><select id="scenario"></select></div>
+<div><label for="metric" data-t="metric"></label><select id="metric"></select></div><button id="play"></button></div>
+<p class="note" id="caveat"></p>
+<div id="stage"><canvas id="gl" tabindex="0" role="img"></canvas><div id="tip" hidden></div></div>
+<div class="row" id="views"></div>
+<div id="ramp"></div><div class="ends"><span id="lo"></span><span id="hi"></span></div>
+<p class="note" id="about"></p><p class="note" data-t="help"></p>
+<details><summary data-t="table"></summary><div class="scroll"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table></div></details>
+<p class="note" data-t="credit"></p>
+</div>
+<script>
+const T={pt:{ask:"Perguntar à IA",title:"Cérebro 3D da simulação",warn:"Simulação educacional. Não é diagnóstico nem conselho médico.",
+template:"A forma é um cérebro médio, não o de uma pessoa. As cores vêm do nosso modelo.",scenario:"Cenário",metric:"O que as cores mostram",
+play:"Tocar",pause:"Pausar",table:"Ver os valores em tabela",help:"Arraste para girar, ou use as setas do teclado. Passe o mouse ou toque numa região para ver o nome e o valor. Cinza-escuro: área sem córtex, onde não há simulação.",
+credit:"Regiões: Schaefer 2018 (CBIG, MIT). Superfície: fsaverage5, feita com o FreeSurfer. Conexões e receptores: Hansen 2022 (CC BY-NC-SA 4.0).",
+views:{left:"Esquerda",right:"Direita",front:"Frente",back:"Trás",top:"Cima",in:"Aproximar",out:"Afastar"},side:{LH:"esquerdo",RH:"direito"},region:"Região",value:"Valor",
+metrics:{movie:["Sinal ao longo do tempo (mV)","Quatro segundos de uma repetição, 10 vezes mais devagar. Vermelho: acima da média da região. Azul: abaixo. Tudo mudando de cor junto quer dizer que as regiões estão sincronizadas."],
+sd_mv:["Tamanho da oscilação (mV)","Quanto o sinal de cada região varia. A escala cobre só a faixa encontrada, entre todos os cenários: diferenças pequenas podem parecer grandes."],
+locking:["Ligação com as outras regiões (0 a 1)","Travamento de fase médio com as outras 99 regiões. Perto de 1: mantém o mesmo ritmo que elas."],
+a4b2:["Receptor A4B2 (medido, não simulado)","Densidade do receptor de nicotina e acetilcolina, de exames de PET em grupo. Zero é a média das regiões; a unidade é o desvio padrão."]},
+nets:{Vis:"Visual",SomMot:"Movimento e tato",DorsAttn:"Atenção dorsal",SalVentAttn:"Saliência e atenção",Limbic:"Límbica",Cont:"Controle",Default:"Modo padrão"},
+nogl:"Este navegador não conseguiu abrir o 3D (WebGL).",fail:"Não consegui carregar os dados. Veja se o programa ainda está aberto."},
+en:{ask:"Ask the AI",title:"3D brain of the simulation",warn:"Educational simulation. Not a diagnosis or medical advice.",
+template:"The shape is an average brain, not a person's. The colors come from our model.",scenario:"Scenario",metric:"What the colors show",
+play:"Play",pause:"Pause",table:"See the values in a table",help:"Drag to rotate, or use the arrow keys. Hover over or tap a region for its name and value. Dark gray: no cortex there, so nothing is simulated.",
+credit:"Regions: Schaefer 2018 (CBIG, MIT). Surface: fsaverage5, made with FreeSurfer. Connections and receptors: Hansen 2022 (CC BY-NC-SA 4.0).",
+views:{left:"Left",right:"Right",front:"Front",back:"Back",top:"Top",in:"Zoom in",out:"Zoom out"},side:{LH:"left",RH:"right"},region:"Region",value:"Value",
+metrics:{movie:["Signal over time (mV)","Four seconds of one repetition, 10 times slower. Red: above the region's mean. Blue: below. Everything changing color together means the regions are synchronized."],
+sd_mv:["Size of the oscillation (mV)","How much each region's signal varies. The scale covers only the range found across scenarios, so small differences can look large."],
+locking:["Link with the other regions (0 to 1)","Mean phase locking with the other 99 regions. Near 1: it keeps the same rhythm as they do."],
+a4b2:["A4B2 receptor (measured, not simulated)","Density of the nicotine and acetylcholine receptor, from group PET scans. Zero is the mean of the regions; the unit is the standard deviation."]},
+nets:{Vis:"Visual",SomMot:"Movement and touch",DorsAttn:"Dorsal attention",SalVentAttn:"Salience and attention",Limbic:"Limbic",Cont:"Control",Default:"Default mode"},
+nogl:"This browser could not open the 3D view (WebGL).",fail:"Could not load the data. Check that the program is still open."}};
+const $=id=>document.getElementById(id),el=(t,x)=>{const e=document.createElement(t);e.textContent=x;return e};
+const SEQ=[[205,226,251],[57,135,229],[13,54,107]],DIV=[[42,120,214],[227,227,224],[227,73,72]];
+let lang="pt",D,problem="",gl,metric="movie",scenario,time=0,playing=false,yaw=Math.PI,pitch=.15,zoom=1,draw3=()=>{},pick=()=>0,chosen=0;
+const mix=(r,t)=>{t=Math.min(1,Math.max(0,t))*2;const i=t<1?0:1;return r[i].map((a,k)=>Math.round(a+(r[i+1][k]-a)*(t-i)))};
+function range(){const all=Object.values(D.scenarios);if(metric==="locking")return[0,1];if(metric==="sd_mv"){const v=all.flatMap(s=>s.sd_mv);return[Math.min(...v),Math.max(...v)]}
+const m=metric==="a4b2"?Math.max(...D.a4b2.map(Math.abs)):Math.max(...all.flatMap(s=>s.movie.flat().map(Math.abs)));return[-m,m]}
+let span=[0,1];
+function values(){const s=D.scenarios[scenario];if(metric==="a4b2")return D.a4b2;if(metric!=="movie")return s[metric];
+const f=Math.min(time*D.movie_fs,s.movie.length-1),i=Math.floor(f),n=s.movie[Math.min(i+1,s.movie.length-1)];return s.movie[i].map((a,k)=>a+(n[k]-a)*(f-i))}
+const colors=()=>metric==="movie"||metric==="a4b2"?DIV:SEQ;
+function name(i){const[,side,net,...rest]=D.names[i].split("_");return`${T[lang].nets[net]} ${rest.join(" ")} (${T[lang].side[side]})`}
+const show=v=>v.toLocaleString(lang==="pt"?"pt-BR":"en",{minimumFractionDigits:2,maximumFractionDigits:2});
+function paint(){const v=values(),px=new Uint8Array(128*4).fill(255);px.set([88,84,80,255]);v.forEach((x,i)=>px.set(mix(colors(),(x-span[0])/(span[1]-span[0])),(i+1)*4));draw3(px);
+if(chosen)$("tip").textContent=`${name(chosen-1)}: ${show(v[chosen-1])}`}
+function table(){const t=T[lang];$("head").replaceChildren(el("th",t.region),el("th",t.value));$("body").replaceChildren(...values().map((x,i)=>{const r=document.createElement("tr");r.append(el("td",name(i)),el("td",show(x)));return r}))}
+function texts(){const t=T[lang];document.documentElement.lang=lang==="pt"?"pt-BR":"en";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
+$("lang").textContent=lang==="pt"?"English":"Português";$("lang").lang=lang==="pt"?"en":"pt-BR";$("problem").hidden=!problem;$("problem").textContent=t[problem]||problem;if(!D)return;
+$("scenario").replaceChildren(...Object.entries(D.scenarios).map(([k,s])=>{const o=el("option",s["title_"+lang]);o.value=k;return o}));$("scenario").value=scenario;
+$("metric").replaceChildren(...Object.entries(t.metrics).map(([k,m])=>{const o=el("option",m[0]);o.value=k;return o}));$("metric").value=metric;
+$("play").textContent=playing?t.pause:t.play;$("play").hidden=metric!=="movie";$("caveat").textContent=D.scenarios[scenario]["caveat_"+lang];$("about").textContent=t.metrics[metric][1];
+$("lo").textContent=show(span[0]);$("hi").textContent=show(span[1]);$("ramp").style.background=`linear-gradient(90deg,${colors().map(c=>`rgb(${c})`)})`;$("gl").setAttribute("aria-label",`${t.title}. ${t.metrics[metric][0]}`);
+[...$("views").children].forEach(b=>b.textContent=t.views[b.dataset.v]);table();paint()}
+function start(buffer){const c=$("gl");gl=c.getContext("webgl",{antialias:true});if(!gl){problem="nogl";$("stage").hidden=true;return}
+const[nv,nf]=new Uint32Array(buffer,0,2),P=new Float32Array(buffer,8,nv*3),F=new Uint16Array(buffer,8+nv*12,nf*3),R=new Uint8Array(buffer,8+nv*12+nf*6,nf),N=new Float32Array(nv*3);
+let mid=[0,0,0],lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];for(let i=0;i<nv*3;i++){lo[i%3]=Math.min(lo[i%3],P[i]);hi[i%3]=Math.max(hi[i%3],P[i])}mid=lo.map((a,k)=>(a+hi[k])/2);const size=Math.max(...hi.map((a,k)=>a-lo[k]))/2;
+for(let t=0;t<nf;t++){const[a,b,d]=[F[3*t]*3,F[3*t+1]*3,F[3*t+2]*3],u=[0,1,2].map(k=>P[b+k]-P[a+k]),w=[0,1,2].map(k=>P[d+k]-P[a+k]),n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];for(const v of[a,b,d])for(let k=0;k<3;k++)N[v+k]+=n[k]}
+const V=new Float32Array(nf*21);for(let t=0;t<nf;t++)for(let j=0;j<3;j++){const v=F[3*t+j]*3,o=(3*t+j)*7,l=Math.hypot(N[v],N[v+1],N[v+2])||1;for(let k=0;k<3;k++){V[o+k]=(P[v+k]-mid[k])/size;V[o+3+k]=N[v+k]/l}V[o+6]=R[t]}
+const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);return x},g=gl.createProgram();
+gl.attachShader(g,sh(gl.VERTEX_SHADER,`attribute vec3 p,n;attribute float r;uniform vec3 X,Y,E;uniform vec2 s;varying float l,q;void main(){q=r;l=max(dot(n,E),0.);gl_Position=vec4(dot(p,X)*s.x,dot(p,Y)*s.y,-dot(p,E)*.4,1.);}`));
+gl.attachShader(g,sh(gl.FRAGMENT_SHADER,`precision mediump float;varying float l,q;uniform sampler2D c;uniform float k,h;void main(){float r=floor(q+.5);if(k>.5){gl_FragColor=vec4(r/255.,0.,0.,1.);return;}vec3 a=texture2D(c,vec2((r+.5)/128.,.5)).rgb;if(h>.5&&abs(r-h)<.5)a=mix(a,vec3(1.,.85,.1),.45);gl_FragColor=vec4(a*(.5+.5*l),1.);}`));
+gl.linkProgram(g);if(!gl.getProgramParameter(g,gl.LINK_STATUS)){problem="nogl";$("stage").hidden=true;return}gl.useProgram(g);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,V,gl.STATIC_DRAW);[["p",3,0],["n",3,12],["r",1,24]].forEach(([a,n,o])=>{const i=gl.getAttribLocation(g,a);gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,gl.FLOAT,false,28,o)});
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());for(const[a,b]of[["MIN_FILTER","NEAREST"],["MAG_FILTER","NEAREST"],["WRAP_S","CLAMP_TO_EDGE"],["WRAP_T","CLAMP_TO_EDGE"]])gl.texParameteri(gl.TEXTURE_2D,gl["TEXTURE_"+a],gl[b]);
+gl.enable(gl.DEPTH_TEST);const U=n=>gl.getUniformLocation(g,n),loc={X:U("X"),Y:U("Y"),E:U("E"),s:U("s"),k:U("k"),h:U("h")};
+const scene=k=>{const w=Math.round(c.clientWidth*devicePixelRatio),h=Math.round(c.clientHeight*devicePixelRatio);if(c.width!==w||c.height!==h){c.width=w;c.height=h}gl.viewport(0,0,w,h);
+const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch),m=Math.min(w,h)*.9*zoom;gl.uniform3f(loc.E,cp*cy,cp*sy,sp);gl.uniform3f(loc.X,-sy,cy,0);gl.uniform3f(loc.Y,-sp*cy,-sp*sy,cp);gl.uniform2f(loc.s,m/w,m/h);gl.uniform1f(loc.k,k);gl.uniform1f(loc.h,chosen);
+gl.clearColor(0,0,0,k?1:0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,nf*3)};
+draw3=px=>{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,128,1,0,gl.RGBA,gl.UNSIGNED_BYTE,px);scene(0)};
+pick=(x,y)=>{scene(1);const o=new Uint8Array(4);gl.readPixels(Math.floor(x*devicePixelRatio),c.height-1-Math.floor(y*devicePixelRatio),1,1,gl.RGBA,gl.UNSIGNED_BYTE,o);return o[0]};
+let drag=null;const hover=e=>{const b=c.getBoundingClientRect(),x=e.clientX-b.left-c.clientLeft,y=e.clientY-b.top-c.clientTop;chosen=pick(x,y);const t=$("tip");t.hidden=!chosen;paint();if(chosen){t.style.left=Math.max(0,Math.min(x+14,c.clientWidth-t.offsetWidth))+"px";t.style.top=Math.max(0,y-t.offsetHeight-10)+"px"}};
+const turn=(a,b)=>{yaw-=a;pitch=Math.min(1.57,Math.max(-1.57,pitch+b));paint()};
+c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);hover(e)};c.onpointerup=c.onpointercancel=()=>drag=null;
+c.onpointermove=e=>{if(!drag)return hover(e);const[a,b]=drag;drag=[e.clientX,e.clientY];if(Math.hypot(drag[0]-a,drag[1]-b)>0){$("tip").hidden=true;chosen=0;turn((drag[0]-a)*.008,(drag[1]-b)*.008)}};
+c.onpointerleave=()=>{if(!drag){chosen=0;$("tip").hidden=true;paint()}};
+c.onkeydown=e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,-.12],ArrowDown:[0,.12]}[e.key];if(k){e.preventDefault();turn(...k)}};
+const go={left:[Math.PI,0],right:[0,0],front:[Math.PI/2,0],back:[-Math.PI/2,0],top:[-Math.PI/2,1.57]};
+["left","right","front","back","top","in","out"].forEach(v=>{const b=document.createElement("button");b.dataset.v=v;b.onclick=()=>{if(go[v])[yaw,pitch]=go[v];else zoom=Math.min(4,Math.max(.6,zoom*(v==="in"?1.25:.8)));paint()};$("views").append(b)});
+new ResizeObserver(paint).observe(c)}
+let last=0;const tick=now=>{if(!playing)return;time=(time+Math.min(now-last,100)/1000/10)%(D.scenarios[scenario].movie.length/D.movie_fs);last=now;paint();requestAnimationFrame(tick)};
+$("play").onclick=()=>{playing=!playing;last=performance.now();texts();if(playing)requestAnimationFrame(tick)};
+$("lang").onclick=()=>{lang=lang==="pt"?"en":"pt";texts()};
+$("scenario").onchange=e=>{scenario=e.target.value;texts()};
+$("metric").onchange=e=>{metric=e.target.value;playing=false;span=range();texts()};
+texts();
+(async()=>{try{const r=await fetch("/regions"),d=await r.json();if(!r.ok){problem=d.error;return texts()}const m=await fetch("/mesh");if(!m.ok){problem=(await m.json()).error;return texts()}
+const b=await m.arrayBuffer();D=d;scenario=Object.keys(d.scenarios)[0];span=range();$("app").hidden=false;start(b)}catch(e){console.error(e);problem="fail"}texts()})();
+</script></body></html>

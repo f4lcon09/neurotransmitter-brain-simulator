@@ -5,11 +5,12 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 
 from . import atlas
-from .measures import summarize
+from .measures import regional, summarize
 from .model import normalize_rows, receptor_gain, simulate
 from .params import load_scenario
 
 FS = 200
+MOVIE_FS = 50  # frames per second of simulated time kept for the 3D page
 METRICS = ("peak_hz", "sd_mv", "aperiodic_slope", "integration", "metastability",
            "pair_locking", "pair_control", "segregation")
 # name -> (swept parameter, values, fixed parameters, transitions reported in the paper)
@@ -34,7 +35,8 @@ def _scenario_job(job):
     name, duration, discard, seed = job
     weights = normalize_rows(atlas.connectome())
     v = simulate(regional_values(load_scenario(name)), weights, duration, discard, seed, fs=FS)[:, 0]
-    return summarize(v, FS) | {"trace": v[: 4 * FS, ::25] if seed == 0 else None}
+    movie = v[: 4 * FS, :][::FS // MOVIE_FS] - v.mean(0) if seed == 0 else None
+    return summarize(v, FS) | {"trace": v[: 4 * FS, ::25] if seed == 0 else None, "regional": regional(v, FS), "movie": movie}
 
 
 def _sweep_job(job):
@@ -57,6 +59,15 @@ def _parallel(function, jobs):
 def run_scenarios(names, duration=60, discard=10, seeds=3):
     results = _parallel(_scenario_job, [(n, duration, discard, s) for n in names for s in range(seeds)])
     return {n: results[i * seeds:(i + 1) * seeds] for i, n in enumerate(names)}
+
+
+def regional_results(results):
+    """What the 3D page shows: seed means per region, and four seconds of the first seed."""
+    out = {}
+    for name, runs in results.items():
+        out[name] = {m: np.mean([r["regional"][m] for r in runs], 0).round(3).tolist() for m in runs[0]["regional"]}
+        out[name]["movie"] = runs[0]["movie"].round(1).tolist()
+    return {"seeds": len(runs), "movie_fs": MOVIE_FS, "scenarios": out}
 
 
 def run_sweeps(names=tuple(SWEEPS), duration=60, discard=10, seeds=3, dt=1e-3):

@@ -17,7 +17,10 @@ python -m brain_executor sweep
 python -m unittest
 ```
 
-`fetch` baixa cerca de 80 KB do atlas de receptores e uma tabela com a posição das regiões. `run` cria `output/run.html`, e `sweep` cria `output/sweep.html`, com a comparação com o artigo. Cada um leva em torno de um minuto.
+`fetch` baixa cerca de 80 KB do atlas de receptores mais a posição das regiões e a superfície do cérebro (cerca de 570 KB). `run` cria `output/run.html`, e `sweep` cria `output/sweep.html`, com a comparação com o artigo. Cada um leva em torno de um minuto.
+
+### Cérebro 3D
+Rode `fetch`, depois `run` com os cenários desejados e `python -m brain_executor serve`. Abra `http://127.0.0.1:8000/brain`. As 100 regiões são coloridas pelo sinal ao longo do tempo, pelo tamanho da oscilação, pela ligação com as outras regiões ou pelo mapa do receptor A4B2. A forma é um cérebro médio, não o de uma pessoa.
 
 ### Assistente de IA (opcional)
 Responde a perguntas com base nos guias e no caderno deste repositório, e nos resultados da última simulação. Usa a Groq e não precisa de nada além do Python.
@@ -49,6 +52,8 @@ As mudanças bruscas de sincronia aparecem perto de onde o [artigo-base](https:/
 
 Simulates 100 cortical regions, one Jansen-Rit model each, coupled by a real connectome. It shows the signal, the strength of each rhythm and how much the regions oscillate together. The commands are the ones above, run from the repository root; reports are written to `output/`.
 
+3D brain: after `fetch` and `run`, start `python -m brain_executor serve` and open `http://127.0.0.1:8000/brain`. The shape is an average template, not a person's brain.
+
 Optional AI assistant: set `GROQ_API_KEY` ([create a key](https://console.groq.com/keys)) as an environment variable, never in a file here, and run `python -m brain_executor serve` or `python -m brain_executor ask "..." --lang en`. It answers from this repository's guides and the last run. Questions and passages are sent to Groq, so write no personal data; answers can be wrong.
 
 Sharp synchrony transitions appear near those in the [reference paper](https://doi.org/10.1371/journal.pcbi.1008737), despite a different connectome: α onset 0.14 to 0.18 (paper 0.3), α offset 0.7 to 0.8 (0.8), β 0.10 to 0.15 (0.1), r0 0.3 to 0.4 (0.33).
@@ -70,3 +75,5 @@ Limits: the "typical" working point is our choice and is almost fully synchroniz
 Connectome and receptor map: [Hansen 2022](https://doi.org/10.1038/s41593-022-01186-3), [netneurolab/hansen_receptors](https://github.com/netneurolab/hansen_receptors), CC BY-NC-SA 4.0 (non-commercial). Downloaded on demand, not stored in this repository.
 
 Region centers: [Schaefer 2018](https://doi.org/10.1093/cercor/bhx179), [ThomasYeoLab/CBIG](https://github.com/ThomasYeoLab/CBIG), MIT. Also downloaded on demand.
+
+Brain surface: fsaverage5, made with [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/), from the copy in [nilearn](https://nilearn.github.io/dev/modules/description/fsaverage.html), which lists its license as unknown. Downloaded on demand and never stored here.

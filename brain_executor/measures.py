@@ -94,6 +94,14 @@ def segregation(ph):
     return float(max(side @ m @ side / (2 * total), 0))
 
 
+def regional(v, fs):
+    """Per region: oscillation size, peak rhythm and mean phase locking with the other regions."""
+    peak = peak_frequency(*spectrum(v, fs))
+    z = np.exp(1j * phases(v, fs, peak.mean()))
+    w = np.abs(z.T @ z.conj()) / len(z)
+    return {"sd_mv": v.std(axis=0), "peak_hz": peak, "locking": (w.sum(0) - np.diag(w)) / (len(w) - 1)}
+
+
 def summarize(v, fs):
     f, power = spectrum(v, fs)
     peak = peak_frequency(f, power)
