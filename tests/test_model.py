@@ -100,3 +100,55 @@ class TestDelays(unittest.TestCase):
         a, b = (simulate(values(alpha=0.5), w, 1, 0, noise=False, delays=x)[:, 0] for x in (d, np.zeros((2, 2), int)))
         np.testing.assert_allclose(a[:, 0], b[:, 0])  # the source does not hear anyone
         self.assertFalse(np.allclose(a[:, 1], b[:, 1]))
+
+    def test_mixed_delays_match_a_direct_sum(self):
+        # Region 1 hears regions 0 and 2 with different lags; written again as a plain loop.
+        rng = np.random.default_rng(0)
+        w = normalize_rows(np.array([[0, 1.0, 2], [3, 0, 1], [1, 1, 0]]))
+        d = rng.integers(0, 6, (3, 3))
+        v, dt = values(alpha=0.6), 1e-3
+        S = lambda u: 5 / (1 + np.exp(0.56 * (6 - u)))
+        x, y, past, out = np.zeros((4, 3)), np.zeros((4, 3)), [], []
+        for i in range(400):
+            u = 108 * x[1] - 33.75 * x[2] + 81 * x[3]
+            out.append(u)
+            past.append(S(u))
+            heard = [sum(w[a, b] * (past[i - d[a, b]][b] if i >= d[a, b] else 0) for b in range(3)) for a in range(3)]
+            dy = np.array([325 * S(u) - 200 * y[0] - 1e4 * x[0], 325 * (2 + S(135 * x[0] - 33.75 * x[2])) - 200 * y[1] - 1e4 * x[1],
+                           1100 * S(33.75 * x[0]) - 100 * y[2] - 2500 * x[2], 162.5 * np.array(heard) - 100 * y[3] - 2500 * x[3]])
+            x, y = x + dt * y, y + dt * dy
+        np.testing.assert_allclose(simulate(v, w, 0.4, 0, fs=1000, noise=False, delays=d)[:, 0], out, atol=1e-9)
+
+
+ISP = dict(rho=2.5, tau=2.0, bound=1.0, c4_min=3.375)
+
+
+class TestISP(unittest.TestCase):
+    def test_isp_and_delays_together(self):
+        w = normalize_rows(RING)
+        base = simulate(values(), w, 2, 1, seed=3, isp=ISP)
+        np.testing.assert_allclose(simulate(values(), w, 2, 1, seed=3, isp=ISP, delays=np.zeros((6, 6), int)), base, atol=1e-9)
+        self.assertFalse(np.allclose(simulate(values(), w, 2, 1, seed=3, isp=ISP, delays=9), base))
+
+    def test_isp_update_follows_the_equation(self):
+        # One step from rest: x = 0, so zeta_inh = S(0), zeta_pyr = S(0) with the sigmoid of the model.
+        v = values(alpha=0.0, beta=0.0)
+        info = {}
+        simulate(v, np.zeros((2, 2)), 0.002, 0, dt=1e-3, fs=1000, noise=False, isp=ISP, info=info)
+        s0 = 5 / (1 + np.exp(0.56 * 6))
+        expect = 33.75 + 1e-3 / 2 * s0 * (s0 - 2.5) * (33.75 - 3.375) / 135
+        self.assertAlmostEqual(info["c4_trace"][1, 0], expect, places=12)
+
+    def test_isp_stays_bounded_and_counts_clips(self):
+        w = normalize_rows(RING)
+        info = {}
+        out = simulate(values(), w, 4, 1, seed=1, isp=ISP | {"rho": 0.01, "tau": 0.01}, info=info)
+        self.assertTrue(np.isfinite(out).all())
+        self.assertGreaterEqual(info["c4_trace"].min(), 3.375)
+        self.assertEqual(info["clips"].shape, (1,))
+
+    def test_isp_with_huge_tau_stays_close_to_v0(self):
+        w = normalize_rows(RING)
+        a = simulate(values(), w, 2, 1, seed=2)
+        b = simulate(values(), w, 2, 1, seed=2, isp=ISP | {"tau": 1e9})
+        self.assertLess(np.abs(a - b).max(), 1e-3)

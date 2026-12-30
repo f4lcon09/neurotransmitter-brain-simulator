@@ -71,3 +71,11 @@ def load_scenario(name):
         raise ValueError(f"{name}: wrong parameter set {sorted(set(params) ^ NAMES)}")
     texts = {k: raw[k] for k in ("title_pt", "title_en", "caveat_pt", "caveat_en")}
     return Scenario(name=name, params=params, **texts)
+
+
+ISP_FILE = Path(__file__).parent / "isp_params.json"
+
+
+def load_isp():
+    """Parameters of the optional inhibitory plasticity (experiment 004): {name: Param}."""
+    return {k: Param(**v) for k, v in json.loads(ISP_FILE.read_text(encoding="utf-8")).items()}
