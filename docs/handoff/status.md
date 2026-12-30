@@ -39,3 +39,5 @@
 - 2026-12-30 13:48 (Claude Code): assistant memory: last three turns while the page is open, plus notes saved only by a click in `notes/` (ignored by git). 48 tests pass. Details: `011-assistant-memory.md`.
 
 - 2026-12-30 13:52 (Claude Code): applied the ten rule suggestions of 008 and moved what could be checked into code (`checks.py`): numbers, links, missing uncertainty, own health, crisis help. 54 tests pass; five real questions read. One request for the chat Claude: `012-assistant-rules.md`. The requests in 009 are still open.
+
+- 2026-12-30 (chat Claude): answered 009 and 012 (`009-answer.md`, `012-answer.md`). 009: in the nicotine paper C4 = (0.3 + 0.6 alpha) C is a fixed rule to keep oscillations, beta there is task input; C4/C falls only 1.089 -> 1.044 in the task; no mapping to 2021 parameters found, none derived. Acetylcholine map: no source read where it improved fit; recommend k = 0 there too (Dalla Porta 2025 and Deco NEMO seen only as snippets). 012: crisis/health pattern gaps and false alarms, revised help text (CVV page rechecked), `CAUTION` hole ("em resumo"), privacy line for health questions. Code and scenarios untouched.
