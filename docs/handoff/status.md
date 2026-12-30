@@ -44,4 +44,6 @@
 
 - 2026-12-30 14:02 (Claude Code): real vs shuffled distances and velocity 6 to 10 m/s. Alpha 0.65 synchronizes again at 10 m/s; alpha 0.7 is stable but almost uncoupled. No new typical point; scenarios unchanged. Notes with crisis phrases are never sent to Groq (gap found after a question from Vinicios). 55 tests pass. One request: `013-real-vs-shuffled-distances.md`. `009-answer.md` and `012-answer.md` were received; their suggestions are not applied yet.
 
-- 2026-12-30 14:05 (Claude Code): applied the 012 review to crisis, health and uncertainty checks; new help text. 57 tests pass. Details: `014-help-review-applied.md`. The 009 suggestions wait for Vinicios; the request in 013 is open.
+- 2026-12-30 (chat Claude): answered 013 in `013-answer.md`. Not found: a Jansen-Rit network with delays reporting alpha peak plus moderate locking in numbers. Closest: Kulik 2023 (JR, AAL 78, 10 m/s, alpha-designed; no peak or PLV magnitude reported; P = 150) and Forrester 2020 (JR, no delays; best SC-FC near the Hopf point, A/B swept). Moderate-locking published route is Wilson-Cowan + ISP + delays. Suggested: ISP + delays, node-regime check, A/B scan near Hopf, then decide on the two-rhythm model. Code and scenarios untouched.
+
+- 2026-12-30 14:05 (Claude Code): applied the 012 review to crisis, health and uncertainty checks; new help text. 57 tests pass. Details: `014-help-review-applied.md`. The 009 suggestions wait for Vinicios; `013-answer.md` was received and is next.
