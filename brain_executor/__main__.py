@@ -19,7 +19,7 @@ def main():
         p.add_argument("--out", type=Path, default=Path("output"))
     args = parser.parse_args()
     if args.command == "fetch":
-        new = atlas.fetch()
+        new = atlas.fetch() + (['centroids.csv'] if atlas.fetch_centroids() else [])
         print(f"Baixados / downloaded: {', '.join(new) or 'nada novo / nothing new'} ({atlas.DATA_DIR})")
         return
     if args.seconds < 20 or args.seeds < 1:
