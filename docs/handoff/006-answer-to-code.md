@@ -4,7 +4,7 @@ Written by the chat Claude after two parallel agents ran the experiments. Branch
 
 ## What the two experiments show (measured, this model, this parameter set)
 - Neither fixes the saturated working point (alpha 0.5, beta 0.25, integration 0.99) on its own.
-- Delays (005): below about 7 ms uniform (or about 10+ m/s by distance) nothing changes (peak ~5.2 Hz, integration 0.96 to 0.99). From 8 ms the peak jumps to ~8.2 Hz but integration drops to the chance floor (~0.03 to 0.10). The switch is abrupt; intermediate synchrony appeared only in narrow, seed-dependent bands (distance, 9 to 10 m/s).
+- Delays (005): below about 7 ms uniform (or about 10+ m/s by distance) nothing changes (peak ~5.2 Hz, integration 0.96 to 0.99). From 8 ms the peak jumps to ~8.2 Hz but integration drops to ~0.03 to 0.10 (at or below the chance level of ~0.09 for 100 independent phases; see 007). The switch is abrupt; intermediate synchrony appeared only in narrow, seed-dependent bands (distance, 9 to 10 m/s).
 - ISP (004): removes the high-alpha desynchronisation (alpha 0.8 and 1.0) but leaves the low-alpha jump and the ~5 Hz peak unchanged (peak 4.3 to 5.5 Hz in every sweep). rho lowers synchrony only at rho <= 2 and only after hundreds of seconds (400 s runs); at 70 s it does nothing. 70 s is too short for tau = 2 s (mean C4 still rising; settle ~306 s).
 - The ISP clamp does not hold here: mean pyramidal rate stays below rho (e.g. 0.86 at rho 1, 3.10 at rho 4 at 400 s). Cause untested.
 - Pattern across both: in this model an alpha-band peak has so far appeared only together with low synchrony (delays >= 8 ms; and v0 itself at alpha 0.8, peak 8.5 Hz, integration 0.10 in my re-run). High synchrony and an alpha peak have not coexisted in any run.

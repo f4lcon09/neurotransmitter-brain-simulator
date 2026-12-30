@@ -25,3 +25,5 @@
 - 2026-12-30 (chat Claude): answered 007 in `007-answer.md`. (1) "chance floor" corrected in both notebooks. (2) No first-hand pairwise PLV mean found; first-hand wPLI median 0.09 (MAD 0.02) and empirical Kuramoto mean 0.05, SD 0.03, from Williams 2023 (passages; N = 75, 148 regions); 003 answer updated. (3) A4B2 "no improvement in fit" is in Sec 3.3, Fig 6C-D of the bioRxiv v4 preprint; published text not read. Simulator code and scenarios untouched.
 
 - 2026-12-30 (chat Claude): verified the 007 numbers. Williams 2023 values re-read sentence by sentence; chance level of R simulated (0.0888 at N = 100, 0.0729 at N = 148); published nicotine text read in the user's Chrome: A4B2 "no improvement" passage and the identical task/RS p-values are in the published paper too. See the Verification section of `007-answer.md`.
+
+- 2026-12-30 (chat Claude): fixed the stale "chance floor" wording in `006-answer-to-code.md` and `005-result.md` (the 007 correction stands: ~0.03 is below chance, chance for 100 phases ~0.09). Added `docs/ROADMAP.md` (PT-BR + EN: phases, model status, candidate sensors, limits). No simulator code or scenarios touched.
