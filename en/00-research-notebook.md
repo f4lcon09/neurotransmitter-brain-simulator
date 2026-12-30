@@ -314,3 +314,37 @@ These remain abstract only or record only, and are marked so where they appear: 
 - **Shine 2021, correction.** The Nature page for the [Author Correction](https://doi.org/10.1038/s41593-021-00891-9) says the image credit for Fig. 3f and one reference (van den Brink, Pfeffer and Donner, 2019) were missing and were fixed in the PDF and HTML. I read this through an automatic summary of the page, not the text. Nothing indicates changed numbers; Shine's numbers stay "not read in full".
 - **Coronel-Oliveros 2021, "new version".** Crossref records a "new version" of the [article](https://doi.org/10.1371/journal.pcbi.1008737) dated 2021-03-02, two weeks after publication; the record does not say what changed. I read the PubMed Central text of the version (passages only: introduction, parts of the model and discussion). Confirmed: 90-region connectome (AAL atlas); the parameters α, β and r0 are static (tonic neuromodulation); the authors themselves propose receptor maps for heterogeneous expression as future work, which is what the executor will do with the Hansen 2022 atlas. The numerical parameter values were not read; check them in the paper before coding.
 - **Not resolved this round:** PET by sex and cycle phase (two PubMed searches returned only unrelated work), full text of Du 2023 and the oxytocin PET tracer (not retried), a primary Neuralink source. Still open.
+
+## Round 8 (2026-12-30): requests from Claude Code for executor v0
+
+Source: `docs/handoff/001-analise.md`, `003-research-resting-synchrony.md` and `status.md`. No DOI of this round was checked against Crossref; they come from OpenAlex records. Reading level of each item in parentheses.
+
+### Nicotine and acetylcholine: what supports each direction
+- [Coronel-Oliveros 2022/23, NeuroImage 265:119782](https://doi.org/10.1016/j.neuroimage.2022.119782) (online Dec 2022, volume dated Jan 2023). I read the text of preprint version 4 through an automatic summary of the page, not the published text; the two may differ.
+- Data: 18 healthy right-handed smokers, double-blind crossover, 4 mg nicotine gum versus placebo, at rest and in a Go/No-Go task.
+- Model: nicotine **lowers** the global coupling α and, with it, the feedback-inhibition constant C4 = (0.3 + 0.6α)C. Fitted values: α = 1.315 (placebo, rest), 1.290 (nicotine, rest), 1.240 (nicotine, task). Sweeps: α from 0.8 to 1.5 and β from 0 to 0.06.
+- **Mind the scale:** these ranges are not those of the 2021 paper (α 0 to 1, β 0 to 0.5). The two scenarios must not share values.
+- Direction: the 2021 model has more acetylcholine → more local inhibition → integration. The 2022/23 model has nicotine → less coupling and less inhibition → segregation. The authors say it differs from an earlier model (higher gain, lower coupling) by using reduced feedback inhibition. They also state that nicotine is not a full pro-cholinergic drug like cholinesterase inhibitors. So the two directions are not a direct contradiction but two scenarios with different drugs and parameterizations.
+- **α4β2 map:** PET map in 100 Schaefer regions. Modest negative correlation with the change in nodal strength, task only (p = 0.0471; r was not in what I read). Adding the map to the model **did not improve fit** (p = 0.4291 against uniform surrogates and 0.2367 against random ones). Consequence: the nicotine lead with k = -0.1 has no support from the paper itself; k stays a hypothesis.
+- Limits stated by the authors: the model is too complex to prove causation; connectome and PET maps are not individual and come from different populations; small sample; smokers may have more nicotinic receptors than the non-smokers behind the maps.
+
+### From receptor density to parameter: what the literature does
+I found no published first-principles conversion from receptor density to a parameter; practice is linear scaling with free parameters fitted to data. All abstract only unless noted.
+- [Deco 2018](https://doi.org/10.1016/j.cub.2018.07.083): a 5-HT2A map modulates gain in a mean-field model fitted to LSD data (description taken from the library below; the OpenAlex abstract was empty).
+- [Gendra 2024](http://hdl.handle.net/10230/69601) (thesis): 5-HT2A density controls the average synaptic gain of excitatory connections onto layer 5 pyramidal cells, in a laminar model.
+- [Monge-Asensio 2026](https://doi.org/10.3389/fncom.2026.1854866): adrenergic and dopaminergic receptors, atomoxetine; per-receptor parameters alone did not differ between conditions, but their collective organization converged toward binding affinities.
+- [Zhou and Funck 2026](https://doi.org/10.5281/zenodo.22968444) (software library, Apache-2.0): symbolic expressions such as a + b × receptor, with free a and b fitted to fMRI. Same form as our rule base × (1 + k × z).
+- [Bossard 2026](https://doi.org/10.48550/arxiv.2608.00306) (preprint): receptor-aware models suit selected mechanistic questions, but a macroscopic fit does not identify a unique molecular cause.
+- [Siebenhühner 2024](https://doi.org/10.1016/j.isci.2024.111111): receptor densities covary with the centrality of resting MEG phase-synchrony networks: positively in delta and gamma with GABA, NMDA, dopamine and most serotonin; negatively in alpha and beta. Useful to check direction, not to set parameters.
+- Conclusion: k should be an explored interval, labeled hypothesis. Nothing found that converts sex or age differences into a parameter.
+
+### 2026 biophysical twins paper (age and sex)
+[Herzog 2026, Nature Biomedical Engineering](https://doi.org/10.1038/s41551-026-01823-3) (abstract only; paywalled): resting fMRI of 6,986 people in 16 countries (controls, mild cognitive impairment, Alzheimer's, frontotemporal dementia). Individual twins fit better than group models, reproduced the link between regional excitability and brain volume, and "captured age, sex and neurodegeneration". That is **fitted** excitability, not converted receptor density. The abstract says code and over 3 million simulations were released; I did not check where.
+
+### Schaefer map: origin and terms
+- The parcellation is from [Schaefer 2018](https://doi.org/10.1093/cercor/bhx179), distributed in the Yeo group's CBIG GitHub repository. I could not confirm that repository's license (the page did not open).
+- Hansen repository (`netneurolab/hansen_receptors`): CC BY-NC-SA 4.0 per its README (read through an automatic summary, copy dated 2026-11-22). Its `data/schaefer` folder holds group-averaged structural and functional networks for the Schaefer atlas; the source dataset and parcel count are **not** in what I read. PET maps: cite the original papers (Table S3 of the repository). MEG data: HCP open-access terms.
+- Pending: confirm the connectome's origin (probably HCP, unverified) in Hansen 2022 or the repository files before publishing derivatives.
+
+### Resting working point (answer to question (a))
+See `docs/handoff/003-answer.md`. Short version: no published resting Kuramoto order value usable as a target was found; criteria were found instead (metastable regime, intermediate and variable synchrony, alpha-band peak, conduction delays).
