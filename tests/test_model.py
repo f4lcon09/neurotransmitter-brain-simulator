@@ -67,3 +67,35 @@ class TestModel(unittest.TestCase):
         np.testing.assert_array_equal(receptor_gain(0.5, 0, z), [0.5] * 3)
         np.testing.assert_allclose(receptor_gain(0.5, 0.1, z), [0.45, 0.5, 0.6])
         self.assertEqual(receptor_gain(0.5, 5, z)[0], 0)
+
+
+class TestDelays(unittest.TestCase):
+    W = normalize_rows(RING)
+
+    def run_(self, **kw):
+        return simulate(values(alpha=np.array([[0.3], [0.8]])), self.W, 3, 1, seed=2, **kw)
+
+    def test_delays_off_is_bit_identical_to_v0(self):
+        # SHA-256 of the output of the v0 simulate (commit 1d2bfa1) for this exact call.
+        import hashlib
+        out = self.run_()
+        self.assertEqual(hashlib.sha256(out.tobytes()).hexdigest(),
+                         "c4417971899a432e0f228b7e53b8e5526681581fbedc74d738e58ec821ad41c1")
+
+    def test_zero_delay_matches_no_delay(self):
+        base = self.run_()
+        np.testing.assert_allclose(self.run_(delays=0), base, atol=1e-9)
+        np.testing.assert_allclose(self.run_(delays=np.zeros((6, 6), int)), base, atol=1e-9)
+
+    def test_uniform_scalar_equals_matrix_and_changes_output(self):
+        np.testing.assert_allclose(self.run_(delays=7), self.run_(delays=np.full((6, 6), 7)), atol=1e-9)
+        self.assertFalse(np.allclose(self.run_(delays=7), self.run_()))
+
+    def test_matrix_delay_is_a_lag_of_the_source(self):
+        # Two regions, noiseless: region 1 listens to region 0 with a lag of 5 steps, so its
+        # long-range input must be the input it would get from region 0's firing 5 steps earlier.
+        w = np.array([[0, 0], [1.0, 0]])
+        d = np.array([[0, 0], [5, 0]])
+        a, b = (simulate(values(alpha=0.5), w, 1, 0, noise=False, delays=x)[:, 0] for x in (d, np.zeros((2, 2), int)))
+        np.testing.assert_allclose(a[:, 0], b[:, 0])  # the source does not hear anyone
+        self.assertFalse(np.allclose(a[:, 1], b[:, 1]))
