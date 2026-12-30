@@ -1,0 +1,310 @@
+# Research notebook: neurotransmitter simulator
+
+Dec 30, 2026
+
+## Goal and phases
+
+The project is a neurotransmitter simulator and analyzer for the GitHub portfolio, with two layers: a research core with depth and explicit uncertainty, and a simple teaching layer to present in schools and universities. The central teaching idea is to show how the brain reacts to its own inner universe, which prepares the future connection with brain-wave readers.
+
+| Phase | What it delivers | Status |
+| --- | --- | --- |
+| 1. Research | Literature review, the brain executor code and an HTML demo | In progress (6 research rounds and 5 deepening guides done; open gaps listed further below) |
+| 2. Simulation with external data | Executor running against public data | Not started |
+| 3. Neural reader | The author's own signals compared with the simulations | Not started (the most expensive) |
+
+Conditions of interest: autism, Down syndrome, bipolar disorder, borderline, and the typical brain, with differences between men and women across life stages.
+
+## How the brain is built and how activity becomes sensation
+
+This chapter goes from tissue to experience, in six rungs. Rungs 1 to 4 have well-established consensus in open neuroscience textbooks, which are linked; rung 5 is where science still disagrees, and I mark that. The project's simulator works on rungs 2 to 4 (populations of neurons, receptors and the resulting electrical signal), and not on rung 5 (the feeling itself).
+
+### Rung 1: what the brain is made of
+
+The tissue is made of two large groups of cells. **Neurons** process and transmit signals; the NIH speaks of about 100 billion in the human brain, with many more glia ([NIH Catalyst](https://irp.nih.gov/catalyst/22/3/the-other-brain)). **Glia** do not take direct part in the electrical signaling between neurons, but they support that signaling and help define synaptic contacts ([Purves, Neuroscience, 2nd ed.](https://www.ncbi.nlm.nih.gov/books/NBK10869/)). In the central nervous system there are three types:
+
+| Cell | What it does | Source |
+| --- | --- | --- |
+| Astrocyte | Helps maintain the blood-brain barrier and produces trophic factors (molecules that sustain cells) | [Intro. to Neuroscience, MSU](https://openbooks.lib.msu.edu/introneuroscience1/chapter/cells-of-the-nervous-system-glia/) |
+| Oligodendrocyte | Wraps axons in myelin, which speeds up signal conduction; a single oligodendrocyte can myelinate up to 50 axon segments | [Intro. to Neuroscience, MSU](https://openbooks.lib.msu.edu/introneuroscience1/chapter/cells-of-the-nervous-system-glia/) |
+| Microglia | The brain's immune cell; removes debris and takes part in synapse pruning; estimated at 10 to 15% of the brain's cells | [Univ. of Oregon](https://opentext.uoregon.edu/neurobiology/chapter/cells-of-the-nervous-system-glia/); [QBI, Univ. of Queensland](https://qbi.uq.edu.au/node/2175) |
+
+White matter takes its name from the myelin that wraps the axons; it is where the long-distance "roads" between regions are ([QBI](https://qbi.uq.edu.au/node/2175)). Gray matter concentrates the cell bodies and synapses, which is where most of the processing takes place. This last sentence is my own general knowledge, with no source cited yet.
+
+### Rung 2: the synapse, where chemistry becomes signal
+
+Almost all communication between neurons is chemical. What the page of [Purves, 2nd ed., ch. 6](https://www.ncbi.nlm.nih.gov/books/NBK10795/) that I opened shows is only this: the total number of neurotransmitters is not known, but it is over 100, and they fall into two categories, small-molecule ones, which mediate fast actions, and neuropeptides, which modulate slower and more continuous functions. The synapse cycle is my own general knowledge, with no source cited yet: synthesis and packaging into vesicles, calcium-dependent release, binding to receptors of the next neuron and fast removal.
+
+The neurotransmitter has no effect of its own: the effect depends on the receptor. The items below are my own general knowledge, with no textbook passage cited yet (the Purves pages I opened only showed section titles): glutamate is the brain's main excitatory transmitter, and GABA (and glycine) the main inhibitory ones; dopamine, serotonin and norepinephrine, the biogenic amines, act more as modulators. There are two families of receptor: those in which the receptor itself is an ion channel (fast, like AMPA and NMDA for glutamate) and those in which receptor and channel are separate molecules linked by a cascade inside the cell (slow, modulatory, like the mGlu5 of the Smart study).
+
+The effect on each receiving neuron is a postsynaptic potential, excitatory or inhibitory, and these potentials add up. This is my own general knowledge, with no source cited yet, and I did not open any Purves page on the subject: the excitatory one brings the neuron closer to firing, the inhibitory one pushes it away, and, if the sum passes a threshold, it fires an action potential that travels along the axon.
+
+### Rung 3: circuits and populations
+
+A single neuron says almost nothing; what matters is the pattern of a population of connected excitatory and inhibitory neurons. This is the level the neural mass model (Jansen-Rit) represents, and it is the level at which the signal that EEG records is born. The balance between excitation and inhibition (E/I) is the circuit property the project wants to modulate.
+
+### Rung 4: regions and the body
+
+Feeling does not come from one region. An open behavioral neuroscience textbook lists several contributors to emotional states ([OpenStax, Introduction to Behavioral Neuroscience, ch. 13.3](https://openstax.org/books/introduction-behavioral-neuroscience/pages/13-3-what-is-the-contribution-of-brain-structures-in-emotional-states)):
+
+| Structure | What the textbook says it does |
+| --- | --- |
+| Thalamus | Receives signals from the body (interoception) and from the outside world (exteroception) and relays them to the hypothalamus and amygdala |
+| Hypothalamus | Coordinates the body's and psychological responses to the environment's demands, maintaining homeostasis |
+| Amygdala | Forms associations between neutral stimuli and emotionally important events; described as necessary for fear |
+| Anterior cingulate cortex | Monitors internal physiology (heartbeat, breathing), gives conceptual meaning to bodily sensations and assigns value to possible actions |
+| Orbitofrontal cortex | Evaluates the relevance of a stimulus to goals and assigns emotional labels from past outcomes |
+| Insula | Produces the awareness of feelings and emotions; integrates signals from the body and the environment |
+
+Interoception is the monitoring of the body's internal conditions, in contrast to exteroception, the perception of the external environment; both contribute to emotion (same source). This explains why feelings have a bodily component (heart, breathing, stomach): the brain is reading its own body.
+
+### Rung 5: where science still disagrees
+
+The classical idea of a "limbic system" as the center of emotions does not hold up, according to [LeDoux 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3600914): the amygdala has several nuclei with different functions, and research has shifted toward specific circuits, such as defense circuits. LeDoux separates two projects: mapping circuits that deal with survival challenges, which can be studied with behavior, and understanding the subjective feeling, which he considers hard to measure in animals and more accessible in humans, where the prefrontal cortex and language influence the experience. In plain words: science explains the path of the signal and the circuits well, and still does not explain why this processing is lived as a feeling. For this reason the project describes activity and signals, and does not promise to "read emotions".
+
+### Rung 6: bridge to your project and the thesis
+
+The executor simulates rung 3 with parameters from rung 2 (receptors) and generates a signal comparable to that of EEG. An AI decoder works along the reverse path: it reads the signal and estimates what the circuit is doing. In the most advanced systems, this signal comes from electrodes inside the motor cortex, and what is decoded is intention of movement or speech, not feeling; the section on AI and brain interfaces further below shows the numbers.
+
+## Fundamentals for reading the rest
+
+This section explains, without simplifying, the vocabulary and methods the summaries below use. The general definitions are neuroscience textbook knowledge; Guides 1 to 3 anchor them in open textbooks (OpenStax) where there was a page, and mGlu5, MRS and the Hz ranges of EEG waves still have no textbook page. The numbers come from the articles read and have links.
+
+### From emotion to chemistry
+
+A neuron communicates with another at a synapse: the first releases a substance, the neurotransmitter, which binds to proteins on the surface of the second, the receptors. The same substance changes its effect depending on the receptor and the region: glutamate excites, GABA inhibits, and dopamine and serotonin modulate. To modulate means to adjust how much a circuit responds, without being the signal itself. This is exactly what the gain parameters of the neural mass model do, and that is why the simulator uses neuromodulators as controls.
+
+Feelings do not map one to one onto a substance. Oxytocin, for example, is a neuropeptide (a short chain of amino acids): it acts more slowly and diffusely than glutamate and GABA, and its effect depends on social context, region and person. Serotonin is not "the happiness hormone" nor dopamine "the reward one" in a simple sense; each acts through several types of receptor, in different regions, with effects that can oppose each other. That is why the executor works with receptors per region, not with one substance per emotion.
+
+Oxytocin is not in the [Hansen 2022](https://doi.org/10.1038/s41593-022-01186-3) atlas: it covers 19 receptors and transporters in nine systems (dopamine, norepinephrine, serotonin, acetylcholine, glutamate, GABA, histamine, cannabinoid and opioid). So the simulator does not model it today. I did not find a validated PET tracer for the oxytocin receptor in humans (a limit of my search, and not proof that none exists; see Guide 2); this defines whether it enters as an extension or stays only as theoretical context.
+
+### Types of receptor and transporter
+
+| Term | What it is | Why it matters here |
+| --- | --- | --- |
+| Ionotropic receptor | Channel that opens when the transmitter binds; effect in milliseconds. GABA-A is an example | It gives the fast dynamics of excitation and inhibition in the model |
+| Metabotropic receptor | Does not open a channel; triggers a cascade inside the cell (second messenger), slower and modulatory. mGlu5 and 5-HT1A are examples | Adjusts the circuit's response, does not switch it on and off |
+| Transporter | Protein that takes the transmitter back up from the synapse. The serotonin transporter (SERT) is the target of SSRI-type antidepressants | Measures the tone of the system; changes with age and condition |
+| Autoreceptor | Receptor on the neuron that releases the transmitter and brakes that release | 5-HT1A works this way in part; the Sublette 2026 abstract mentions it |
+
+### How each piece of data is measured, and what it does not say
+
+| Method | What it measures | What it does not measure | Resolution |
+| --- | --- | --- | --- |
+| PET | A radioactive tracer binds to a specific receptor or transporter; the image shows how much of the target is available | How much transmitter is released, and what the person feels | Millimeters; minutes |
+| MRS (magnetic resonance spectroscopy) | Concentration of substances in a block of tissue (the voxel in [Tan 2014](https://doi.org/10.1186/1866-1955-6-42) was 20 × 20 × 15 mm, 6 mL) | Whether the substance is in the synapse or inside the cell, nor the activity | Centimeters; minutes |
+| EEG | Electrical potential on the scalp, coming from millions of synchronized neurons | Neurotransmitter directly; deep sources are hard to see | Centimeters; milliseconds |
+
+GABA measured by common MRS is called GABA+, because it includes macromolecules that appear in the same signal ([Salsano 2025](https://doi.org/10.1016/j.neuroimage.2025.121635)). Glx is the sum of glutamate and glutamine, which common MRS does not separate well. The E/I ratio (excitation over inhibition) computed from them is a convention, not the direct measure of synaptic balance.
+
+### Reading "mGlu5 is 17% higher in men"
+
+The study of [Smart 2019](https://doi.org/10.1007/s00259-018-4252-4) used the tracer ABP688, which binds to the mGlu5 receptor, the metabotropic glutamate receptor type 5. The measure is the binding potential (BPND), defined as the free fraction of the tracer in the tissue times the amount of available receptors divided by the tracer's affinity, and computed relative to the cerebellum, which serves as the reference region. In 74 healthy young people (25 men, 49 women), the mean whole-brain BPND was 17% higher in men.
+
+What this says: the tracer signal, normalized by the cerebellum, is higher in men. What it does not say: that men have 17% more glutamate, that they feel something different, or that the effect is the same at other ages. A higher BPND can come from more available receptors, from another affinity or from less occupancy by the brain's own glutamate; PET alone does not separate these causes. The authors also say this may be a source of variability in studies with this tracer, and that there was no relation to the phase of the menstrual cycle.
+
+### Aperiodic, E/I and neural mass model
+
+The EEG power spectrum has two components: oscillation peaks (alpha, theta and others) and a background that falls with frequency, called the aperiodic or 1/f component. The slope of this fall was proposed as an index of the balance between excitation and inhibition ([Gao 2017](https://doi.org/10.1016/j.neuroimage.2017.06.078)), but [Chakravarty 2025](https://doi.org/10.1038/s42003-025-09315-x) showed in simulation that it is not a reliable predictor of that balance.
+
+A neural mass model does not simulate neurons one by one: it represents populations (pyramidal cells, excitatory and inhibitory interneurons) by differential equations and generates an EEG-like signal. The Jansen-Rit model is the most used; its excitatory and inhibitory gains are the knobs that [Coronel-Oliveros 2021](https://doi.org/10.1371/journal.pcbi.1008737) links to neuromodulation.
+
+### Statistics that appear in the abstracts
+
+Cohen's d measures the difference between two groups in units of standard deviation; by convention, 0.2 is small, 0.5 medium and 0.8 large. The lower Glu in older people has d = -0.82 ([Roalf 2020](https://doi.org/10.1016/j.neurobiolaging.2020.07.015)): the difference is large, but it is a group mean and says nothing about one person. The z-score of the Hansen atlas says how far a region is above or below the mean of the map itself, so it compares regions with each other and does not give an absolute concentration. The p-value says how rare the data would be if there were no difference, and depends heavily on the sample size, which is why the abstracts always carry the n.
+
+## AI, brain interfaces and prostheses (the axis of the thesis)
+
+The most advanced systems today read the activity of tens to hundreds of neurons in the motor cortex and convert it, with machine learning, into text, voice or movement; all the results below come from one participant per study, and none decodes feeling. This section is the first round of the thesis axis; the papers were read with the same criterion as the other sections (open full text, read in passages: abstract, participant, main results and limitations).
+
+### What has already been demonstrated in humans
+
+| Study | What was done | Main result | Stated limit |
+| --- | --- | --- | --- |
+| [Willett 2023](https://doi.org/10.1038/s41586-023-06377-x) | Four microelectrode arrays (two in area 6v, the ventral premotor cortex, and two in area 44, part of Broca's area) in a person with ALS who cannot speak intelligibly; the neural firing of attempted speech becomes text | Word error rate of 9.1% with a 50-word vocabulary and 23.8% with 125 thousand; 62 words per minute, 3.4 times the previous record (natural speech is about 160) | One participant; with a large vocabulary, still an error on almost a quarter of the words |
+| [Card 2024](https://doi.org/10.1056/NEJMoa2314132) | 256 intracortical electrodes in the left precentral gyrus of a 45-year-old man with ALS; text read aloud in a synthesized voice similar to his voice before the disease | 99.6% accuracy (50 words) on the first day, after 30 minutes of data; 90.2% with 125 thousand words on the second day; 97.5% in free conversation over more than 248 hours across 8.4 months | One participant; case study |
+| [Wairagkar 2025](https://doi.org/10.1038/s41586-025-09127-3) | 256 microelectrodes in the ventral precentral gyrus; the voice is synthesized instantly, with closed-loop audio feedback, and the participant modulates intonation and sings short melodies | Lay listeners transcribed the synthesized voice with a median word error rate of 43.75%, versus 96.43% for the participant's residual dysarthric speech | One participant with ALS who still vocalized in a limited way |
+
+The through-line for the thesis: in all of them, the signal is the firing activity of neurons of the motor cortex, and AI translates that pattern into language. Willett also reports two neural facts that explain why it works: the tuning for the speech articulators is mixed in space, so a small region of cortex is enough, and the detailed representation of phonemes persists years after paralysis.
+
+### Neuralink: what the company reported and what is not yet reviewed literature
+
+What I follow below is a company announcement and press, not a peer-reviewed article, so it serves as context and not as evidence in the thesis until I find the primary publications.
+
+- Reuters reported that Neuralink had 21 participants enrolled in trials worldwide, up from 12 in September, and that the implant has been tested in people with spinal cord injury, who use it for a cursor, games and browsing ([Reuters via Yahoo](https://www.yahoo.com/news/articles/elon-musks-neuralink-says-21-183038116.html)).
+- The company says some participants went past 10 bits per second, compared with 8 to 10 bits per second for a mouse in people without motor limitation, and that it opened a speech trial called VOICE ([press summary](https://mezha.ua/en/news/neuralink-telepathy-2-years-of-tests-308110/)).
+- After the first surgeries there were changes to the implant and the procedure to reduce signal loss from displacement of the electrode threads ([same summary](https://mezha.ua/en/news/neuralink-telepathy-2-years-of-tests-308110/amp/)); the medical press describes that the team compensated for part of this by changing the signal processing algorithms, which shows the difficulty of keeping stable recordings for a long time ([MDLinx](https://www.mdlinx.com/article/new-neuro-tech-lets-patients-type-talk-and-game-with-only-their-thoughts-early-trial-results-and/2EXSH3FUkrYWGBa5e9vspP)).
+- In the United Kingdom, seven patients were operated on between October and December 2025 in the GB-PRIME study, to evaluate safety and function ([UCLH](https://www.uclh.nhs.uk/news/seven-gb-prime-patients-now-participating-neuralink-trial)).
+
+To compare with academia: the speech systems above use the same type of signal, motor cortex firing through microelectrode arrays, and have articles with measured error rates. Next step for the thesis: find what Neuralink published in a journal or technical document and compare metrics in the same unit.
+
+### AI for brain dysfunctions, beyond prostheses
+
+The review of [Oganesian 2024](https://doi.org/10.1038/s44222-024-00177-2) deals with interfaces for neuropsychiatric disorders: the idea is to decode the state of symptoms from brain activity and use it as feedback to personalize, in a closed loop, deep brain stimulation, because the response to treatment varies greatly between people and over time. The review discusses neural biomarkers, choice of stimulation site and closed-loop strategies, and points to the limit that many devices do not record the whole network, which makes biomarkers hard to find. The review of [Merk 2022](https://doi.org/10.1016/j.expneurol.2022.113993) is on machine learning to decode brain states in adaptive deep brain stimulation: it covers signal feature extraction, common models and good training and testing practices so that the result generalizes in the clinic, and lists four ingredients for reaching practice: multidisciplinary teams, public databases, open algorithms and international collaboration.
+
+### Where the simulator comes in (my proposal)
+
+A decoder needs data with known ground truth to be tested, and invasive human data are rare and expensive. A neurochemical simulator that generates synthetic signals with controlled parameters (for example, more or less inhibition) would allow testing whether a decoder can recover that parameter and how much noise it tolerates. This is a working hypothesis, not a result; what needs to be checked is whether the synthetic signals of a neural mass model are realistic enough for this test, and the literature below helps delimit that.
+
+Read only from the abstract (see Guide 5): [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (deep learning for neural decoding across several architectures and modalities) and [Guetschel 2024](https://doi.org/10.1088/1741-2552/ad8962) (deep representation learning in BCI). Reading in full text remains a gap.
+
+## Findings so far
+
+The normative base and the models exist; validation by EEG is the weak point. The [Hansen 2022](https://doi.org/10.1038/s41593-022-01186-3) atlas gathers PET from 1,238 healthy people across 19 receptors and transporters, in 100 cortical regions, with relative densities (z-score), not absolute. It does not separate age or sex and covers only cortex. This defines what the executor can claim: a relative pattern between regions.
+
+The neuromodulation mold comes from [Coronel-Oliveros 2021](https://doi.org/10.1371/journal.pcbi.1008737): Jansen-Rit in 90 regions with excitatory gain α, inhibitory gain β and slope r0; the inhibitory gain changes integration and segregation. Two knobs and a visible result serve as the base for the teaching layer. [Shine 2021](https://doi.org/10.1038/s41593-021-00824-6) (not read in full) gives the theoretical mapping and has a published correction that I have not yet opened.
+
+The aperiodic slope of EEG was proposed as an index of excitation/inhibition by [Gao 2017](https://doi.org/10.1016/j.neuroimage.2017.06.078) (not read in full). [Chakravarty 2025](https://doi.org/10.1038/s42003-025-09315-x) tested it in simulated networks and concluded that it is not a reliable predictor of E/I. [Martínez-Cañada 2023](https://doi.org/10.1002/dad2.12477) shows the alternative: calibrating a network model against the slopes, which is model-dependent inference. The slope also changes with the state of vigilance ([Østergaard 2024](https://doi.org/10.1371/journal.pone.0301406), not read in full). Decision: the executor does not treat the slope as the truth of E/I.
+
+## Conditions
+
+No condition has a consolidated chemical signature; the executor should carry competing, marked hypotheses, not a single value.
+
+| Condition | What the literature shows | Source |
+| --- | --- | --- |
+| Autism | Lower GABA and NAA by MRS, more marked in children and limbic regions; the direction of glutamate diverges between meta-analyses. Round 5: at 7 T, 33 adults with autism and 52 controls, higher glutamine in the thalamus and right temporoparietal junction, with no effect on the Glu/GABA ratio (Kubota 2025) | [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728); [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) (not read in full) |
+| Down syndrome | In human EEG of young children, lower aperiodic slope (n=29); in mice, a hypothesis of GABAergic excess inhibition. The two point in opposite directions if the slope indexed E/I. Round 5: no GABA PET or MRS in humans found; hippocampal Glx MRS with no difference (Tan 2014, 46 versus 39); a phase II trial with basmisanil reached the target on EEG, but with no benefit on the primary outcome (Goeldner 2022) | [Geiger 2024](https://doi.org/10.1016/j.nbd.2024.106643); [Zorrilla de San Martín 2018](https://doi.org/10.1016/j.freeradbiomed.2017.10.002) (not read in full) |
+| Bipolar disorder | Elevated Glx and glutamine in MRS studies; evidence on aperiodic EEG too limited for a synthesis. Round 5: mixed dopamine (Ashok 2017: D2/3 in mania inconsistent, DAT in bipolar depression conflicting); lower striatal PDE10A in bipolar I (Sano 2024, 25 versus 27, without separating by mood) | [Zhang 2026](https://doi.org/10.1016/j.ajp.2026.105238) (not read in full); [Le 2026](https://doi.org/10.1111/pcn.70143) (not read in full) |
+| Borderline | No clear signature; high 5-HT1A seems linked to mood; higher frontolimbic mGlu5 in 18 patients (preliminary) | [Sublette 2026](https://doi.org/10.1016/j.jpsychires.2026.05.028); [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) (Davis: open text, read in passages; Sublette: abstract only) |
+
+### Readings of this round (open text, read in passages, except where indicated)
+
+**Down syndrome.** [Tan 2014](https://doi.org/10.1186/1866-1955-6-42) measured hippocampal glutamate-glutamine (Glx) by MRS in 46 adults with Down syndrome (35 without dementia, 11 with) and 39 controls, and found no difference; the authors calculate that 6,257 participants would be needed for 80% power to detect one. [Goeldner 2022](https://doi.org/10.1186/s11689-022-09418-0) tested, in a phase II trial, a negative modulator of the GABA-A α5 receptor (basmisanil) in people with Down syndrome: the EEG showed target engagement (more power near 4 Hz, less near 20 Hz), but the response on the primary outcome was similar between placebo (29%), low dose (20%) and high dose (25%), with no difference on the secondary outcomes. Reading for the executor: the excess-inhibition hypothesis did not turn into clinical benefit, and the human EEG of [Geiger 2024](https://doi.org/10.1016/j.nbd.2024.106643) points the other way; both hypotheses stay marked, neither as truth.
+
+**Borderline, PET.** [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) compared 18 people with borderline, 18 healthy and 18 with major depression, matched (the matching criteria are not in what I have): frontolimbic mGlu5 availability was 18.4% higher than in the healthy (d = 0.84) and 15.2% higher than in depression (d = 0.69). The authors call the result preliminary because of the sample. [Sublette 2026](https://doi.org/10.1016/j.jpsychires.2026.05.028) (only the abstract was available) compared 21 people with a mood disorder and borderline, 63 with a mood disorder without borderline and 27 healthy: binding to the 5-HT1A receptor was higher in the mood disorder group, attributed to the mood disorder and not to borderline.
+
+**Borderline, EEG.** [Deiber 2023](https://doi.org/10.1007/s10548-023-01005-3) recorded high-density EEG in 16 people with borderline and 16 controls: similar global power, with lower relative alpha and higher delta at parietal electrodes (exploratory analysis) and altered microstates; the patient sample was almost all female. The review of [Chmiel 2025](https://doi.org/10.3390/ijms26178230), with 24 studies, points to a pattern of chronic hyperexcitation (less alpha, more slow waves) with variable frontal asymmetry and much heterogeneity of methods. The narrative review of [Giannoulis 2025](https://doi.org/10.3390/biomedicines13071783), with 112 studies, sees precuneus hyperconnectivity as the most stable pattern and points to divergence between studies on dopamine.
+
+**Bipolar disorder, PET.** [Sano 2024](https://doi.org/10.1038/s41398-024-03107-3) used PET with a ligand of phosphodiesterase 10A (PDE10A), an enzyme linked to dopamine signaling, in 25 people with bipolar I and 27 controls: striatal availability was lower in the executive (P = 0.005) and sensorimotor (P = 0.017) subregions, and lower executive availability was associated with more mood episodes (r = -0.546). The authors could not separate by mood state. The search for dopamine receptor PET in bipolar disorder returned only reviews and one dopamine transporter study ([Anand 2011](https://doi.org/10.1111/j.1399-5618.2011.00936.x), not opened); there is still no D2 receptor value to use in the model.
+
+## Sex and life stages
+
+There are sex and age differences in several systems, but each study covers one receptor, one region and one age range; there is no single atlas by sex and age. The executor should treat sex and age as modulators with uncertainty, not as two fixed profiles.
+
+| System | What the study shows | Sample | Reading |
+| --- | --- | --- | --- |
+| mGlu5 (PET) | 17% higher binding in men (prefrontal p<0.01, striatum p<0.001, hippocampus p<0.05); no relation to menstrual phase. [Smart 2019](https://doi.org/10.1007/s00259-018-4252-4) | 74 healthy young people (25 men, 49 women, 20 ± 3 years) | abstract only (an earlier version of this notebook said open text, which was not confirmed) |
+| Frontal GABA (MRS) | Rises in childhood, plateau from adolescence to middle age, gradual decline from about 40 years; all studies are cross-sectional. Round 5: in a single posterior parietal voxel of 86 people (31 children, 22 adolescents, 33 adults), GABA+ and Glx fall steeply in childhood and then stay stable ([Thomson 2024](https://doi.org/10.1093/cercor/bhae046), read in passages). Source of the first sentence: [Porges 2021](https://doi.org/10.7554/eLife.62575) | 8 integrated datasets | open text, read in passages |
+| Glutamate (MRS) | Lower Glu in older people (d = -0.82), lower Glu+Gln (d = -0.51), higher glutamine (d = 0.43); the MRS technique changes the effect size. [Roalf 2020](https://doi.org/10.1016/j.neurobiolaging.2020.07.015) | 589 adults | open text, read in passages |
+| GABA+, Glx and E/I ratio (calcarine cortex) | GABA+ and Glx fall with age, and the E/I ratio falls with them; values corrected for tissue composition. [Salsano 2025](https://doi.org/10.1016/j.neuroimage.2025.121635) | 187 adults aged 19 to 79 | open text, read in passages |
+| Serotonin (PET) | Fall with age: large effect in 5-HT2A, moderate in the transporter, small in 5-HT1A. [Karrer 2019](https://doi.org/10.1016/j.neurobiolaging.2019.03.021) | 31 studies, 1,087 adults | open text, read in passages |
+| Dopamine D2-like, 5-HT1A and transporter, mu-opioid | Sex differences reported, with results not always in agreement. [Kaasinen 2001](https://doi.org/10.1176/appi.ajp.158.2.308), [Jovanovic 2008](https://doi.org/10.1016/j.neuroimage.2007.10.016), [Zubieta 1999](https://doi.org/10.1176/ajp.156.6.842) | not opened | abstract only |
+
+Two caveats that hold for everything above. GABA measured by MRS includes macromolecules, and the tissue composition in the voxel changes with age, so the fall of GABA with age depends on the correction applied. And Roalf 2020 shows that the choice of MRS technique changes the effect size of glutamate.
+
+## Design decisions (proposed)
+
+The executor and the demo share a core; what changes is how much of it stays in view. These are proposals of mine from the literature, not yet validated by you.
+
+1. **Core:** one neural mass model per region (Jansen-Rit), with excitatory gain, inhibitory gain and filter slope modulated by the receptor densities of the [Hansen 2022](https://doi.org/10.1038/s41593-022-01186-3) atlas, following the design of [Coronel-Oliveros 2021](https://doi.org/10.1371/journal.pcbi.1008737).
+2. **Uncertainty in every parameter:** each value carries a mean, an interval and an evidence label (read in full, abstract only, hypothesis).
+3. **No E/I truth from EEG:** the aperiodic slope enters as a comparable output, not as a validated measure of excitation and inhibition ([Chakravarty 2025](https://doi.org/10.1038/s42003-025-09315-x)).
+4. **Competing hypotheses per condition:** in Down syndrome, for example, excess inhibition and greater relative excitation coexist as selectable scenarios.
+5. **Teaching layer:** two to four controls (excitation, inhibition, one or two neuromodulators), a simple visual output and the evidence sentence next to each control, on the same core.
+6. **Phase 3:** compare your signals with a reference recorded on the same device and protocol; the minimum number of controls I had noted has no confirmed source, so I do not fix it yet. With a single person, the result is descriptive, not a diagnosis.
+
+## Rounds 5 and 6: gaps addressed (2026-12-30)
+
+Each item says how the paper was read: **open text, read in passages** (I opened the full text and read the abstract, sample, main results and limits, not every section) or **abstract only**. Numbers marked abstract-only should be checked in the paper before going into the thesis.
+
+### Bipolar disorder: dopamine and E/I balance
+
+- [Ashok 2017](https://doi.org/10.1038/mp.2017.16) (systematic review; open text, read in passages) gathers the dopaminergic evidence in bipolar disorder and shows it as mixed. In mania, some studies point to higher D2/3 availability in the striatum, but one study in mania without psychosis (Yatham, cited by the review) found no difference in D2, and the increase in D2/3 in postmortem tissue is limited by phase of illness and medication. In bipolar depression, findings for the dopamine transporter (DAT) in the striatum are conflicting: one study found an increase (Chang) and another a decrease (Anand). Answer to the gap "D2 PET in bipolar disorder": there is no single usable value; the executor should treat dopamine in bipolar disorder as a hypothesis with uncertainty, not as a fixed parameter.
+- [Tseng 2024](https://doi.org/10.1017/S0033291724001326) (abstract only): 34 euthymic patients and 55 controls, MRS; higher Glx/GABA ratio in the posterior cingulate (p = 0.002 for Glx), driven by higher Glx (p = 0.002). It goes in the same direction as the finding of elevated Glx that the notebook already had.
+
+### Autism: the direction of glutamate
+
+- [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) (meta-analysis; abstract only): lower GABA and NAA in the frontal cortex, increased glutamate in the prefrontal cortex; age modifies the effect for some metabolites.
+- [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728) (already read): lower GABA and NAA, more marked in children and in limbic regions.
+- [Kubota 2025](https://doi.org/10.1038/s41380-025-03440-z) (open text, read in passages): 7 T, 33 adults with autism and 52 controls; higher glutamine in the thalamus (p = 0.008) and in the right temporoparietal junction (p = 0.006), with no effect of diagnosis on the Glu/GABA ratio. The authors speak, in a presumed way, of an increased glutamine-glutamate cycle.
+- Reading: the apparent divergence about glutamate disappears in part when region, age and whether the method distinguishes glutamate from glutamine are separated. What holds in more than one study is lower GABA/NAA; the direction of glutamate depends on region and method.
+
+### What MRS can and cannot say about E/I
+
+- [Steel 2020](https://doi.org/10.1016/j.neuroimage.2020.117112) (open text, read in passages): 220 people in 19 centers; GABA+ and Glx correlate (R = 0.52), and the correlation falls when NAA and creatine are controlled for, so part of it reflects regional metabolism.
+- [Rideaux 2022](https://doi.org/10.1016/j.neuroimage.2022.119273) (open text, read in passages): 193 adults at 7 T. There was no common GABA+/Glx ratio in the prefrontal cortex; there was a common GABA+/glutamate ratio in the prefrontal and the occipital (what happens with Glx in the occipital I did not check). The authors conclude that GABA+ and glutamate measure E/I more reliably than Glx. Caveat: a static ratio of concentrations is not the functional balance measured by electrophysiology.
+
+### Down syndrome in humans
+
+In my search, what exists in people is MRS, cerebrospinal fluid samples and postmortem tissue; I did not find GABA receptor PET or GABA MRS in Down syndrome. The excess-inhibition hypothesis remains supported only in mice.
+
+- [Lin 2016](https://doi.org/10.1016/j.nicl.2016.06.001) (reading level not recorded): 22 adults with Down syndrome and 15 controls, posterior cingulate. Lower NAA and Glx only in those with dementia; higher myo-inositol (a glial marker) in all participants with Down syndrome.
+- [Dekker 2017](https://doi.org/10.1016/j.dadm.2017.11.001) (reading level not recorded): postmortem tissue from only 4 people with Down syndrome without Alzheimer's, 17 with Down syndrome and Alzheimer's, 11 with early Alzheimer's and 10 controls; the norepinephrine metabolite MHPG was lower in Down syndrome versus controls. Minimal sample.
+- [Belbin 2020](https://doi.org/10.1186/s13024-020-00398-0) (reading level not recorded): NPTX2 in cerebrospinal fluid, a marker of the inhibitory circuit, lower in Down syndrome versus controls (34 controls).
+
+### Hormonal, menopause and cycle
+
+The search for PET by menstrual phase and by estradiol returned mostly animal studies and narrative reviews. The review [Menopause and Mental Health](https://doi.org/10.1007/s12325-025-03427-w) (open text, read in passages) states that estradiol modulates serotonin and that progesterone becomes allopregnanolone, which acts on the GABA receptor; it is a narrative review, not receptor data in humans. Gap partly open: human PET by hormonal phase is missing.
+
+### Borderline: update
+
+[Sublette 2026](https://doi.org/10.1016/j.jpsychires.2026.05.028) (abstract only; the full text came back empty from the database): 5-HT1A by PET with [11C]WAY-100635 in mood disorders with borderline (n = 21), without borderline (n = 63) and controls (n = 27). The higher binding is associated with the mood disorder, not with borderline.
+
+### Stress and arousal in models
+
+- [Lehue 2025](https://doi.org/10.1371/journal.pcbi.1012852) [Warning: Crossref lists a new version of this article, from Nov 4, 2025; I read a version that may be earlier and I do not know what changed, so check the details below in the current text before using them.] (open text, read in passages): a whole-brain Wilson-Cowan model, with empirical connectome and heterogeneous receptivity map; acetylcholine enters as coupling and norepinephrine as input-output slope (gain). Sleep fMRI data from 71 participants. Design point: norepinephrine as gain and acetylcholine as coupling is an already-used model that the executor can copy for arousal states.
+- [Munn 2021](https://doi.org/10.1038/s41467-021-26268-x) (open text, not yet read in depth; only what the abstract and the opening of the text give): the ascending arousal system (locus coeruleus and basal forebrain) modulates cortical neural gain and the low-dimensional energy landscape, in fMRI of meditators. Method details and numbers are left for reading before use.
+
+### Hormonal: pending
+
+Oxytocin, PET tracer: in the searches I did I found few studies, and the brain tracers tested failed in animals. [Vidal 2017](https://doi.org/10.1016/j.nucmedbio.2017.07.008) concluded that [11C]PF-3274167 is not suitable for the rat brain, and [Marzano 2017](https://doi.org/10.1002/jlcr.3535) concluded the same for GSK tracers in pig (both abstract only). The most recent thing that appeared is from breast tumor, not brain. This does not prove that no tracer exists today, only that I did not find one validated in the human brain.
+
+### Thesis axis: new readings
+
+- [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (review; I read the arXiv version from the abstract the reading tool returned, not the text): covers feedforward networks, CNN, RNN (LSTM, GRU) and others; inputs from neural firing to fMRI; says deep learning has surpassed linear methods, but gives no numbers. Limits stated: little data, interpretability, signal change between days (for example, a small electrode shift) and computational cost in real time.
+- [Guetschel 2024](https://doi.org/10.1088/1741-2552/ad8962) (review; same form of reading): 81 articles on deep representation learning in EEG; most use transfer learning; there is no standard benchmark nor a foundation model adopted by the community. The abstract says 31 articles with autoencoders, but the methods say 34; use the number with caution.
+- [Pun 2024](https://doi.org/10.1038/s42003-024-06784-4) (abstract only): the performance of iBCI degrades when the relation between intention and neural activity changes relative to the decoder's training; relevant to the choice of robust decoders.
+- **Neuralink:** the OpenAlex search found commentaries, overviews and ethics ([Lavazza 2025](https://doi.org/10.3389/fhumd.2025.1553905), abstract only; [Drew 2024, Nature, news](https://doi.org/10.1038/d41586-024-00304-4)), and not a primary peer-reviewed report of the trial results. The company's performance numbers remain company information.
+
+## Round 6 (2026-12-30, part 2): childhood, hormonal cycle and fundamentals
+
+### Childhood and adolescence: GABA and glutamate across age
+
+- [Thomson 2024, Cerebral Cortex](https://doi.org/10.1093/cercor/bhae046) (open text, read in passages): single-voxel posterior parietal 1H-MRS, 86 participants with usable data (31 children, 22 adolescents, 33 adults). GABA+ and Glx fall steeply across childhood and become more stable in early adulthood; total creatine and choline rise; NAA and myo-inositol stay relatively stable. GABA+ correlated positively with recognition memory. The text says sex had no significant effect on any metabolite, except total choline. Limits the article itself declares: values corrected with adult reference parameters, which may not hold in children, and a single region. For the executor: it serves as a normative reference curve for one region (parietal), not for the whole brain.
+- [McKeon 2024](https://doi.org/10.1016/j.pneurobio.2024.102695) (abstract only): the maturation of the prefrontal cortex in adolescence is proposed as a critical period in which the balance between glutamatergic excitation and GABAergic inhibition is reorganized. It is a hypothesis, not a direct measure.
+- [Saleh 2024](https://doi.org/10.1002/aur.3253) (only title and start of the abstract): GABA and glutamate in the temporal cortex of autistic children; result not read.
+
+### Menstrual cycle and sex
+
+The search for dopamine or serotonin PET by sex in healthy adults came back with zero results in PubMed (a query too restrictive, so this does not show an absence of studies). The menstrual cycle one was misinterpreted by PubMed (the OR joined loose terms) and returned mostly unrelated work, such as co-release of dopamine and GABA in animals; the only useful item was a systematic review of neuroimaging in premenstrual dysphoric disorder ([Dubol 2021](https://doi.org/10.1016/j.yfrne.2020.100838), abstract only). Gap open: redo with a simpler query. For now, sex differences in the simulator remain supported by Smart 2019 (mGlu5) and Karrer 2019 (serotonin), and those by hormonal phase by narrative reviews.
+
+### Fundamentals: summation of synaptic potentials
+
+An open chapter, [Synapses, Neurotransmitter Receptors (ch. 4, Summation of Synaptic Potentials)](https://uw.pressbooks.pub/synapses/chapter/summation-of-synaptic-potentials/), covers what I previously had only as general knowledge. Summary of what the page says: a single synaptic potential is usually under 1 mV, so many inputs need to add up to reach the threshold. Temporal summation occurs when repeated firing from the same input arrives before the previous potential has decayed. Spatial summation occurs when inputs from different synapses arrive at the same time and combine. Inhibitory potentials can fully or partially cancel excitatory ones. Potentials weaken with distance to the firing zone (length constant). Limit of the source: the page gives no book title, authors or license, so it serves as didactic support, not as a formal thesis reference; for the thesis, cite the corresponding chapter of a textbook such as Purves (ch. 7, sections "Excitatory and Inhibitory Postsynaptic Potentials" and "Summation of Synaptic Potentials", whose text I have not yet opened; I only saw the table of contents).
+
+### Shine 2021: correction notice
+
+Crossref lists [an "Author Correction"](https://doi.org/10.1038/s41593-021-00891-9) from June 21, 2021 for the original article (DOI 10.1038/s41593-021-00824-6), but the record does not say what was corrected. The text of the notice has not yet been read (the attempt at Europe PMC hit an access limit). Until then, Shine 2021 numbers stay as "to check".
+
+## Gaps and next rounds
+
+- [ ] Dopamine receptor PET in bipolar disorder (the search returned reviews and one transporter study)
+- [ ] Stress and arousal: no neurotransmitter model by state was chosen
+- [ ] Autism: direction of glutamate diverges between Thomson 2024 and Du 2023; open the text of Du
+- [ ] Down syndrome in humans by robust PET or MRS (today only EEG and one null Glx study)
+- [ ] Menopause, puberty and hormonal cycle by receptor
+- [ ] Open the published correction of Shine 2021 and the new version of Coronel-Oliveros 2021 before using numbers from them
+- [ ] Find a source for the caveat that static MRS does not index E/I
+- [ ] Read Dalla Porta 2026 (today I only know it from an announcement)
+- [ ] Open the studies of sex in dopamine, 5-HT1A and opioid PET, today only in abstract
+
+* [ ] Fundamentals: partly resolved in Guides 1 and 2 (OpenStax textbooks cover neuron, synapse, neurotransmitters, hormones, oxytocin and fear); still no open textbook page for mGlu5, for MRS and for the Hz ranges of alpha, theta and delta
+* [ ] Thesis: Livezey and Guetschel were only read from the abstract and need reading in text; I have not yet found a primary Neuralink publication in a journal or technical document; confirm whether a PET tracer exists for the oxytocin receptor; widen the prosthesis search (Guide 5: only Flesher 2021 read in text, and amputees only by abstract)
+* [ ] Thesis: check the numbers of Willett 2023, Card 2024 and Wairagkar 2025 against the text of the articles before citing in the work
+
+## Sources
+
+Seventeen articles had their full text opened. The seven in the first half of the list were read in more depth; for the others I read the abstract and passages (sample, main methods and limits), not every section: Hansen 2022, Chakravarty 2025, Coronel-Oliveros 2021, Thomson 2024 (autism), Martínez-Cañada 2023, Geiger 2024, Karrer 2019, Porges 2021, Roalf 2020, Salsano 2025, Tan 2014, Goeldner 2022, Davis 2025, Deiber 2023, Chmiel 2025, Giannoulis 2025 and Sano 2024. The DOIs cited in the notebook were checked against the registry and none appears as retracted.
+
+These remain abstract only or record only, and are marked so where they appear: Smart 2019 (the earlier record said open text, and Guides 2 and 3 record abstract only; treat as abstract only until checked), Shine 2021 (has a published correction), Gao 2017, Østergaard 2024, Du 2023, Zhang 2026, Simmonite 2023, Sublette 2026 (full text did not come from the database), Zorrilla de San Martín 2018, Le 2026, Kaasinen 2001, Jovanovic 2008, Zubieta 1999, Patkee 2021, Dalla Porta 2026, Teng 2025. Coronel-Oliveros 2021 has a new published version that I have not yet opened.
+
+## Round log
+
+**Deepening guides (Dec 30, 2026).** Five separate documents explain and deepen the notebook, with analogies marked as mine, tests and answer keys: [Guide 1, from neuron to feeling](01-guide-neuron-to-feeling.md); [Guide 2, neurotransmitters, hormones and receptors](02-guide-neurotransmitters-hormones-receptors.md); [Guide 3, how the brain is measured](03-guide-measuring-the-brain.md); [Guide 4, autism, Down syndrome, bipolar disorder and borderline](04-guide-conditions-and-evidence-level.md); [Guide 5, AI and brain-computer interfaces](05-guide-ai-and-brain-computer-interfaces.md). New sources that entered only in Guide 5, not yet in this notebook: Flesher 2021 (arm prosthesis by BCI, read in passages), Bouton 2016 (metadata only), Hargrove 2017, Savitz 2025 and Okorokova 2018 (amputee prostheses, abstract only). State on Dec 30, 2026: the tables of Conditions and Sex and the list of Gaps were updated with Rounds 5 and 6; the list of Sources does not yet have a line for each article that entered only in Guides 4 and 5.
+
+| Date | Round | What went in |
+| --- | --- | --- |
+| 2026-12-30 | 3 | Full reading of Down syndrome, borderline (PET and EEG), bipolar disorder (PDE10A), sex in mGlu5, GABA and glutamate across life; notebook created |
+| 2026-12-30 | 2 | Full reading of Hansen, Chakravarty, Coronel-Oliveros, Thomson, Martínez-Cañada, Geiger and Karrer; conflict between human and mouse Down syndrome; correction of three wrong references |
+| 2026-12-30 | 1 | First literature review, with abstracts only |
+
+**Round 4 (2026-12-30):** fundamentals chapter (from tissue to sensation) with open textbooks, section on AI, brain interfaces and prostheses for the thesis, and correction of two citations in the fundamentals chapter that had no opened page behind them.

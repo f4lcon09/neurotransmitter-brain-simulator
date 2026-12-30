@@ -1,0 +1,135 @@
+# Guide 4: autism, Down syndrome, bipolar disorder and borderline, with the level of evidence of each finding
+
+Dec 30, 2026
+
+## How to read this guide
+
+Guides 1 to 3 gave the tools: what a neuron, a synapse and a receptor are, and how each measurement technique infers what is happening inside. This guide uses them on four conditions. The rule is to say, for each finding, three things: **who was measured**, **what the number mixes** and **how deeply I read the article** (open text read in passages, abstract only, or a table from a review).
+
+A caveat that holds for all four: the studies below compare **groups** on **an indirect measure** (step 1 of Guide 3). None of them says how a person with the condition feels, and none lets you point to a neurotransmitter as "the cause" of the condition. When a finding is explained by a mechanism, the guide says whether the mechanism was tested in humans or is a hypothesis.
+
+All the content comes from the research notebook, where each article has its DOI and reading level. I did not read new articles for this guide, and therefore the guide is no more certain than the notebook. The open textbooks have no page on these conditions that I have read; the definitions of technical terms are in Guides 1 to 3.
+
+In the notebook, the oldest table of conditions still carries syntheses that later rounds refined (for example, for bipolar disorder). In this guide the refinement holds, and the old table is what needs to be reconciled.
+
+## 1. Autism: what the measures show
+
+Most of the evidence comes from MRS (Guide 3, step 4), that is, from how much of each substance there is in a block of brain. The results the notebook records:
+
+| Study | Type and reading | What it measured and found |
+| --- | --- | --- |
+| [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728) | Read, according to the notebook | Lower GABA and NAA, more marked in children and in limbic regions |
+| [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) | Meta-analysis; abstract only | Lower GABA and NAA in the frontal cortex; increased glutamate in the prefrontal cortex; age modifies the effect of some metabolites |
+| [Kubota 2025](https://doi.org/10.1038/s41380-025-03440-z) | Open text, read in passages | 7 tesla, 33 adults with autism and 52 controls: higher glutamine in the thalamus (p = 0.008) and in the right temporoparietal junction (p = 0.006), with no effect of diagnosis on the Glu/GABA ratio |
+
+What the notebook concludes, with care:
+
+- What is repeated in more than one study is **lower GABA and NAA**. NAA is an MRS marker usually associated with the health of neurons (this is my own knowledge, which the notebook does not explain and which needs a source).
+- The **direction of glutamate** changes with region, age and with whether the method manages to separate glutamate from glutamine (Guide 3, step 4: "Glx" adds the two). For this reason the divergence between meta-analyses may be partly apparent.
+- Kubota 2025 found no difference in the Glu/GABA ratio and found more glutamine; the authors speak, in a presumed way, of an increased glutamine-glutamate cycle. "Presumed" means it was not measured directly.
+
+**Analogy (not from the source):** it is like comparing the stock of two warehouses by looking only at the incoming invoices: you see that one has less of one item and more of another, but you do not know how fast the boxes go out. The analogy fails because, in the brain, the same substance can be new or recycled.
+
+**What cannot be said:** that autism "is" an excess of excitation or a lack of inhibition. MRS numbers do not measure the E/I balance directly (Guide 3, step 5), and samples and regions vary.
+
+**Test yourself:** an article says "autistic people have less GABA". What three questions would you ask about region, age and what "GABA" means in the measurement?
+
+## 2. Down syndrome: what exists in humans
+
+The best-known hypothesis is that of **excess inhibition** (too much GABA signal). The notebook records that, in the search done, **there is no GABA receptor PET and no GABA MRS in people with Down syndrome**, and that this hypothesis rests mostly on mice (Zorrilla de San Martín 2018, not read in full; a limit of my search, and not proof that the study does not exist). In people, what the notebook has:
+
+| Study | Type and reading | What it measured and found |
+| --- | --- | --- |
+| [Lin 2016](https://doi.org/10.1016/j.nicl.2016.06.001) | MRS; reading level not recorded | 22 adults with Down syndrome and 15 controls, posterior cingulate: lower NAA and Glx only in those with dementia; higher myo-inositol (a marker of glial cells) in all with Down syndrome |
+| [Tan 2014](https://doi.org/10.1186/1866-1955-6-42) | MRS, hippocampus | 46 adults with Down syndrome and 39 controls, no difference in Glx; the authors calculate they would need 6,257 participants for 80% power to find one |
+| [Dekker 2017](https://doi.org/10.1016/j.dadm.2017.11.001) | Postmortem; reading level not recorded | The norepinephrine metabolite MHPG is lower in Down syndrome versus controls; only 4 people with Down syndrome without Alzheimer's in the sample |
+| [Belbin 2020](https://doi.org/10.1186/s13024-020-00398-0) | Cerebrospinal fluid; reading level not recorded | NPTX2, a marker of the inhibitory circuit, lower in Down syndrome versus 34 controls |
+| [Geiger 2024](https://doi.org/10.1016/j.nbd.2024.106643) | EEG of young children; not read in full | Lower aperiodic slope (n = 29) |
+
+A clinical trial adds a piece of data on the hypothesis: [Goeldner 2022](https://doi.org/10.1186/s11689-022-09418-0) tested a substance that reduces one type of GABA receptor in people with Down syndrome. The EEG showed that it reached the target, but the response on the primary outcome was similar between placebo (29%), low dose (20%) and high dose (25%). In the notebook's words: the excess-inhibition hypothesis did not turn into clinical benefit. This does not refute it, because the trial measures a clinical effect and not the mechanism.
+
+The notebook also points to a tension: if the aperiodic slope in Geiger 2024 is lower and if that slope indexed E/I (which Guide 3, step 5, shows to be contested), the direction would be opposite to that of the excess-inhibition hypothesis. Both stay marked as hypotheses.
+
+**Analogy (not from the source):** it is like investigating a traffic jam only with photos from old cameras, of different streets and different years, and a survey of residents of another neighborhood: each photo helps, but the set does not close. The analogy fails because the brain changes with age and with dementia, which makes the photos even less comparable.
+
+**What cannot be said:** that the brain in Down syndrome has an excess of inhibition. In humans there is still no direct measure of GABA, and the studies mix ages, dementia and regions.
+
+**Test yourself:** why does "the drug reached the target on EEG, but did not improve the outcome" not allow concluding that the hypothesis is wrong?
+
+## 3. Bipolar disorder: dopamine and glutamate
+
+The studies below speak of mania, bipolar depression and euthymia (the stable periods); this description of phases is my own knowledge, which the notebook does not define. What the notebook shows is that the person's phase at the time of measurement limits the reading of several studies. The notebook's findings:
+
+**Dopamine.** [Ashok 2017](https://doi.org/10.1038/mp.2017.16) is a systematic review (open text, read in passages) and gathers the dopaminergic evidence in bipolar disorder, which the review describes as mixed:
+
+- In **mania**, some studies point to higher D2/3 receptor availability in the striatum, but one study in mania without psychosis (Yatham, cited by the review) found no difference in D2. The increase in D2/3 in postmortem tissue is limited by the phase of the illness and by medication.
+- In **bipolar depression**, the findings for the dopamine transporter (DAT) in the striatum are conflicting: one study (Chang) found an increase and another (Anand) found a decrease.
+- [Sano 2024](https://doi.org/10.1038/s41398-024-03107-3) used PET with a ligand of an enzyme linked to dopamine signaling (PDE10A) in 25 people with bipolar I and 27 controls: availability in the striatum was lower in the executive (P = 0.005) and sensorimotor (P = 0.017) subregions, and lower executive availability was associated with more mood episodes (r = -0.546). The authors could not separate by mood state.
+
+The notebook's conclusion: there is no single usable D2 value for the model, and the executor should treat dopamine in bipolar disorder as a **hypothesis with uncertainty**, and not as a fixed parameter.
+
+**Glutamate.** The notebook has one MRS study read only from the abstract, Tseng 2024: in euthymic adults (34 with bipolar disorder versus 55 controls), the Glx/GABA ratio in the posterior cingulate was higher, and the difference came from Glx (p = 0.002 for Glx). The systematic review of [Zhang 2026](https://doi.org/10.1016/j.ajp.2026.105238), which the notebook marks as not read in full, gathers 61 studies and reports elevated Glx and glutamine (anterior cingulate and occipital), with no difference in glutamate or GABA and without separating medication. The data on Zhang come from my record in the review file, which marks it as not read in full, that is, only from the abstract. [Le 2026](https://doi.org/10.1111/pcn.70143) is an EEG work (and not MRS), also not read in full, and the evidence on aperiodic EEG in bipolar disorder is considered too limited for a synthesis. Glx mixes glutamate and glutamine (Guide 3, step 4), so "elevated" does not say which of the two.
+
+**Analogy (not from the source):** studying bipolar disorder from a single photo is like assessing weather that changes: you can photograph the rain or the sun, and what the photo shows depends on the day. The analogy fails because mood also changes with treatment and context, which also affects the measure.
+
+**What cannot be said:** that the person with bipolar disorder "has high dopamine" or "high glutamate". The results change with phase, medication and technique, and MRS numbers do not separate glutamate from glutamine.
+
+**Test yourself:** a study measures a bipolar group in mixed phases and finds "no difference". Why does this not prove there is no difference in any phase?
+
+## 4. Borderline: serotonin and mGlu5
+
+Borderline personality disorder is the case with the least convergent evidence. The notebook records:
+
+- **mGlu5 PET.** [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) (open text, read in passages) compared 18 people with borderline, 18 healthy and 18 with major depression, matched (the matching criteria are not in what I have). Frontolimbic mGlu5 availability was 18.4% higher than in the healthy (d = 0.84) and 15.2% higher than in depression (d = 0.69). The authors call the result preliminary because of the sample. Apply the method of Guide 2, step 5, here: the number is a BPND (a binding signal), and not "18.4% more receptors".
+- **5-HT1A PET.** [Sublette 2026](https://doi.org/10.1016/j.jpsychires.2026.05.028) (abstract only) compared 21 people with a mood disorder and borderline, 63 with a mood disorder without borderline and 27 healthy. Binding to the serotonin 5-HT1A receptor was higher in the group with a mood disorder, and the authors attribute this to the mood disorder, and not to borderline.
+- **EEG.** [Deiber 2023](https://doi.org/10.1007/s10548-023-01005-3) recorded high-density EEG in 16 people with borderline and 16 controls: similar global power, with lower relative alpha and higher delta at parietal electrodes (exploratory analysis), and the patient sample was almost all female. The review of [Chmiel 2025](https://doi.org/10.3390/ijms26178230), with 24 studies, points to a pattern of chronic hyperexcitation (less alpha, more slow waves), with much heterogeneity of methods. The narrative review of [Giannoulis 2025](https://doi.org/10.3390/biomedicines13071783), with 112 studies, sees precuneus hyperconnectivity as the most stable pattern and points to divergence between studies on dopamine.
+
+The notebook's reading: **there is no clear signature**. High 5-HT1A seems linked to mood, and the higher frontolimbic mGlu5 comes from 18 patients, is preliminary and needs replication.
+
+**Analogy (not from the source):** it is like trying to recognize a person from three photos at different angles taken by three photographers: each shows something, but you cannot be sure it is the same person. The analogy fails because here the "face" also varies from one patient to another.
+
+**What cannot be said:** that borderline has "more mGlu5" as a mark, nor that 5-HT1A is a signature of it. The notebook says the opposite for the second.
+
+**Test yourself:** why does Davis 2025 comparing borderline also with major depression (and not only with healthy people) make the result more informative?
+
+## 5. Summary: what the simulator can claim
+
+| Condition | Most repeated finding | Level of evidence in the notebook | What the simulator can do |
+| --- | --- | --- | --- |
+| Autism | Lower GABA and NAA by MRS; direction of glutamate depends on region and method | Several studies, but one meta-analysis only by abstract | Offer scenarios with lower GABA and with higher glutamine, marked as hypotheses |
+| Down syndrome | No GABA measure in humans; hypothesis comes from mice; clinical trial did not confirm | Few studies, small samples, several indirect measures | Offer two opposite scenarios (excess inhibition and greater relative excitation), neither as truth |
+| Bipolar disorder | Mixed dopamine; elevated Glx and glutamine in MRS studies | Review read in passages; MRS studies only by abstract or not read in full | Treat dopamine and glutamate as hypotheses with uncertainty, and not as fixed values |
+| Borderline | No clear signature; mGlu5 and 5-HT1A in small studies | One study read in passages (Davis), one only by abstract (Sublette) | Show mGlu5 as a preliminary result and not as a mark |
+
+Three rules hold for all four and are project decisions of mine, for you to accept or change:
+
+1. Each condition parameter enters the simulator with an uncertainty range and with the reading level of the source.
+2. When sources diverge (Down syndrome, bipolar), the simulator offers the scenarios side by side and none is presented as the "real" brain.
+3. The simulator shows how a parameter changes the activity of a group of neurons, and does not claim what the person feels (Guide 1, step 8).
+
+Still missing, according to the notebook, are the full text of several abstracts (Du 2023, Sublette 2026, Tseng 2024), a check on whether there are new versions of articles already cited, and a wider search of PET by sex and menstrual cycle phase.
+
+## Comprehension test and answer key
+
+- Answer key for steps 1 and 2
+  - **Step 1 (autism):** ask about the brain region, the age of the people and whether "GABA" is GABA+ (with macromolecules). The notebook says lower GABA and NAA are repeated in more than one study, and the direction of glutamate depends on region and method.
+  - **Step 2 (Down syndrome):** the EEG showed that the substance reached the target, but the primary outcome did not differ from placebo; this does not refute the hypothesis because the trial measures clinical effect, and not the mechanism, and the treatment may not have acted on what matters clinically.
+- Answer key for steps 3 and 4
+  - **Step 3 (bipolar):** a group with mixed phases can hide differences that only appear in one phase; the notebook notes that the authors of Sano 2024 could not separate by mood state.
+  - **Step 4 (borderline):** comparing with major depression helps separate what belongs to borderline from what belongs to a mood disorder; in Davis 2025 mGlu5 was higher than in the healthy (18.4%) and than in depression (15.2%).
+
+## Sources and limits
+
+All the articles below come from the research notebook, with the reading level marked. I checked at Crossref the 19 linked DOIs (all resolve to the article cited, with no retraction recorded); the years follow the record, which for some articles is that of the online publication (Zhang is listed as 2027 in the journal issue, and here it is given as 2026). I did not open new articles for this guide.
+
+- Autism: [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728), [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) (abstract only), [Kubota 2025](https://doi.org/10.1038/s41380-025-03440-z) (passages).
+- Down syndrome: [Lin 2016](https://doi.org/10.1016/j.nicl.2016.06.001), [Dekker 2017](https://doi.org/10.1016/j.dadm.2017.11.001), [Belbin 2020](https://doi.org/10.1186/s13024-020-00398-0) (reading level not recorded); [Tan 2014](https://doi.org/10.1186/1866-1955-6-42), [Geiger 2024](https://doi.org/10.1016/j.nbd.2024.106643), [Goeldner 2022](https://doi.org/10.1186/s11689-022-09418-0), [Zorrilla de San Martín 2018](https://doi.org/10.1016/j.freeradbiomed.2017.10.002) (not read in full).
+- Bipolar: [Ashok 2017](https://doi.org/10.1038/mp.2017.16) (passages), [Sano 2024](https://doi.org/10.1038/s41398-024-03107-3), [Zhang 2026](https://doi.org/10.1016/j.ajp.2026.105238), [Le 2026](https://doi.org/10.1111/pcn.70143) (not read in full); Tseng 2024 (abstract only; full reference in the notebook).
+- Borderline: [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) (passages), [Sublette 2026](https://doi.org/10.1016/j.jpsychires.2026.05.028) (abstract only), [Deiber 2023](https://doi.org/10.1007/s10548-023-01005-3), [Chmiel 2025](https://doi.org/10.3390/ijms26178230), [Giannoulis 2025](https://doi.org/10.3390/biomedicines13071783) (not read in full).
+
+Limits:
+
+- The reading levels here are those the notebook records; this guide does not reassess them.
+- The 2025 and 2026 articles are recent, and some may have new versions not yet checked.
+- No open textbook I read covers these conditions, and the definitions of terms are in Guides 1 to 3.
+- The analogies are mine; do not cite them. I am not a lay reader: mark where you get stuck.
