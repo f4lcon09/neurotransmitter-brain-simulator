@@ -1,0 +1,168 @@
+{
+  "title_pt": "Cérebro típico",
+  "title_en": "Typical brain",
+  "caveat_pt": "O ponto de partida (α 0,5 e β 0,25) é uma escolha nossa dentro da faixa do artigo, não uma medida em pessoas. Nele, as regiões oscilam quase todas juntas (integração 0,99), o que não esperamos de um cérebro em repouso.",
+  "caveat_en": "The working point (α 0.5, β 0.25) is our choice within the paper's range, not a measurement in people. There, almost all regions oscillate together (integration 0.99), which we do not expect from a resting brain.",
+  "params": {
+    "A": {
+      "value": 3.25,
+      "low": 3.25,
+      "high": 3.25,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "B": {
+      "value": 22,
+      "low": 22,
+      "high": 22,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "a": {
+      "value": 100,
+      "low": 100,
+      "high": 100,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "b": {
+      "value": 50,
+      "low": 50,
+      "high": 50,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "a_long": {
+      "value": 50,
+      "low": 50,
+      "high": 50,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; 0.5 a, long-range excitatory rate."
+    },
+    "C": {
+      "value": 135,
+      "low": 135,
+      "high": 135,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "C1": {
+      "value": 135,
+      "low": 135,
+      "high": 135,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "C2": {
+      "value": 108.0,
+      "low": 108.0,
+      "high": 108.0,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "C3": {
+      "value": 33.75,
+      "low": 33.75,
+      "high": 33.75,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "C4": {
+      "value": 33.75,
+      "low": 33.75,
+      "high": 33.75,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "zeta_max": {
+      "value": 5,
+      "low": 5,
+      "high": 5,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "theta": {
+      "value": 6,
+      "low": 6,
+      "high": 6,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "r0": {
+      "value": 0.56,
+      "low": 0,
+      "high": 1,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Default value; range explored in the paper. Noradrenaline (filter gain)."
+    },
+    "r1": {
+      "value": 0.56,
+      "low": 0.56,
+      "high": 0.56,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "r2": {
+      "value": 0.56,
+      "low": 0.56,
+      "high": 0.56,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "p_mean": {
+      "value": 2,
+      "low": 2,
+      "high": 2,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Methods; fixed value, no interval reported."
+    },
+    "p_sd": {
+      "value": 2,
+      "low": 2,
+      "high": 2,
+      "label": "full text",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Standard deviation of p at a 1 ms step."
+    },
+    "alpha": {
+      "value": 0.5,
+      "low": 0,
+      "high": 1,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Range explored in the paper. 0.5 (with beta 0.25) is where the paper reports maximal integration; using it as the typical working point is our assumption."
+    },
+    "beta": {
+      "value": 0.25,
+      "low": 0,
+      "high": 0.5,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Range explored in the paper; same assumption as alpha."
+    },
+    "k_receptor": {
+      "value": 0,
+      "low": 0,
+      "high": 0,
+      "label": "hypothesis",
+      "source": "",
+      "note": "0 = every region identical."
+    }
+  }
+}

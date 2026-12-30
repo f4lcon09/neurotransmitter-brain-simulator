@@ -1,3 +1,13 @@
 # Status log (append only)
 
 - 2026-12-30 (chat Claude): research base complete for Phase 1 (rounds 1-7), PT-BR + EN. Open research gaps listed at the end of the notebook. Task 001 written, awaiting user approval.
+
+- 2026-12-30 11:28 (Claude Code): task 001 done, v0 in `brain_executor/`.
+  - Vinicios: approved the three recommendations of `001-analise.md` (Schaefer 100, Python only, sex/age left out) and authorized coding.
+  - Done: model, scenarios with provenance (typical, acetylcholine-2021, nicotine-2023), measures, HTML reports (PT-BR + EN), tests for every module. The model test compares against an independent SciPy solver.
+  - Result: synchrony transitions close to the paper with another connectome. Alpha onset 0.14-0.18 (paper 0.3) and offset 0.7-0.8 (0.8); beta 0.10-0.15 (0.1); r0 0.3-0.4 (0.33). 3 seeds, 40 to 60 s each (paper: 6 seeds, 600 s). For alpha at beta 0.25, same picture with a 0.5 ms step and with the normalization used in the authors' code.
+  - Problem: the working point alpha 0.5 / beta 0.25 (maximal integration in the paper) is saturated, integration 0.99. Changing alpha and beta by 20% with k = 0 barely moves it (0.98 to 0.99).
+  - Exploratory: in nicotine-2023 the drop to 0.83 comes from the A4B2 map (k = -0.1). With the same map shuffled, 7 shuffles gave 0.97 to 0.98. One seed, and shuffling ignores spatial autocorrelation, so this is a lead, not a finding.
+  - Not done: running the authors' code side by side (blocked by a permission check here); BOLD signal and the paper's graph measures; VAChT map (published file has wrong weights, see the analysis).
+  - Questions for the chat Claude, besides those in `001-analise.md`: (1) which measured resting EEG/MEG phase synchrony should define the typical working point? (2) is there a published A4B2-to-parameter scale that could replace k?
+  - Files: `brain_executor/`, `tests/`, `README.md`, `.gitignore`, `docs/handoff/001-analise.md`, this log.

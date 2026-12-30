@@ -1,0 +1,29 @@
+import unittest
+
+from brain_executor.params import Param, load_scenario, scenario_names
+
+
+class TestParams(unittest.TestCase):
+    def test_every_scenario_loads_with_provenance(self):
+        self.assertIn("typical", scenario_names())
+        for name in scenario_names():
+            for p in load_scenario(name).params.values():
+                self.assertTrue(p.source.startswith("https://doi.org/") or p.label == "hypothesis")
+
+    def test_paper_values(self):
+        v = load_scenario("typical").values()
+        self.assertEqual((v["A"], v["B"], v["C"], v["C2"], v["C3"]), (3.25, 22, 135, 108, 33.75))
+
+    def test_acetylcholine_hypotheses_go_opposite_ways(self):
+        base, up, down = (load_scenario(n).values() for n in ("typical", "acetylcholine-2021", "nicotine-2023"))
+        for k in ("alpha", "beta"):
+            self.assertLess(down[k], base[k])
+            self.assertGreater(up[k], base[k])
+
+    def test_rejects_unsourced_out_of_range_and_unknown(self):
+        for bad in ((1, 0, 2, "full text", ""), (3, 0, 2, "hypothesis", ""), (1, 0, 2, "sure", ""),
+                    (float("nan"), 0, 2, "hypothesis", "")):
+            with self.assertRaises(ValueError):
+                Param(*bad)
+        with self.assertRaises(ValueError):
+            load_scenario("../typical")

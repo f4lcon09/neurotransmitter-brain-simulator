@@ -1,0 +1,73 @@
+"""Measures on simulated signals of shape (time, regions)."""
+import numpy as np
+from scipy import signal
+
+
+def spectrum(v, fs, window=20):
+    """Welch power spectrum, 20 s windows with 50% overlap as in the paper."""
+    nperseg = min(int(window * fs), len(v))
+    return signal.welch(v - v.mean(0), fs=fs, nperseg=nperseg, axis=0)
+
+
+def peak_frequency(f, power):
+    """Frequency of maximum power above 1 Hz, per region."""
+    m = f > 1
+    return f[m][power[m].argmax(axis=0)]
+
+
+def aperiodic_slope(f, power, peak, low=2, high=40, width=1.5):
+    """Log-log slope per region, leaving out the peak and its harmonics.
+
+    A comparable output only. It is NOT evidence of excitation/inhibition balance
+    (https://doi.org/10.1038/s42003-025-09315-x). The fit range is our choice.
+    """
+    slopes = []
+    for i, pk in enumerate(peak):
+        harmonics = pk * np.arange(1, int(high / pk) + 2)
+        keep = (f >= low) & (f <= high)
+        keep &= np.abs(f[:, None] - harmonics).min(axis=1) > width
+        usable = keep.sum() >= 10 and (power[keep, i] > 0).all()
+        slopes.append(np.polyfit(np.log10(f[keep]), np.log10(power[keep, i]), 1)[0] if usable else np.nan)
+    return np.array(slopes)
+
+
+def phases(v, fs, center):
+    """Instantaneous phase in the band center +/- 3 Hz (3rd order Bessel)."""
+    center = max(center, 3.5)
+    b, a = signal.bessel(3, [center - 3, center + 3], btype="bandpass", fs=fs)
+    return np.angle(signal.hilbert(signal.filtfilt(b, a, v - v.mean(0), axis=0), axis=0))
+
+
+def integration(ph):
+    """Mean Kuramoto order parameter, equation 10 of the paper (0 to 1)."""
+    return float(np.abs(np.exp(1j * ph).mean(axis=1)).mean())
+
+
+def segregation(ph):
+    """Modularity of the best two-way split of the phase-locking matrix.
+
+    Our simplification (leading eigenvector), not the paper's Louvain on BOLD.
+    Near 0 = no separate groups. Do not compare the number with the paper's Q.
+    """
+    z = np.exp(1j * ph)
+    w = np.abs(z.T @ z.conj()) / len(z)
+    np.fill_diagonal(w, 0)
+    k, total = w.sum(0), w.sum()
+    m = w - np.outer(k, k) / total
+    side = np.where(np.linalg.eigh(m)[1][:, -1] >= 0, 1, -1)
+    return float(max(side @ m @ side / (2 * total), 0))
+
+
+def summarize(v, fs):
+    f, power = spectrum(v, fs)
+    peak = peak_frequency(f, power)
+    slopes = aperiodic_slope(f, power, peak)
+    ph = phases(v, fs, peak.mean())
+    return {
+        "f": f, "power": power,
+        "peak_hz": float(np.median(peak)),
+        "sd_mv": float(np.median(v.std(axis=0))),
+        "aperiodic_slope": float(np.nanmedian(slopes)) if np.isfinite(slopes).any() else float("nan"),
+        "integration": integration(ph),
+        "segregation": segregation(ph),
+    }

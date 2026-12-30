@@ -1,0 +1,33 @@
+{
+  "extends": "typical",
+  "title_pt": "Mais acetilcolina, hipótese de 2021",
+  "title_en": "More acetylcholine, 2021 hypothesis",
+  "caveat_pt": "No artigo de 2021, mais acetilcolina aumenta α e β. O tamanho da mudança e o efeito por receptor são suposições nossas.",
+  "caveat_en": "In the 2021 paper, more acetylcholine raises α and β. The size of the change and the receptor effect are our assumptions.",
+  "params": {
+    "alpha": {
+      "value": 0.6,
+      "low": 0.5,
+      "high": 1,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Direction from the source; the size (20%) is our illustrative assumption."
+    },
+    "beta": {
+      "value": 0.3,
+      "low": 0.25,
+      "high": 0.5,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Direction from the source; the size (20%) is our illustrative assumption."
+    },
+    "k_receptor": {
+      "value": 0.1,
+      "low": 0,
+      "high": 0.2,
+      "label": "hypothesis",
+      "source": "",
+      "note": "Our hypothesis: regions with more A4B2 receptors change more. No study gives this number."
+    }
+  }
+}

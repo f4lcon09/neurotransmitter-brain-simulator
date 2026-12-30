@@ -1,0 +1,33 @@
+{
+  "extends": "typical",
+  "title_pt": "Nicotina, hipótese de 2023",
+  "title_en": "Nicotine, 2023 hypothesis",
+  "caveat_pt": "No estudo de 2023 (lido só no resumo), a nicotina reduz α e β. O tamanho da mudança e o efeito por receptor são suposições nossas.",
+  "caveat_en": "In the 2023 study (abstract only), nicotine lowers α and β. The size of the change and the receptor effect are our assumptions.",
+  "params": {
+    "alpha": {
+      "value": 0.4,
+      "low": 0,
+      "high": 0.5,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1016/j.neuroimage.2022.119782",
+      "note": "Direction from the source; the size (20%) is our illustrative assumption. Source read as abstract only."
+    },
+    "beta": {
+      "value": 0.2,
+      "low": 0,
+      "high": 0.25,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1016/j.neuroimage.2022.119782",
+      "note": "Direction from the source; the size (20%) is our illustrative assumption. Source read as abstract only."
+    },
+    "k_receptor": {
+      "value": -0.1,
+      "low": -0.2,
+      "high": 0,
+      "label": "hypothesis",
+      "source": "",
+      "note": "Our hypothesis: regions with more A4B2 receptors change more. No study gives this number. Negative: more receptors, larger decrease."
+    }
+  }
+}

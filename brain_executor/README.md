@@ -1,0 +1,56 @@
+# brain_executor (v0)
+
+> **Simulação educacional. Não é diagnóstico nem conselho médico.** / **Educational simulation. Not a diagnosis or medical advice.**
+
+## Português
+
+Simula a atividade de 100 regiões do córtex, cada uma com um modelo de Jansen-Rit, ligadas por um mapa de conexões real. Mostra o sinal, a força de cada ritmo e o quanto as regiões oscilam juntas.
+
+### Como rodar
+Precisa de Python com `numpy` e `scipy`. Rode na pasta principal do repositório:
+
+```
+python -m pip install numpy scipy
+python -m brain_executor fetch
+python -m brain_executor run typical acetylcholine-2021 nicotine-2023
+python -m brain_executor sweep
+python -m unittest
+```
+
+`fetch` baixa cerca de 80 KB do atlas de receptores. `run` cria `output/run.html`, e `sweep` cria `output/sweep.html`, com a comparação com o artigo. Cada um leva em torno de um minuto.
+
+### O que a v0 mostra
+As mudanças bruscas de sincronia aparecem perto de onde o [artigo-base](https://doi.org/10.1371/journal.pcbi.1008737) as relata, mesmo com outro mapa de conexões:
+
+| Parâmetro variado | Artigo | Aqui (entre dois pontos testados) |
+| --- | --- | --- |
+| α, conexão entre regiões: início | 0,3 | 0,14 a 0,18 |
+| α: fim | 0,8 | 0,7 a 0,8 |
+| β, inibição local | 0,1 | 0,10 a 0,15 |
+| r0, inclinação da resposta | 0,33 | 0,3 a 0,4 |
+
+### O que ela não mostra
+- O ponto de partida "típico" é uma escolha nossa. Nele, as regiões ficam quase totalmente sincronizadas (0,99), o que não esperamos de um cérebro em repouso.
+- O ritmo fica perto de 5 Hz, abaixo do alfa típico do repouso. O sinal é do córtex, não de uma touca de EEG.
+- O tamanho do efeito da acetilcolina e o peso do receptor A4B2 (`k`) são hipóteses, não medidas.
+- Só há córtex. Condições, sexo e idade ainda não entram.
+
+## English
+
+Simulates 100 cortical regions, one Jansen-Rit model each, coupled by a real connectome. It shows the signal, the strength of each rhythm and how much the regions oscillate together. The commands are the ones above, run from the repository root; reports are written to `output/`.
+
+Sharp synchrony transitions appear near those in the [reference paper](https://doi.org/10.1371/journal.pcbi.1008737), despite a different connectome: α onset 0.14 to 0.18 (paper 0.3), α offset 0.7 to 0.8 (0.8), β 0.10 to 0.15 (0.1), r0 0.3 to 0.4 (0.33).
+
+Limits: the "typical" working point is our choice and is almost fully synchronized (0.99), which we do not expect from a resting brain; the rhythm sits near 5 Hz, below typical resting alpha; the signal is cortical, not scalp EEG; the size of the acetylcholine effect and the A4B2 weight (`k`) are hypotheses; cortex only; no conditions, sex or age yet.
+
+## Technical notes
+
+- Equations and constants: Coronel-Oliveros 2021, Methods. Written from the paper, not from the authors' code. Values, ranges, evidence labels and sources are in `scenarios/*.json`; `extends` inherits another scenario.
+- Connectome rows are normalized to sum 1 (equation 4). Noise is scaled by the square root of the step and equals the paper's definition at 1 ms.
+- Receptor rule (hypothesis): `parameter = base * (1 + k * z)`, for α and β, with `z` the A4B2 density.
+- Integration = Kuramoto order parameter (equation 10). Segregation = best two-way modularity of the phase-locking matrix, our simplification; the paper used graph measures on simulated BOLD.
+- The aperiodic slope is a comparable output only, never evidence of E/I balance.
+
+## Data credit
+
+Connectome and receptor map: [Hansen 2022](https://doi.org/10.1038/s41593-022-01186-3), [netneurolab/hansen_receptors](https://github.com/netneurolab/hansen_receptors), CC BY-NC-SA 4.0 (non-commercial). Downloaded on demand, not stored in this repository.
