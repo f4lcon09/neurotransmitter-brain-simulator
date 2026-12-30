@@ -100,12 +100,11 @@ def main():
     p.add_argument("--out", type=Path, default=Path("output"))
     a = p.parse_args()
     if a.kind == "alpha":
-        d = atlas.distances()
         sets = [{"label": "none", "steps": None}]
         if a.steps_ms is not None:
             sets.append({"label": f"uniform {a.steps_ms} ms", "steps": int(delay_steps(a.steps_ms / 1000, DT))})
         if a.velocity:
-            sets.append({"label": f"distance {a.velocity:g} m/s", "steps": delay_steps(d / 1000 / a.velocity, DT).tolist()})
+            sets.append({"label": f"distance {a.velocity:g} m/s", "steps": delay_steps(atlas.distances() / 1000 / a.velocity, DT).tolist()})
     else:
         sets = _settings(a.kind, a.ms_list, a.velocities)
     jobs = [(a.kind, a.seconds, 10, s, st) for st in sets for s in range(a.seeds)]
