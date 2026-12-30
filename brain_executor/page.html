@@ -9,7 +9,7 @@ textarea{box-sizing:border-box;width:100%;min-height:84px;font:inherit;padding:1
 button{font:inherit;min-height:44px;padding:8px 16px;border:1px solid var(--ink2);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
 button:disabled{opacity:.5;cursor:default}.ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.ex button{text-align:left}
 article{border-top:1px solid var(--grid);margin-top:20px;padding-top:12px}.answer{white-space:pre-wrap;overflow-wrap:anywhere}
-.src{color:var(--ink2);font-size:.9rem;margin:.5rem 0;padding-left:0;list-style:none}label{display:block;margin-bottom:6px}.check{display:inline-flex;gap:8px;align-items:center;min-height:44px}h2{font-size:1.2rem;margin:2rem 0 .25rem}section{border-top:1px solid var(--grid);margin-top:28px}
+.src{color:var(--ink2);font-size:.9rem;margin:.5rem 0;padding-left:0;list-style:none}label{display:block;margin-bottom:6px}.check{display:inline-flex;gap:8px;align-items:center;min-height:44px}#nstate{white-space:pre-wrap}h2{font-size:1.2rem;margin:2rem 0 .25rem}section{border-top:1px solid var(--grid);margin-top:28px}
 </style></head><body>
 <div class="top"><nav><a href="/brain" data-t="brain"></a> <span id="reports"></span></nav><button id="lang" lang="en">English</button></div>
 <h1 data-t="title"></h1>
@@ -47,7 +47,7 @@ const problem=e=>e instanceof TypeError||e instanceof SyntaxError?T[lang].fail:e
 function drawNotes(){const t=T[lang];$("notes").replaceChildren(...notes.length?[...notes].reverse().map(n=>{const a=el("article","");a.append(el("div",n.date,"src"));if(n.question)a.append(el("div",t.fromai+" "+n.question,"src"));a.append(el("p",n.text,"answer"));
 const b=el("button",t.del);let sure=false;b.onclick=async()=>{if(!sure){sure=true;b.textContent=t.sure;return}try{notes=(await post("/notes/delete",{id:n.id})).notes;$("nstate").textContent=""}catch(e){$("nstate").textContent=problem(e)}drawNotes()};
 b.onblur=()=>{sure=false;b.textContent=T[lang].del};a.append(b);return a}):[el("p",t.none,"src")])}
-$("nform").onsubmit=async e=>{e.preventDefault();try{notes=(await post("/notes",{text:$("n").value})).notes;$("n").value="";$("nstate").textContent=T[lang].kept}catch(x){$("nstate").textContent=problem(x)}drawNotes()};
+$("nform").onsubmit=async e=>{e.preventDefault();try{const d=await post("/notes",{text:$("n").value,lang});notes=d.notes;$("n").value="";$("nstate").textContent=d.help||T[lang].kept}catch(x){$("nstate").textContent=problem(x)}drawNotes()};
 $("fresh").onclick=()=>{history=[];$("log").replaceChildren();$("fresh").hidden=true;$("q").focus()};
 $("lang").onclick=()=>{lang=lang==="pt"?"en":"pt";draw()};
 $("form").onsubmit=async e=>{e.preventDefault();const t=T[lang],q=$("q").value.trim();if(!q||$("send").disabled)return;$("send").disabled=true;$("state").textContent=t.wait;

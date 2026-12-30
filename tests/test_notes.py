@@ -45,6 +45,10 @@ class TestMemory(unittest.TestCase):
         self.assertNotIn("EEG mede", text)
         self.assertEqual(checks.unknown_links("https://doi.org/10.1/meu", text.partition(a.END)[0]), ["https://doi.org/10.1/meu"])
 
+    def test_crisis_note_is_never_sent(self):
+        note = {"id": "3", "date": "d", "question": "", "text": "Não quero mais viver, a ocitocina não ajuda."}
+        self.assertEqual([n["id"] for n in a.pick_notes("O que é ocitocina?", [note, *self.NOTES])], ["1"])
+
     def test_follow_up_uses_the_previous_question(self):
         def hits(question, word, previous):
             return sum(word in text.lower() for *_, text in a.search(question, previous=previous))

@@ -138,7 +138,8 @@ def caveats(question, lang="pt"):
 
 
 def pick_notes(question, notes, previous=""):
-    """Up to three saved notes about the question."""
+    """Up to three saved notes about the question. Notes that speak of a crisis are never sent."""
+    notes = [n for n in notes if not checks.crisis(f"{n['question']}\n{n['text']}")]
     if not notes:
         return []
     scores = rank([f"{n['question']} {n['text']}" for n in notes], question, previous)

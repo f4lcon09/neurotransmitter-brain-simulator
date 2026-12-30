@@ -8,7 +8,7 @@ import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import atlas, notes, surface
+from . import atlas, checks, notes, surface
 from .assistant import ROOT, AssistantError, ask
 from .params import load_scenario
 
@@ -109,7 +109,9 @@ class Handler(BaseHTTPRequestHandler):
         return ask(question, lang, history, notes.load() if data.get("use_notes") is True else [])
 
     def add_note(self, data):
-        return {"notes": notes.add(*self.text(data["text"], data.get("question", "")))}
+        text, question, lang = self.text(data["text"], data.get("question", ""), data.get("lang", "pt"))
+        help_text = checks.HELP.get(lang, checks.HELP["pt"]) if checks.crisis(text) else ""
+        return {"notes": notes.add(text, question), "help": help_text}
 
     def delete_note(self, data):
         return {"notes": notes.delete(*self.text(data["id"]))}

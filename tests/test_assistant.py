@@ -106,6 +106,10 @@ class TestServer(unittest.TestCase):
 
     def test_page_and_answer(self):
         self.assertEqual(self.send("GET", "/")[0], 200)
+        # The help answer has no save button and stays out of the conversation: both would be sent later.
+        page = self.send("GET", "/")[1]
+        self.assertIn("if(!d.help)talk.push(", page)
+        self.assertIn("if(!d.help)a.append(k)", page)
         self.assertEqual(self.send("GET", "/brain")[0], 200)
         with mock.patch("brain_executor.server.region_data", side_effect=FileNotFoundError):
             status, text = self.send("GET", "/regions")
@@ -134,6 +138,9 @@ class TestServer(unittest.TestCase):
             self.assertEqual([len(c[0][3]) for c in asked.call_args_list], [1, 0])
             self.assertEqual(asked.call_args[0][2], [("a", "b")])
             self.assertEqual(self.send("POST", "/ask", '{"question": "q", "history": [["a"]]}', Content_Type="application/json")[0], 400)
+            status, help_text = self.send("POST", "/notes", '{"text": "quero morrer"}', Content_Type="application/json")
+            self.assertIn("188", json.loads(help_text)["help"])
+            self.send("POST", "/notes/delete", json.dumps({"id": json.loads(help_text)["notes"][-1]["id"]}), Content_Type="application/json")
             note = json.loads(text)["notes"][0]["id"]
             self.send("POST", "/notes/delete", json.dumps({"id": note}), Content_Type="application/json")
             self.assertEqual(json.loads(self.send("GET", "/notes")[1]), {"notes": []})
