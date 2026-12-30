@@ -45,7 +45,8 @@ def simulate(values, weights, duration, discard, seed=0, dt=1e-3, fs=200, noise=
     if every < 1 or abs(every * fs * dt - 1) > 1e-9:
         raise ValueError("1/fs must be a multiple of dt")
     alpha, beta, r0 = (np.atleast_2d(np.asarray(v[k], float)) for k in ("alpha", "beta", "r0"))
-    shape = np.broadcast_shapes(alpha.shape, beta.shape, r0.shape, (1, n))
+    extra = [np.atleast_2d(np.asarray(isp[k], float)).shape for k in ("rho", "tau", "bound", "c4_min")] if isp else []
+    shape = np.broadcast_shapes(alpha.shape, beta.shape, r0.shape, (1, n), *extra)
     A, B, a, b, ad = v["A"], v["B"], v["a"], v["b"], v["a_long"]
     C, C1, C2, C3, C4 = v["C"], v["C1"], v["C2"], v["C3"], v["C4"]
     p, sd = v["p_mean"], v["p_sd"]
