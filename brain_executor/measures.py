@@ -43,6 +43,16 @@ def integration(ph):
     return float(np.abs(np.exp(1j * ph).mean(axis=1)).mean())
 
 
+def metastability(ph):
+    """Standard deviation over time of the Kuramoto order parameter.
+
+    Near 0 = the network sits in one state (fully locked or fully free). Larger =
+    it moves between more and less synchronized states. Our choice of a simple
+    index; it is not a calibrated value and has no published target here.
+    """
+    return float(np.abs(np.exp(1j * ph).mean(axis=1)).std())
+
+
 def segregation(ph):
     """Modularity of the best two-way split of the phase-locking matrix.
 
@@ -69,5 +79,6 @@ def summarize(v, fs):
         "sd_mv": float(np.median(v.std(axis=0))),
         "aperiodic_slope": float(np.nanmedian(slopes)) if np.isfinite(slopes).any() else float("nan"),
         "integration": integration(ph),
+        "metastability": metastability(ph),
         "segregation": segregation(ph),
     }

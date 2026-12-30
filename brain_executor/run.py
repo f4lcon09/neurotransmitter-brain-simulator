@@ -10,7 +10,7 @@ from .model import normalize_rows, receptor_gain, simulate
 from .params import load_scenario
 
 FS = 200
-METRICS = ("peak_hz", "sd_mv", "aperiodic_slope", "integration", "segregation")
+METRICS = ("peak_hz", "sd_mv", "aperiodic_slope", "integration", "metastability", "segregation")
 # name -> (swept parameter, values, fixed parameters, transitions reported in the paper)
 SWEEPS = {
     "alpha": ("alpha", np.round(np.arange(0, 1.01, 0.1), 2), {"beta": 0.25}, (0.3, 0.8)),

@@ -42,6 +42,7 @@ METRIC_TEXT = {
     "sd_mv": ("Oscilação, desvio padrão (mV)", "Oscillation, standard deviation (mV)"),
     "aperiodic_slope": ("Inclinação aperiódica*", "Aperiodic slope*"),
     "integration": ("Integração (0 a 1)", "Integration (0 to 1)"),
+    "metastability": ("Metaestabilidade (variação da sincronia)", "Metastability (variation of synchrony)"),
     "segregation": ("Segregação, 2 grupos", "Segregation, 2 groups"),
 }
 SLOPE_NOTE = """<p>* Serve só para comparar simulações. Não prova equilíbrio entre excitação e inibição.</p>
