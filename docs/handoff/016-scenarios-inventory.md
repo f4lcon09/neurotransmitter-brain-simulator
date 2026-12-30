@@ -19,7 +19,7 @@ From Claude Code, 2026-12-30. Asked by Vinicios before work on the visuals and t
 | more glutamate | 5.62, 0.98 | 9.18, 11.27 |
 | less noradrenaline | 5.30, 0.99 | 9.02, 8.13 |
 | more noradrenaline | 5.05, 0.99 | 9.00, 8.58 |
-| acetylcholine 2021 | 5.32, 0.98 | 10.02, 6.95 (alpha stopped at 1) |
+| acetylcholine 2021 (k 0.1; corrected in 017) | 5.32, 0.98 | 10.02, 6.95 (alpha stopped at 1) |
 | nicotine 2023 | 4.95, 0.98 | 8.03, 8.67 |
 | older adults (both lower) | 4.85, 0.98 | 8.20, 6.01 |
 | childhood, parietal (both higher) | 5.60, 0.98 | 10.65, 7.54 |

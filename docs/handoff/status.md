@@ -51,3 +51,5 @@
 - 2026-12-30 14:19 (Claude Code): followed the order of 013-answer. ISP + distance delays gives the first stable band (alpha 0.9, rho 3.25 to 3.75): 8.7 to 9.8 Hz, wPLI 0.10 to 0.13 against control 0.04 in 10-minute signals. The node is a fixed point alone and a 5 Hz cycle when coupled; the A/B scan did not work. Simulator and scenarios unchanged. Proposal and four requests: `015-isp-plus-delays.md`.
 
 - 2026-12-30 14:36 (Claude Code): ISP merged (off by default), `rest-experimental` added, typical unchanged. 21 scenarios in all: six mechanisms plus conditions, ages and sleep, each with source and limits. New command `compare`; faster delays; 3D fixed for many scenarios. 70 tests pass. Inventory of what is good, weak and missing, with requests: `016-scenarios-inventory.md`. Requests in 015 come first.
+
+- 2026-12-30 14:43 (Claude Code): applied 009-answer: `acetylcholine-2021` with k = 0, nicotine text corrected. No scenario uses a receptor map. 71 tests pass. One open decision (beta in the nicotine scenario): `017-substances-fixed.md`.
