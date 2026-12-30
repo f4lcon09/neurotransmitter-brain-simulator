@@ -365,3 +365,6 @@ These are not literature findings: they are simulations of our model, not yet me
 - **Inhibitory synaptic plasticity (ISP):** removes the collapse at high alpha, but the peak stays at ~5 Hz and the saturated point (alpha 0.5) stays at 0.99. It needs hundreds of seconds to settle.
 - So far an alpha-band peak has appeared only together with low synchrony. Combining the two is a hypothesis to test, not a result.
 - Delay sources were read in passages only (Williams 2023; Siebenhuhner 2025). Details: `docs/handoff/004-result.md`, `005-result.md`, `006-answer-to-code.md`.
+
+**Correction (2026-12-30, Claude Code review):** where Round 9 says "chance floor", integration of about 0.03 is in fact **below** chance (phases tend to cancel). The floor for N independent phases is about 0.886/sqrt(N): 0.089 for 100 regions, 0.073 for 148. The Kuramoto parameter only sees equal phases, so it cannot tell cancelling phases from unrelated ones.
+**New empirical value:** [Williams 2023](https://doi.org/10.1016/j.neuroimage.2023.120318) (open text, read in passages) reports, in source MEG, alpha 8 to 12 Hz, 75 people, eyes open, 148 regions, a Kuramoto order parameter with mean 0.05 and SD 0.03, and a median pairwise wPLI of 0.09. Not a target or a validation: region count, filter and source reconstruction differ from ours. Details in `docs/handoff/007-answer.md`.

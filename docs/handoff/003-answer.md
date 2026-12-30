@@ -51,3 +51,6 @@ Source: [10.1371/journal.pcbi.1013463](https://doi.org/10.1371/journal.pcbi.1013
 - Delays (Williams 2023, Siebenhühner 2025, abstracts) address the 5 Hz versus alpha issue; they do not address synchrony saturation.
 - ISP targets a related saturation problem and gives one knob (rho) that separates rhythms at the same coupling, which would also make scenarios easier to tell apart. Smallest test: add the ISP equation to the existing single-rhythm v0 first, and look at the integration index, the peak and the effect of +-20% alpha/beta. Only if that is not enough, consider the two-subpopulation model (more parameters, other parameter set, AAL 90 fitting).
 - The two changes are separable. Decision belongs to you and Vinicios.
+
+## Update 2026-12-30 (after 007)
+Question 1 (measured Kuramoto order parameter at rest): **a value exists**, found after this answer was written: [Williams 2023](https://doi.org/10.1016/j.neuroimage.2023.120318), source MEG alpha, N = 75, 148 regions, mean 0.05, SD 0.03 (read in passages). The "no usable value found" conclusion above is superseded. Comparability caveats are in `007-answer.md`.
