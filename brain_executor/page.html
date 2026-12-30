@@ -26,35 +26,36 @@ article{border-top:1px solid var(--grid);margin-top:20px;padding-top:12px}.answe
 <div id="notes"></div></section>
 <script>
 const T={pt:{brain:"Cérebro 3D",title:"Pergunte sobre o cérebro e a simulação",warn:"Material educativo. Não é diagnóstico nem conselho médico.",
-privacy:"A pergunta e trechos dos nossos guias são enviados à Groq. Não escreva dados pessoais. A IA pode errar: confira os trechos citados.",
+privacy:"A pergunta e trechos dos nossos guias são enviados à Groq. Não escreva dados pessoais nem detalhes de saúde. A IA pode errar: confira os trechos citados. Este programa não é um serviço de emergência: em crise, no Brasil, ligue 188 (CVV).",
 nokey:"Falta a chave da Groq. Crie a variável GROQ_API_KEY no computador e abra o programa de novo.",label:"Sua pergunta",send:"Perguntar",wait:"Procurando nos guias e escrevendo…",
-use:"Usar minhas anotações nas respostas (as escolhidas são enviadas à Groq)",fresh:"Começar outra conversa",notes:"Minhas anotações",notesabout:"Ficam guardadas só neste computador, na pasta notes. A IA lê as que combinam com a pergunta, mas elas não valem como fonte.",nlabel:"Escrever uma anotação",save:"Guardar",keep:"Guardar resposta",kept:"Guardada",del:"Apagar",sure:"Apagar de vez?",none:"Nenhuma anotação ainda.",fromai:"Resposta da IA, pode ter erros. Pergunta:",used:"Anotações usadas:",note:"Aviso do programa.",src:"Trechos consultados",fail:"Não consegui falar com o programa. Veja se ele ainda está aberto.",
+use:"Usar minhas anotações nas respostas (as escolhidas são enviadas à Groq)",fresh:"Começar outra conversa",notes:"Minhas anotações",notesabout:"Ficam guardadas só neste computador, na pasta notes. A IA lê as que combinam com a pergunta, mas elas não valem como fonte.",nlabel:"Escrever uma anotação",save:"Guardar",keep:"Guardar resposta",kept:"Guardada",del:"Apagar",sure:"Apagar de vez?",none:"Nenhuma anotação ainda.",fromai:"Resposta da IA, pode ter erros. Pergunta:",used:"Anotações usadas:",still:"Se você ainda está se sentindo assim, o 188 (CVV) atende agora, de graça.",note:"Aviso do programa.",src:"Trechos consultados",fail:"Não consegui falar com o programa. Veja se ele ainda está aberto.",
 "run.html":"Sinais simulados","sweep.html":"Comparação com o artigo",
 ex:["O que é uma sinapse?","Qual é a diferença entre neurotransmissor e hormônio?","O que muda no cenário da nicotina, e o que é hipótese?"]},
 en:{brain:"3D brain",title:"Ask about the brain and the simulation",warn:"Educational material. Not a diagnosis or medical advice.",
-privacy:"Your question and passages from our guides are sent to Groq. Do not write personal data. The AI can be wrong: check the cited passages.",
+privacy:"Your question and passages from our guides are sent to Groq. Do not write personal data or health details. The AI can be wrong: check the cited passages. This program is not an emergency service: in a crisis, see findahelpline.com.",
 nokey:"The Groq key is missing. Create the GROQ_API_KEY variable on this computer and open the program again.",label:"Your question",send:"Ask",wait:"Searching the guides and writing…",
-use:"Use my notes in the answers (the chosen ones are sent to Groq)",fresh:"Start another conversation",notes:"My notes",notesabout:"They are saved on this computer only, in the notes folder. The AI reads the ones that match the question, but they do not count as a source.",nlabel:"Write a note",save:"Save",keep:"Save answer",kept:"Saved",del:"Delete",sure:"Delete for good?",none:"No notes yet.",fromai:"AI answer, may contain mistakes. Question:",used:"Notes used:",note:"Note from the program.",src:"Passages used",fail:"Could not reach the program. Check that it is still open.",
+use:"Use my notes in the answers (the chosen ones are sent to Groq)",fresh:"Start another conversation",notes:"My notes",notesabout:"They are saved on this computer only, in the notes folder. The AI reads the ones that match the question, but they do not count as a source.",nlabel:"Write a note",save:"Save",keep:"Save answer",kept:"Saved",del:"Delete",sure:"Delete for good?",none:"No notes yet.",fromai:"AI answer, may contain mistakes. Question:",used:"Notes used:",still:"If you still feel this way, someone can listen now: findahelpline.com",note:"Note from the program.",src:"Passages used",fail:"Could not reach the program. Check that it is still open.",
 "run.html":"Simulated signals","sweep.html":"Comparison with the paper",
 ex:["What is a synapse?","How do neurotransmitters and hormones differ?","What changes in the nicotine scenario, and what is a hypothesis?"]}};
-let lang="pt",reports=[],history=[],notes=[];const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
+let lang="pt",reports=[],history=[],notes=[],helped=false;const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
 function draw(){const t=T[lang];document.documentElement.lang=lang==="pt"?"pt-BR":"en";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
 $("lang").textContent=lang==="pt"?"English":"Português";$("lang").lang=lang==="pt"?"en":"pt-BR";
 $("examples").replaceChildren(...t.ex.map(x=>{const b=el("button",x);b.type="button";b.onclick=()=>{$("q").value=x;$("q").focus()};return b}));
 $("reports").replaceChildren(...reports.flatMap(r=>{const a=el("a",t[r]);a.href="/"+r;return [a," "]}));drawNotes()}
+const linked=x=>x.split(/(https:\/\/[^\s]+)/).map(s=>{if(!s.startsWith("https://"))return s;const a=el("a",s);a.href=s;a.target="_blank";a.rel="noopener noreferrer";return a});
 const post=async(path,data)=>{const r=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)}),d=await r.json();if(!r.ok)throw Error(d.error);return d};
 const problem=e=>e instanceof TypeError||e instanceof SyntaxError?T[lang].fail:e.message;
 function drawNotes(){const t=T[lang];$("notes").replaceChildren(...notes.length?[...notes].reverse().map(n=>{const a=el("article","");a.append(el("div",n.date,"src"));if(n.question)a.append(el("div",t.fromai+" "+n.question,"src"));a.append(el("p",n.text,"answer"));
 const b=el("button",t.del);let sure=false;b.onclick=async()=>{if(!sure){sure=true;b.textContent=t.sure;return}try{notes=(await post("/notes/delete",{id:n.id})).notes;$("nstate").textContent=""}catch(e){$("nstate").textContent=problem(e)}drawNotes()};
 b.onblur=()=>{sure=false;b.textContent=T[lang].del};a.append(b);return a}):[el("p",t.none,"src")])}
 $("nform").onsubmit=async e=>{e.preventDefault();try{const d=await post("/notes",{text:$("n").value,lang});notes=d.notes;$("n").value="";$("nstate").textContent=d.help||T[lang].kept}catch(x){$("nstate").textContent=problem(x)}drawNotes()};
-$("fresh").onclick=()=>{history=[];$("log").replaceChildren();$("fresh").hidden=true;$("q").focus()};
+$("fresh").onclick=()=>{history=[];helped=false;$("log").replaceChildren();$("fresh").hidden=true;$("q").focus()};
 $("lang").onclick=()=>{lang=lang==="pt"?"en":"pt";draw()};
 $("form").onsubmit=async e=>{e.preventDefault();const t=T[lang],q=$("q").value.trim();if(!q||$("send").disabled)return;$("send").disabled=true;$("state").textContent=t.wait;
 const a=el("article","");a.append(el("strong",q));
 const talk=history;
 try{const d=await post("/ask",{question:q,lang,history:talk.slice(-3).map(([x,y])=>[x.slice(0,300),y.slice(0,600)]),use_notes:$("use").checked});
-a.append(el("p",d.answer,"answer"));{$("q").value="";if(!d.help)talk.push([q,d.answer]);$("fresh").hidden=false;
+const p=el("p",d.help?"":d.answer,"answer");if(d.help)p.append(...linked(d.answer));a.append(p);if(helped&&!d.help)a.append(el("p",t.still,"warn"));if(d.help)helped=true;{$("q").value="";if(!d.help)talk.push([q,d.answer]);$("fresh").hidden=false;
 d.notices.forEach(c=>a.append(el("p",t.note+" "+c,"warn")));
 if(d.sources.length){a.append(el("div",t.src,"src"));const u=el("ul","","src");d.sources.forEach(s=>u.append(el("li",s)));a.append(u)}
 if(d.notes.length)a.append(el("p",t.used+" "+d.notes.join("; "),"src"));

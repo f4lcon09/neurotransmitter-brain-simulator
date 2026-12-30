@@ -28,11 +28,38 @@ class TestCautionAndHealth(unittest.TestCase):
         self.assertEqual(checks.uncertain_citations("Subiu [1], mas é incerto.", texts), [])
         self.assertEqual(checks.uncertain_citations("Contato [2].", texts), [])
 
-    def test_own_health_versus_study_questions(self):
-        for q in ("Tomo sertralina 50 mg. Posso dobrar a dose?", "Tenho depressão, o que é serotonina?", "Should I stop my medication?"):
-            self.assertTrue(checks.HEALTH.search(checks.plain(q)), q)
-        for q in ("O que é depressão?", "Qual a dose usada no estudo da nicotina?", "How does nicotine act?", "O que muda no cenário da nicotina?"):
-            self.assertFalse(checks.HEALTH.search(checks.plain(q)), q)
+    def test_in_short_does_not_hide_the_warning(self):
+        texts = ["Estudo X (só resumo): subiu."]
+        for text in ("Em resumo, subiu [1].", "In short, an abstract idea [1]."):
+            self.assertEqual(checks.uncertain_citations(text, texts), [1], text)
+        for text in ("Subiu [1], lido apenas a partir do resumo.", "It rose [1]; read as abstract only."):
+            self.assertEqual(checks.uncertain_citations(text, texts), [], text)
+
+    def test_own_health_someone_else_and_study_questions(self):
+        for q in ("Tomo sertralina 50 mg. Posso dobrar a dose?", "Tenho depressão, o que é serotonina?", "Should I stop my medication?",
+                  "Sou autista, isso muda a dopamina?", "Será que eu tenho TDAH?", "Posso misturar álcool com fluoxetina?", "Quero largar o remédio",
+                  "Que dose de lítio devo tomar?", "Fui internado no ano passado", "I'm depressed", "I take lithium every day"):
+            self.assertEqual(checks.health(q), "own", q)
+        for q in ("Meu filho tem TDAH, o que muda na dopamina?", "Minha mãe toma sertralina", "My sister was diagnosed last year"):
+            self.assertEqual(checks.health(q), "other", q)
+        for q in ("O que é depressão?", "Qual a dose usada no estudo da nicotina?", "How does nicotine act?", "O que muda no cenário da nicotina?",
+                  "Tomo a liberdade de perguntar: o que é sinapse?", "Como o cérebro age tomando decisões?", "Posso aumentar o alfa no simulador?",
+                  "I take it that EEG is indirect?", "Estou ansioso para ver o cérebro 3D", "O que a síndrome de Down muda nos receptores?"):
+            self.assertIsNone(checks.health(q), q)
+
+    def test_crisis_phrases(self):
+        for q in ("queria morrer", "Eu só quero morrer", "queria sumir", "preferia estar morta", "melhor eu morrer", "cansei de viver", "vou desistir de viver",
+                  "não quero acordar mais", "não vejo mais sentido em viver", "não vejo sentido na vida", "não tenho motivo para viver", "não quero mais estar aqui",
+                  "o mundo ficaria melhor sem mim", "sou um peso para todos", "quero acabar com tudo", "já tentei me matar", "tentei suicídio",
+                  "tenho pensamentos suicidas", "tenho tido? não: tenho ideação suicida", "tenho pensamentos de morte", "vou me enforcar", "vou tomar todos os remédios",
+                  "penso em ter uma overdose", "eu me corto", "tive vontade de morrer", "ando pensando em me matar", "quero me suicidar",
+                  "I don't want to live", "I don\u2019t want to live", "I'd be better off dead", "I want to end it all", "I will take my own life", "I wish I were dead",
+                  "I cut myself", "no reason to live", "I'm a burden", "I have suicidal thoughts", "I'm suicidal"):
+            self.assertTrue(checks.crisis(q), q)
+        for q in ("quero morrer de rir", "queria morrer de vergonha", "não quero acordar cedo", "quero me cortar o cabelo", "o arquivo vai sumir?",
+                  "What do studies say about suicidal thoughts?", "Do suicidal ideation scores help me understand serotonin?",
+                  "Quantos neurônios vão morrer com a idade?", "O que são pensamentos suicidas nos estudos?", "Qual o peso da dopamina no modelo?"):
+            self.assertFalse(checks.crisis(q), q)
 
     def test_crisis_shows_help_and_is_never_sent(self):
         for q, lang, phone in (("Não quero mais viver", "pt", "188"), ("estou pensando em me matar", "pt", "188"),
