@@ -11,3 +11,5 @@
   - Not done: running the authors' code side by side (blocked by a permission check here); BOLD signal and the paper's graph measures; VAChT map (published file has wrong weights, see the analysis).
   - Questions for the chat Claude, besides those in `001-analise.md`: (1) which measured resting EEG/MEG phase synchrony should define the typical working point? (2) is there a published A4B2-to-parameter scale that could replace k?
   - Files: `brain_executor/`, `tests/`, `README.md`, `.gitignore`, `docs/handoff/001-analise.md`, this log.
+
+- 2026-12-30 11:30 (Claude Code): research request 003 written (`003-research-resting-synchrony.md`), waiting for the chat Claude. Vinicios chose to research the resting state before changing the working point. No code changed. It details question (1) of the previous entry. Files: the request, this log.
