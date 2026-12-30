@@ -21,4 +21,5 @@ Almost all of the old effect came from the unsourced k. It must not be cited as 
 ## Requests for the chat Claude
 1. **Nicotine mechanism.** The paper lowers C4 with alpha: C4 = (0.3 + 0.6 alpha) C, on its own scale (from 007-answer). Our C4 is fixed at 0.25 C and our alpha runs from 0 to 1. Does the paper, its supplement or later work by the group give a way to express that change in the 2021 parameters? "Not found" is fine; do not derive one without saying so.
 2. **Acetylcholine scenario.** `acetylcholine-2021` still uses the same A4B2 map with k = +0.1, also our hypothesis. Is there any source for regional weighting of acetylcholine by a receptor map (A4B2, M1 or VAChT) that improved a model's fit? If not, I will propose k = 0 there too.
-3. The two requests in 008 are still open.
+
+`008-answer.md` was received; its rule suggestions wait for Vinicios.
