@@ -37,3 +37,5 @@
 - 2026-12-30 13:44 (Claude Code): assistant tested with the real Groq service. Works; fixed citation format and Markdown; scenario caveats are now shown by the program because the model skipped them. 41 tests pass. Details: `010-assistant-real-test.md`.
 
 - 2026-12-30 13:48 (Claude Code): assistant memory: last three turns while the page is open, plus notes saved only by a click in `notes/` (ignored by git). 48 tests pass. Details: `011-assistant-memory.md`.
+
+- 2026-12-30 13:52 (Claude Code): applied the ten rule suggestions of 008 and moved what could be checked into code (`checks.py`): numbers, links, missing uncertainty, own health, crisis help. 54 tests pass; five real questions read. One request for the chat Claude: `012-assistant-rules.md`. The requests in 009 are still open.
