@@ -35,3 +35,5 @@
 - 2026-12-30 13:25 (Claude Code): 3D brain page (`serve`, then `/brain`) with results per region. Nicotine scenario: `k_receptor` set to 0 at the request of Vinicios; integration went from 0.83 to 0.98, so the old effect came from the unsourced k. 39 tests pass. Two new requests for the chat Claude (nicotine mechanism, acetylcholine map): `009-3d-brain-and-nicotine.md`. `008-answer.md` arrived while this was being written; its rule suggestions are not applied yet.
 
 - 2026-12-30 13:44 (Claude Code): assistant tested with the real Groq service. Works; fixed citation format and Markdown; scenario caveats are now shown by the program because the model skipped them. 41 tests pass. Details: `010-assistant-real-test.md`.
+
+- 2026-12-30 13:48 (Claude Code): assistant memory: last three turns while the page is open, plus notes saved only by a click in `notes/` (ignored by git). 48 tests pass. Details: `011-assistant-memory.md`.
