@@ -361,3 +361,10 @@ Não achei um número publicado de sincronia de fase em repouso que sirva de alv
 - **Limitações dos autores, que coincidem com o nosso plano:** a excitabilidade é modulada de forma homogênea; eles propõem modular por região a partir de mapas de receptores e de expressão gênica. Efeitos de fármacos ainda não foram validados experimentalmente, e os sinais simulados são menos regulares que um alfa clássico.
 - **Código:** segundo o artigo, GitHub `carlosmig/EEG-Dementias` (pasta "JR ReDLat + Sleep"), espelhado no Zenodo (10.5281/zenodo.18841259). Não consegui abrir o repositório (limite do serviço de leitura) nem o Zenodo (bloqueado aqui); a licença do código não consta no texto que li. Verificar a licença antes de qualquer uso.
 - Primeiro artigo do mecanismo ISP, só pela lista de referências, não lido: [Homeodynamic feedback inhibition control in whole-brain simulations](https://doi.org/10.1371/journal.pcbi.1012595).
+
+### Rodada 9 (2026-12-30): dois experimentos no modelo v0
+Não são achados de literatura: são simulações do nosso modelo, ainda não mescladas na ramificação principal (ramificações `exp/isp` e `exp/delays`).
+- **Atrasos de condução:** abaixo de cerca de 7 ms (uniforme) nada muda; de 8 ms o pico vai para ~8 Hz, mas a integração cai para o piso do acaso. A troca é brusca.
+- **Plasticidade inibitória (ISP):** remove o colapso em alfa alto, mas o pico continua em ~5 Hz e o ponto saturado (α 0,5) segue em 0,99. Precisa de centenas de segundos para assentar.
+- Até aqui um pico na faixa alfa só apareceu junto com baixa sincronia. Combinar as duas coisas é hipótese a testar, não resultado.
+- Fontes dos atrasos lidas só por trechos (Williams 2023; Siebenhühner 2025). Detalhes: `docs/handoff/004-result.md`, `005-result.md`, `006-answer-to-code.md`.

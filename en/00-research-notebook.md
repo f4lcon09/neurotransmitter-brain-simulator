@@ -358,3 +358,10 @@ See `docs/handoff/003-answer.md`. Short version: no published resting Kuramoto o
 - **Authors' limitations, which match our plan:** excitability is modulated homogeneously; they propose region-specific modulation from receptor and gene-expression maps. Drug effects remain experimentally unvalidated, and simulated signals are less regular than a classical alpha.
 - **Code:** per the paper, GitHub `carlosmig/EEG-Dementias` (folder "JR ReDLat + Sleep"), mirrored on Zenodo (10.5281/zenodo.18841259). I could not open the repository (the reading service hit its limit) or Zenodo (blocked here); the code license is not in the text I read. Check the license before any use.
 - First paper of the ISP mechanism, from the reference list only, not read: [Homeodynamic feedback inhibition control in whole-brain simulations](https://doi.org/10.1371/journal.pcbi.1012595).
+
+### Round 9 (2026-12-30): two experiments on the v0 model
+These are not literature findings: they are simulations of our model, not yet merged into main (branches `exp/isp` and `exp/delays`).
+- **Conduction delays:** nothing changes below about 7 ms (uniform); from 8 ms the peak moves to ~8 Hz, but integration falls to the chance floor. The switch is abrupt.
+- **Inhibitory synaptic plasticity (ISP):** removes the collapse at high alpha, but the peak stays at ~5 Hz and the saturated point (alpha 0.5) stays at 0.99. It needs hundreds of seconds to settle.
+- So far an alpha-band peak has appeared only together with low synchrony. Combining the two is a hypothesis to test, not a result.
+- Delay sources were read in passages only (Williams 2023; Siebenhuhner 2025). Details: `docs/handoff/004-result.md`, `005-result.md`, `006-answer-to-code.md`.
