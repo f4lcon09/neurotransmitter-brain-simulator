@@ -15,7 +15,7 @@ from .model import normalize_rows, simulate
 from .params import load_isp, load_scenario
 from .run import FS, METRICS, _parallel
 
-EXTRA = ("mean_rate", "mean_c4", "c4_drift_pct", "settle_s", "clip_frac")
+EXTRA = ("mean_rate", "mean_c4", "rate_last10", "c4_last10", "c4_drift_pct", "settle_s", "clip_frac")
 COLUMNS = METRICS + EXTRA
 OFF = 1e12  # tau so large that C4 does not move: diagnostics without changing the model
 GRIDS = {
@@ -39,7 +39,7 @@ def _diagnostics(info, discard, i):
     drift = 100 * (c4[-w:].mean() - c4[-2 * w:-w].mean()) / final
     outside = np.nonzero(np.abs(c4 - final) > 0.05 * abs(final))[0]
     settle = (outside[-1] + 1) / FS if len(outside) else 0.0
-    return [rate[k:].mean(), c4[k:].mean(), drift, settle, info["clips"][i] / info["steps"]]
+    return [rate[k:].mean(), c4[k:].mean(), rate[-w:].mean(), final, drift, settle, info["clips"][i] / info["steps"]]
 
 
 def _job(job):
