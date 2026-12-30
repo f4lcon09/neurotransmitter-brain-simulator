@@ -23,13 +23,13 @@ article{border-top:1px solid var(--grid);margin-top:20px;padding-top:12px}.answe
 const T={pt:{brain:"Cérebro 3D",title:"Pergunte sobre o cérebro e a simulação",warn:"Material educativo. Não é diagnóstico nem conselho médico.",
 privacy:"A pergunta e trechos dos nossos guias são enviados à Groq. Não escreva dados pessoais. A IA pode errar: confira os trechos citados.",
 nokey:"Falta a chave da Groq. Crie a variável GROQ_API_KEY no computador e abra o programa de novo.",label:"Sua pergunta",send:"Perguntar",wait:"Procurando nos guias e escrevendo…",
-src:"Trechos consultados",bad:"Estes links não estão no nosso material e podem ser inventados:",fail:"Não consegui falar com o programa. Veja se ele ainda está aberto.",
+note:"Aviso do simulador.",src:"Trechos consultados",bad:"Estes links não estão no nosso material e podem ser inventados:",fail:"Não consegui falar com o programa. Veja se ele ainda está aberto.",
 "run.html":"Sinais simulados","sweep.html":"Comparação com o artigo",
 ex:["O que é uma sinapse?","Qual é a diferença entre neurotransmissor e hormônio?","O que muda no cenário da nicotina, e o que é hipótese?"]},
 en:{brain:"3D brain",title:"Ask about the brain and the simulation",warn:"Educational material. Not a diagnosis or medical advice.",
 privacy:"Your question and passages from our guides are sent to Groq. Do not write personal data. The AI can be wrong: check the cited passages.",
 nokey:"The Groq key is missing. Create the GROQ_API_KEY variable on this computer and open the program again.",label:"Your question",send:"Ask",wait:"Searching the guides and writing…",
-src:"Passages used",bad:"These links are not in our material and may be invented:",fail:"Could not reach the program. Check that it is still open.",
+note:"Note from the simulator.",src:"Passages used",bad:"These links are not in our material and may be invented:",fail:"Could not reach the program. Check that it is still open.",
 "run.html":"Simulated signals","sweep.html":"Comparison with the paper",
 ex:["What is a synapse?","How do neurotransmitters and hormones differ?","What changes in the nicotine scenario, and what is a hypothesis?"]}};
 let lang="pt",reports=[];const $=id=>document.getElementById(id),el=(t,x,c)=>{const e=document.createElement(t);e.textContent=x;if(c)e.className=c;return e};
@@ -42,6 +42,7 @@ $("form").onsubmit=async e=>{e.preventDefault();const t=T[lang],q=$("q").value.t
 const a=el("article","");a.append(el("strong",q));
 try{const r=await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({question:q,lang})}),d=await r.json();
 a.append(el("p",d.answer||d.error,"answer"));if(d.answer){$("q").value="";
+(d.caveats||[]).forEach(c=>a.append(el("p",t.note+" "+c,"warn")));
 if(d.unknown_links.length)a.append(el("p",t.bad+" "+d.unknown_links.join(" "),"warn"));
 if(d.sources.length){a.append(el("div",t.src,"src"));const u=el("ul","","src");d.sources.forEach(s=>u.append(el("li",s)));a.append(u)}}
 }catch{a.append(el("p",t.fail,"answer"))}

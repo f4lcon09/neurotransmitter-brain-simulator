@@ -41,7 +41,7 @@ def main():
             r = ask(args.question, args.lang)
         except AssistantError as error:
             parser.error(str(error))
-        print(r["answer"], *r["sources"], sep="\n")
+        print(r["answer"], *r["caveats"], *r["sources"], sep="\n")
         if r["unknown_links"]:
             print("Links fora do nosso material / links not in our material:", *r["unknown_links"])
         return

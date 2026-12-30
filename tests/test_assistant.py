@@ -45,6 +45,14 @@ class TestAssistant(unittest.TestCase):
         self.assertEqual(a.unknown_links("https://doi.org/10.1371/journal.pcbi.10087 e 10.1234/abc", known),
                          ["10.1234/abc", "https://doi.org/10.1371/journal.pcbi.10087"])
 
+    def test_citations_and_markdown_are_cleaned(self):
+        self.assertEqual(a.tidy("## Sinapse\nUma **junção**\u30101\u2020L1-L4\u3011\u301012\u3011 [2]."), "Sinapse\nUma junção[1][12] [2].")
+
+    def test_scenario_warnings_do_not_depend_on_the_model(self):
+        self.assertIn("não é a mesma inibição", " ".join(a.caveats("O que muda com a nicotina?")))
+        self.assertEqual(len(a.caveats("Compare the typical and acetylcholine scenarios", "en")), 2)
+        self.assertEqual(a.caveats("Como o cérebro mede hipóteses?"), [])
+
     def test_redirects_are_not_followed(self):
         self.assertIsNone(a.NoRedirect().redirect_request(None, None, 302, "", {}, "http://example.com"))
 
