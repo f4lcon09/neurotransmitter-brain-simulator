@@ -15,6 +15,9 @@ NAMES = {
     "A", "B", "a", "b", "a_long", "C", "C1", "C2", "C3", "C4", "zeta_max",
     "theta", "r0", "r1", "r2", "p_mean", "p_sd", "alpha", "beta", "k_receptor",
 }
+ISP = {"isp_rho", "isp_tau", "isp_bound", "c4_min"}  # inhibitory plasticity: all or none
+OPTIONAL = ISP | {"velocity_m_s"}  # conduction delays
+GROUPS = ("reference", "experimental", "mechanism", "substance", "condition", "age", "state")
 
 
 @dataclass(frozen=True)
@@ -49,6 +52,9 @@ class Scenario:
     caveat_pt: str
     caveat_en: str
     params: dict
+    group: str
+    direction_read: str  # how the source of the DIRECTION was read; sizes are always hypotheses
+    sources: tuple
 
     def values(self):
         return {k: p.value for k, p in self.params.items()}
@@ -67,10 +73,13 @@ def load_scenario(name):
     raw = json.loads((SCENARIO_DIR / f"{name}.json").read_text(encoding="utf-8"))
     params = dict(load_scenario(raw["extends"]).params) if "extends" in raw else {}
     params.update({k: Param(**v) for k, v in raw["params"].items()})
-    if set(params) != NAMES:
+    extra = set(params) - NAMES
+    if not NAMES <= set(params) or not extra <= OPTIONAL or (extra & ISP and not ISP <= extra):
         raise ValueError(f"{name}: wrong parameter set {sorted(set(params) ^ NAMES)}")
+    if raw["group"] not in GROUPS or raw["direction_read"] not in LABELS:
+        raise ValueError(f"{name}: unknown group or evidence label")
     texts = {k: raw[k] for k in ("title_pt", "title_en", "caveat_pt", "caveat_en")}
-    return Scenario(name=name, params=params, **texts)
+    return Scenario(name=name, params=params, group=raw["group"], direction_read=raw["direction_read"], sources=tuple(raw["sources"]), **texts)
 
 
 ISP_FILE = Path(__file__).parent / "isp_params.json"

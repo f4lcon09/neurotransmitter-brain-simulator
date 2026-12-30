@@ -1,0 +1,22 @@
+{
+  "extends": "typical",
+  "group": "mechanism",
+  "direction_read": "hypothesis",
+  "sources": [
+    "https://doi.org/10.1371/journal.pcbi.1008737"
+  ],
+  "title_pt": "Mais ganho (noradrenalina)",
+  "title_en": "Higher gain (noradrenaline)",
+  "caveat_pt": "Um botão só: deixa a resposta das regiões mais inclinada. Serve para ver o que o modelo faz, não descreve uma pessoa nem uma condição. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "A single control: it makes the response of the regions steeper. It shows what the model does and does not describe a person or a condition. The size of the change (20%) is our assumption.",
+  "params": {
+    "r0": {
+      "value": 0.672,
+      "low": 0.56,
+      "high": 0.784,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1371/journal.pcbi.1008737",
+      "note": "Noradrenaline -> r0, the slope of the response. The link is the reading of the base paper (gain); the direction and size here are ours. The size (20%) is our illustrative assumption, the same in every scenario."
+    }
+  }
+}

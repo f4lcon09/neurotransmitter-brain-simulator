@@ -1,6 +1,6 @@
 import unittest
 
-from brain_executor.params import Param, load_scenario, scenario_names
+from brain_executor.params import OPTIONAL, Param, load_scenario, scenario_names
 
 
 class TestParams(unittest.TestCase):
@@ -19,6 +19,29 @@ class TestParams(unittest.TestCase):
         for k in ("alpha", "beta"):
             self.assertLess(down[k], base[k])
             self.assertGreater(up[k], base[k])
+
+    def test_every_scenario_says_what_it_is_and_what_it_is_not(self):
+        base = load_scenario("typical").values()
+        for name in scenario_names():
+            s = load_scenario(name)
+            for u in s.sources:
+                self.assertTrue(u.startswith("https://doi.org/"), name)
+            for k, v in s.values().items():
+                if base.get(k) != v:  # everything that differs from the paper is labelled as our assumption
+                    self.assertTrue(s.params[k].label == "hypothesis" or k == "isp_bound", (name, k))
+            if s.group in ("condition", "age"):
+                self.assertTrue(s.sources, name)
+                self.assertIn("não descreve uma pessoa", s.caveat_pt)
+                self.assertIn("suposição nossa", s.caveat_pt)
+
+    def test_competing_hypotheses_exist_side_by_side(self):
+        up, down = load_scenario("down-inhibition-higher").values(), load_scenario("down-inhibition-lower").values()
+        self.assertGreater(up["B"], 22)
+        self.assertLess(down["B"], 22)
+
+    def test_typical_has_no_delay_and_no_plasticity(self):
+        for name in scenario_names():
+            self.assertEqual(bool(set(load_scenario(name).params) & OPTIONAL), name == "rest-experimental", name)
 
     def test_rejects_unsourced_out_of_range_and_unknown(self):
         for bad in ((1, 0, 2, "full text", ""), (3, 0, 2, "hypothesis", ""), (1, 0, 2, "sure", ""),

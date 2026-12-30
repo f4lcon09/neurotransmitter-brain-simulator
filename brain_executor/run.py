@@ -6,8 +6,8 @@ import numpy as np
 
 from . import atlas
 from .measures import regional, summarize
-from .model import normalize_rows, receptor_gain, simulate
-from .params import load_scenario
+from .model import delay_steps, normalize_rows, receptor_gain, simulate
+from .params import ISP, NAMES, load_scenario
 
 FS = 200
 MOVIE_FS = 50  # frames per second of simulated time kept for the 3D page
@@ -21,9 +21,37 @@ SWEEPS = {
 }
 
 
+DT = 1e-3
+ISP_SETTLE = 100  # seconds discarded so that the adapting inhibition settles
+
+
+def scenario_values(name, base=None):
+    """Numbers of a scenario. With `base`, its changes are applied to that scenario instead of
+    the typical one, in the same proportion (alpha stops at 1, the top of the explored range)."""
+    v = load_scenario(name).values()
+    if base is None or name == base:
+        return v
+    typical, out = load_scenario("typical").values(), load_scenario(base).values()
+    for k in NAMES:
+        if v[k] != typical[k]:
+            out[k] = out[k] * v[k] / typical[k] if typical[k] else v[k]
+    out["alpha"] = min(out["alpha"], 1.0)
+    return out
+
+
+def options(v):
+    """Delay and plasticity arguments of `simulate` for scenarios that have them."""
+    out = {}
+    if "velocity_m_s" in v:
+        out["delays"] = delay_steps(atlas.distances() / 1000 / v["velocity_m_s"], DT)
+    if ISP <= set(v):
+        out["isp"] = {"rho": v["isp_rho"], "tau": v["isp_tau"], "bound": v["isp_bound"], "c4_min": v["c4_min"]}
+    return out
+
+
 def regional_values(scenario):
     """Scenario numbers with alpha and beta spread over regions by A4B2 density."""
-    v = scenario.values()
+    v = scenario if isinstance(scenario, dict) else scenario.values()
     if v["k_receptor"]:
         z = atlas.a4b2_z()
         for name in ("alpha", "beta"):
@@ -32,9 +60,11 @@ def regional_values(scenario):
 
 
 def _scenario_job(job):
-    name, duration, discard, seed = job
+    name, duration, discard, seed, base = job
     weights = normalize_rows(atlas.connectome())
-    v = simulate(regional_values(load_scenario(name)), weights, duration, discard, seed, fs=FS)[:, 0]
+    values = scenario_values(name, base)
+    extra = options(values)
+    v = simulate(regional_values(values), weights, duration, max(discard, ISP_SETTLE) if "isp" in extra else discard, seed, DT, FS, **extra)[:, 0]
     movie = v[: 4 * FS, :][::FS // MOVIE_FS] - v.mean(0) if seed == 0 else None
     return summarize(v, FS) | {"trace": v[: 4 * FS, ::25] if seed == 0 else None, "regional": regional(v, FS), "movie": movie}
 
@@ -56,9 +86,16 @@ def _parallel(function, jobs):
         return list(pool.map(function, jobs))
 
 
-def run_scenarios(names, duration=60, discard=10, seeds=3):
-    results = _parallel(_scenario_job, [(n, duration, discard, s) for n in names for s in range(seeds)])
-    return {n: results[i * seeds:(i + 1) * seeds] for i, n in enumerate(names)}
+def run_scenarios(names, duration=60, discard=10, seeds=3, base=None):
+    # Scenarios with the same numbers (two conditions, one mechanism) are simulated once.
+    key = {n: tuple(sorted(scenario_values(n, base).items())) for n in names}
+    first = {}
+    for n in names:
+        first.setdefault(key[n], n)
+    distinct = list(first.values())
+    results = _parallel(_scenario_job, [(n, duration, discard, s, base) for n in distinct for s in range(seeds)])
+    runs = {n: results[i * seeds:(i + 1) * seeds] for i, n in enumerate(distinct)}
+    return {n: runs[first[key[n]]] for n in names}
 
 
 def regional_results(results):

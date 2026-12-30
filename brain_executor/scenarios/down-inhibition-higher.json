@@ -1,0 +1,14 @@
+{
+  "extends": "gaba-higher",
+  "group": "condition",
+  "direction_read": "abstract only",
+  "sources": [
+    "https://doi.org/10.1016/j.freeradbiomed.2017.10.002",
+    "https://doi.org/10.1186/s11689-022-09418-0"
+  ],
+  "title_pt": "Síndrome de Down, hipótese de mais inibição",
+  "title_en": "Down syndrome, higher inhibition hypothesis",
+  "caveat_pt": "A hipótese vem de camundongos. Em pessoas, não achamos medida direta de GABA, e um remédio que age nesse alvo não melhorou o resultado principal do ensaio. Compare com a hipótese oposta. Compara médias de grupos, não descreve uma pessoa. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "The hypothesis comes from mice. We found no direct GABA measure in people, and a drug acting on this target did not improve the main outcome of its trial. Compare with the opposite hypothesis. It compares group averages and does not describe a person. The size of the change (20%) is our assumption.",
+  "params": {}
+}

@@ -20,7 +20,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import checks
-from .params import load_scenario, scenario_names
+from .params import OPTIONAL, load_scenario, scenario_names
 
 URL = "https://api.groq.com/openai/v1/chat/completions"
 MODEL = "openai/gpt-oss-120b"  # GROQ_MODEL overrides it; models get retired
@@ -126,15 +126,27 @@ def search(question, lang="pt", limit=CONTEXT, previous=""):
     return picked
 
 
-def caveats(question, lang="pt"):
-    """Warnings of the scenarios named in the question. Shown by us: the model skipped them in real tests."""
-    generic = set(words("cérebro brain mais more hipótese hypothesis 2021 2023"))
-    asked, out = set(words(question)) - generic, []
+GENERIC = """cérebro brain mais more menos less higher lower hipótese hypothesis 2021 2023 inibição inhibition excitação excitation gaba glutamato
+glutamate ganho gain noradrenalina noradrenaline síndrome syndrome disorder dado data lobo pessoa older adults região regiões region between entre conexão
+coupling versão version experimental parietal frontal profundo deep"""
+
+
+def named_scenarios(question, limit=4):
+    """Scenarios whose own word appears in the question; mechanisms only if it speaks of scenarios."""
+    asked, found = set(words(question)), []
+    about = asked & set(words("cenário cenários scenario scenarios simulação simulation simulador simulator modelo model"))
     for name in scenario_names():
         s = load_scenario(name)
-        if asked & set(words(f"{s.title_pt} {s.title_en}")):
-            out.append(f"{getattr(s, 'title_' + lang)}: {getattr(s, 'caveat_' + lang)}")
-    return out
+        title = set(words(f"{s.title_pt} {s.title_en}"))
+        if asked & (title - set(words(GENERIC))) or (about and s.group == "mechanism" and asked & title & set(words("gaba glutamato glutamate noradrenalina noradrenaline"))):
+            found.append(name)
+    return found[:limit]
+
+
+def caveats(question, lang="pt"):
+    """Warnings of the scenarios named in the question. Shown by us: the model skipped them in real tests."""
+    chosen = [load_scenario(n) for n in named_scenarios(question)]
+    return [f"{getattr(s, 'title_' + lang)}: {getattr(s, 'caveat_' + lang)}" for s in chosen]
 
 
 def pick_notes(question, notes, previous=""):
@@ -147,17 +159,22 @@ def pick_notes(question, notes, previous=""):
     return [notes[i] for i in best]
 
 
-def simulation_data(folder=ROOT / "output"):
-    """Scenario descriptions, plus the numbers of the last `run` if there is one."""
-    lines = []
-    for name in scenario_names():
+def simulation_data(question="", folder=ROOT / "output"):
+    """Names of all scenarios; details and last-run numbers of the typical one and of those in the question."""
+    chosen = list(dict.fromkeys(["typical", *named_scenarios(question)]))
+    lines = ["All scenarios: " + ", ".join(scenario_names())]
+    for name in chosen:
         s = load_scenario(name)
         p = s.params
-        lines.append(f"- {name} ({s.title_pt} / {s.title_en}): " + ", ".join(
-            f"{k}={p[k].value:g} [{p[k].label}]" for k in ("alpha", "beta", "r0", "k_receptor")) + f". {s.caveat_en}")
-    path = Path(folder) / "run.json"
-    if path.exists():
-        lines.append("Last run, mean over seeds: " + path.read_text(encoding="utf-8")[:2500])
+        shown = ["A", "B", "alpha", "beta", "r0", "k_receptor"] + sorted(set(p) & OPTIONAL)
+        lines.append(f"- {name} ({s.title_pt} / {s.title_en}; direction read as {s.direction_read}): "
+                     + ", ".join(f"{k}={p[k].value:g} [{p[k].label}]" for k in shown) + f". {s.caveat_en}")
+    try:
+        last = json.loads((Path(folder) / "run.json").read_text(encoding="utf-8"))
+        kept = {n: last["scenarios"][n] for n in chosen if n in last["scenarios"]}
+        lines.append(f"Last run, mean over {last['seeds']} seeds of {last['seconds']:g} s: {json.dumps(kept)}")
+    except (OSError, ValueError, KeyError, TypeError):
+        pass  # no run yet
     return "\n".join(lines)
 
 
@@ -170,7 +187,7 @@ def build_messages(question, lang="pt", found=None, history=(), notes=()):
     earlier = [m for q, a in history[-TURNS:] for m in ({"role": "user", "content": q[:300]}, {"role": "assistant", "content": a[:600]})]
     return [{"role": "system", "content": RULES.format(language={"pt": "Brazilian Portuguese", "en": "English"}[lang])},
             *earlier,
-            {"role": "user", "content": f"PASSAGES\n{text}\n\nSIMULATION DATA\n{simulation_data()}{END}{saved}\n\nQUESTION\n{question}"}]
+            {"role": "user", "content": f"PASSAGES\n{text}\n\nSIMULATION DATA\n{simulation_data(question)}{END}{saved}\n\nQUESTION\n{question}"}]
 
 
 def tidy(answer):

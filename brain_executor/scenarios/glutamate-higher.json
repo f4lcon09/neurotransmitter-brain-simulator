@@ -1,0 +1,20 @@
+{
+  "extends": "typical",
+  "group": "mechanism",
+  "direction_read": "hypothesis",
+  "sources": [],
+  "title_pt": "Mais excitação (glutamato)",
+  "title_en": "More excitation (glutamate)",
+  "caveat_pt": "Um botão só: aumenta a resposta excitatória. Serve para ver o que o modelo faz, não descreve uma pessoa nem uma condição. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "A single control: it raises the excitatory response. It shows what the model does and does not describe a person or a condition. The size of the change (20%) is our assumption.",
+  "params": {
+    "A": {
+      "value": 3.9,
+      "low": 3.25,
+      "high": 4.55,
+      "label": "hypothesis",
+      "source": "",
+      "note": "Glutamate -> A, the size of the excitatory response. This link is our hypothesis. A also scales the input from other regions. The size (20%) is our illustrative assumption, the same in every scenario."
+    }
+  }
+}

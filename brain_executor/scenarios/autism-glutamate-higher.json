@@ -1,0 +1,14 @@
+{
+  "extends": "glutamate-higher",
+  "group": "condition",
+  "direction_read": "abstract only",
+  "sources": [
+    "https://doi.org/10.1038/s41380-023-02079-y",
+    "https://doi.org/10.1038/s41380-025-03440-z"
+  ],
+  "title_pt": "Autismo, hipótese de mais glutamato",
+  "title_en": "Autism, higher glutamate hypothesis",
+  "caveat_pt": "Uma meta-análise (lida só no resumo) relata glutamato maior no córtex pré-frontal, mas a direção muda com região, idade e método, e outro estudo não achou diferença na razão entre glutamato e GABA. Aqui a mudança vale para o cérebro todo. Compara médias de grupos, não descreve uma pessoa. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "One meta-analysis (abstract only) reports higher glutamate in the prefrontal cortex, but the direction changes with region, age and method, and another study found no difference in the glutamate to GABA ratio. Here the change applies to the whole brain. It compares group averages and does not describe a person. The size of the change (20%) is our assumption.",
+  "params": {}
+}

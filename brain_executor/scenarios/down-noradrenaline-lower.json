@@ -1,0 +1,13 @@
+{
+  "extends": "noradrenaline-lower",
+  "group": "condition",
+  "direction_read": "abstract only",
+  "sources": [
+    "https://doi.org/10.1016/j.dadm.2017.11.001"
+  ],
+  "title_pt": "Síndrome de Down, hipótese de menos noradrenalina",
+  "title_en": "Down syndrome, lower noradrenaline hypothesis",
+  "caveat_pt": "Apoio muito fraco: um produto da noradrenalina menor em tecido de apenas 4 pessoas com Down sem Alzheimer. O nível de leitura da fonte não foi registrado. Compara médias de grupos, não descreve uma pessoa. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "Very weak support: a lower noradrenaline product in tissue of only 4 people with Down syndrome without Alzheimer's. How deeply the source was read was not recorded. It compares group averages and does not describe a person. The size of the change (20%) is our assumption.",
+  "params": {}
+}

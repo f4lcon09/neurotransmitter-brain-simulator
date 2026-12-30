@@ -1,4 +1,9 @@
 {
+  "group": "reference",
+  "direction_read": "full text",
+  "sources": [
+    "https://doi.org/10.1371/journal.pcbi.1008737"
+  ],
   "title_pt": "Cérebro típico",
   "title_en": "Typical brain",
   "caveat_pt": "O ponto de partida (α 0,5 e β 0,25) é uma escolha nossa dentro da faixa do artigo, não uma medida em pessoas. Nele, as regiões oscilam quase todas juntas (integração 0,99), o que não esperamos de um cérebro em repouso.",

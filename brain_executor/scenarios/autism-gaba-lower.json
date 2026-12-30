@@ -1,0 +1,14 @@
+{
+  "extends": "gaba-lower",
+  "group": "condition",
+  "direction_read": "passages",
+  "sources": [
+    "https://doi.org/10.1016/j.neubiorev.2024.105728",
+    "https://doi.org/10.1038/s41380-023-02079-y"
+  ],
+  "title_pt": "Autismo, hipótese de menos GABA",
+  "title_en": "Autism, lower GABA hypothesis",
+  "caveat_pt": "É o achado que mais se repete em estudos por ressonância: GABA menor, mais marcado em crianças e em algumas regiões. A ressonância mede quantidade no tecido, não a força da inibição. Compara médias de grupos, não descreve uma pessoa. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "The most repeated finding in magnetic resonance studies: lower GABA, stronger in children and in some regions. Resonance measures the amount in tissue, not the strength of inhibition. It compares group averages and does not describe a person. The size of the change (20%) is our assumption.",
+  "params": {}
+}

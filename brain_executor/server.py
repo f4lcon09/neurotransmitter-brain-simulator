@@ -16,7 +16,7 @@ PAGE = Path(__file__).parent / "page.html"
 BRAIN = Path(__file__).parent / "brain.html"
 MISSING = ("Faltam os dados do 3D. Rode: python -m brain_executor fetch, depois python -m brain_executor run. / "
            "3D data missing. Run the two commands above.")
-REPORTS = ("run.html", "sweep.html")
+REPORTS = ("run.html", "sweep.html", "compare.html")
 MAX_BODY = 20_000
 
 

@@ -1,0 +1,20 @@
+{
+  "extends": "typical",
+  "group": "mechanism",
+  "direction_read": "hypothesis",
+  "sources": [],
+  "title_pt": "Mais inibição (GABA)",
+  "title_en": "More inhibition (GABA)",
+  "caveat_pt": "Um botão só: aumenta a resposta inibitória. Serve para ver o que o modelo faz, não descreve uma pessoa nem uma condição. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "A single control: it raises the inhibitory response. It shows what the model does and does not describe a person or a condition. The size of the change (20%) is our assumption.",
+  "params": {
+    "B": {
+      "value": 26.4,
+      "low": 22,
+      "high": 30.8,
+      "label": "hypothesis",
+      "source": "",
+      "note": "GABA level or signal -> B, the size of the inhibitory response. This link is our hypothesis. The size (20%) is our illustrative assumption, the same in every scenario."
+    }
+  }
+}

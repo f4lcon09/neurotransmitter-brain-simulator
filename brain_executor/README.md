@@ -19,6 +19,11 @@ python -m unittest
 
 `fetch` baixa cerca de 80 KB do atlas de receptores mais a posição das regiões e a superfície do cérebro (cerca de 570 KB). `run` cria `output/run.html`, e `sweep` cria `output/sweep.html`, com a comparação com o artigo. Cada um leva em torno de um minuto.
 
+### Cenários
+Há 21: o típico, um repouso experimental, seis de mecanismo (mais ou menos GABA, glutamato e noradrenalina) e outros de substância, condição, idade e sono. Cada um traz a fonte da direção, como ela foi lida e o que é suposição nossa. `python -m brain_executor compare` roda todos (cerca de 3 minutos), cria `output/compare.html` e deixa todos disponíveis no 3D.
+
+Cenários com o mesmo mecanismo dão o mesmo resultado: o modelo não distingue uma condição da outra e não descreve uma pessoa.
+
 ### Cérebro 3D
 Rode `fetch`, depois `run` com os cenários desejados e `python -m brain_executor serve`. Abra `http://127.0.0.1:8000/brain`. As 100 regiões são coloridas pelo sinal ao longo do tempo, pelo tamanho da oscilação, pela ligação com as outras regiões ou pelo mapa do receptor A4B2. A forma é um cérebro médio, não o de uma pessoa.
 
@@ -49,12 +54,14 @@ As mudanças bruscas de sincronia aparecem perto de onde o [artigo-base](https:/
 - O ponto de partida "típico" é uma escolha nossa. Nele, as regiões ficam quase totalmente sincronizadas (0,99), o que não esperamos de um cérebro em repouso.
 - O ritmo fica perto de 5 Hz, abaixo do alfa típico do repouso. O sinal é do córtex, não de uma touca de EEG.
 - O tamanho do efeito da acetilcolina e o peso do receptor A4B2 (`k`) são hipóteses, não medidas.
-- Atrasos na comunicação entre regiões existem como opção de teste, desligada por padrão. Nenhum cenário os usa.
+- Atrasos entre regiões e inibição que se ajusta sozinha existem como opções. Só o cenário `rest-experimental` as usa; o ponto dele foi achado por tentativa e não valida o modelo.
 - Só há córtex. Condições, sexo e idade ainda não entram.
 
 ## English
 
 Simulates 100 cortical regions, one Jansen-Rit model each, coupled by a real connectome. It shows the signal, the strength of each rhythm and how much the regions oscillate together. The commands are the ones above, run from the repository root; reports are written to `output/`.
+
+There are 21 scenarios (typical, experimental rest, six mechanisms, and substances, conditions, ages and sleep), each with the source of its direction, how it was read and what is our assumption. `python -m brain_executor compare` runs them all. Scenarios with the same mechanism give the same result: the model does not tell conditions apart.
 
 3D brain: after `fetch` and `run`, start `python -m brain_executor serve` and open `http://127.0.0.1:8000/brain`. The shape is an average template, not a person's brain.
 
@@ -62,7 +69,7 @@ Optional AI assistant: set `GROQ_API_KEY` ([create a key](https://console.groq.c
 
 Sharp synchrony transitions appear near those in the [reference paper](https://doi.org/10.1371/journal.pcbi.1008737), despite a different connectome: α onset 0.14 to 0.18 (paper 0.3), α offset 0.7 to 0.8 (0.8), β 0.10 to 0.15 (0.1), r0 0.3 to 0.4 (0.33).
 
-Limits: the "typical" working point is our choice and is almost fully synchronized (0.99), which we do not expect from a resting brain; the rhythm sits near 5 Hz, below typical resting alpha; the signal is cortical, not scalp EEG; the size of the acetylcholine effect and the A4B2 weight (`k`) are hypotheses; conduction delays exist as a test option, off by default and unused by the scenarios; cortex only; no conditions, sex or age yet.
+Limits: the "typical" working point is our choice and is almost fully synchronized (0.99), which we do not expect from a resting brain; the rhythm sits near 5 Hz, below typical resting alpha; the signal is cortical, not scalp EEG; the size of the acetylcholine effect and the A4B2 weight (`k`) are hypotheses; conduction delays and self-adjusting inhibition are options used only by `rest-experimental`, whose working point was found by scanning and does not validate the model; cortex only; no conditions, sex or age yet.
 
 ## Technical notes
 
@@ -72,6 +79,7 @@ Limits: the "typical" working point is our choice and is almost fully synchroniz
 - Integration = Kuramoto order parameter (equation 10). Segregation = best two-way modularity of the phase-locking matrix, our simplification; the paper used graph measures on simulated BOLD.
 - Pairwise locking = mean phase-locking value over pairs, with a control that shifts each region in time. Use it next to integration: locked phases that cancel out give integration below the chance level (about 0.09 for 100 regions). Very regular rhythms raise the control.
 - Delays: `simulate(..., delays=steps)`; experiment runner `python -m brain_executor.delay_experiment {uniform|distance|alpha}`. Whole steps only. Distances are straight lines between region centers, a stand-in for fibre length.
+- Plasticity (`isp=` in `simulate`): C4 follows a target firing rate, equation of Coronel-Oliveros 2026. `c4_min`, the units of C4 and the rate that drives it are open questions (docs/handoff/015).
 - The aperiodic slope is a comparable output only, never evidence of E/I balance.
 
 ## Data credit

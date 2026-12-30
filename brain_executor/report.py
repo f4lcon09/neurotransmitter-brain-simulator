@@ -33,9 +33,9 @@ s.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k
 </script></body></html>"""
 
 DISCLAIMER = """<div class="warn"><p><strong>Simulação educacional. Não é diagnóstico nem conselho médico.</strong>
-O sinal é da fonte no córtex, não o de uma touca de EEG. O modelo com as regiões ligadas oscila perto de 5 Hz e não reproduz o ritmo alfa típico do repouso.</p>
+O sinal é da fonte no córtex, não o de uma touca de EEG. No cenário típico, o modelo oscila perto de 5 Hz e não reproduz o ritmo alfa típico do repouso; só a versão experimental chega perto dele.</p>
 <p lang="en"><strong>Educational simulation. Not a diagnosis or medical advice.</strong>
-The signal is at the cortical source, not a scalp EEG. The coupled model oscillates near 5 Hz and does not reproduce the typical resting alpha rhythm.</p></div>"""
+The signal is at the cortical source, not a scalp EEG. In the typical scenario the model oscillates near 5 Hz and does not reproduce the typical resting alpha rhythm; only the experimental version comes close.</p></div>"""
 
 METRIC_TEXT = {
     "peak_hz": ("Ritmo principal (Hz)", "Peak rhythm (Hz)"),
@@ -128,6 +128,49 @@ def scenario_report(scenarios, results):
           table(["Cenário", "Parâmetro", "Valor", "Faixa / Range", "Leitura / Read", "Fonte / Source", "Note"],
                 [[s.title_pt, k, f"{p.value:g}", f"{p.low:g} a {p.high:g}", p.label, p.source or "-", p.note]
                  for s in scenarios for k, p in s.uncertain().items()])]
+    return "".join(h) + SCRIPT
+
+
+GROUP_TEXT = {"reference": "Referência / Reference", "experimental": "Experimental", "mechanism": "Mecanismo / Mechanism", "substance": "Substância / Substance",
+              "condition": "Condição / Condition", "age": "Idade / Age", "state": "Estado / State"}
+READ_TEXT = {"full text": "texto completo / full text", "passages": "trechos / passages", "abstract only": "só resumo / abstract only", "hypothesis": "sem fonte, hipótese nossa / our hypothesis"}
+COMPARED = ("peak_hz", "sd_mv", "integration", "metastability", "pair_locking")
+
+
+def changed(runs, reference):
+    """Metrics whose repetitions do not overlap those of the reference."""
+    out = []
+    for m in COMPARED:
+        a, b = [r[m] for r in runs], [r[m] for r in reference]
+        if min(a) > max(b) or max(a) < min(b):
+            out.append((m, float(np.mean(a) - np.mean(b))))
+    return out
+
+
+def compare_report(scenarios, results, rebased):
+    """Every scenario against the typical one and, with the same change, against the experimental one."""
+    def rows(source, reference):
+        out = []
+        for s in scenarios:
+            if s.name not in source:
+                continue
+            r = source[s.name]
+            marks = dict(changed(r, reference)) if r is not reference else {}
+            out.append([s.title_pt, GROUP_TEXT[s.group], READ_TEXT[s.direction_read]]
+                       + [f"{np.mean([x[m] for x in r]):.2f}" + (" ↑" if marks.get(m, 0) > 0 else " ↓" if m in marks else "") for m in COMPARED])
+        return out
+    header = ["Cenário", "Tipo / Type", "Fonte da direção, como foi lida / How the source was read"] + [METRIC_TEXT[m][0].rstrip("*") for m in COMPARED]
+    h = [HEAD % "Todos os cenários", "<h1>O que cada cenário muda na simulação</h1>", '<p lang="en">What each scenario changes in the simulation</p>', DISCLAIMER,
+         both("↑ e ↓: todas as repetições ficaram acima ou abaixo de todas as do ponto de partida. É uma triagem, não um teste estatístico, e uma mudança pode ser muito pequena.",
+              "↑ and ↓: every repetition was above or below every one of the starting point. This is a screening, not a statistical test, and a change can be very small."),
+         both("O tamanho de todas as mudanças é suposição nossa. Cenários com o mesmo mecanismo dão o mesmo resultado: o modelo não distingue uma condição da outra.",
+              "The size of every change is our assumption. Scenarios with the same mechanism give the same result: the model does not tell one condition from another."),
+         "<h2>A partir do cérebro típico</h2>", '<p lang="en">Starting from the typical brain</p>', table(header, rows(results, results["typical"])),
+         "<h2>A mesma mudança a partir do repouso experimental</h2>", '<p lang="en">The same change starting from experimental rest</p>', table(header, rows(rebased, rebased["rest-experimental"])),
+         "<h2>De onde vem cada cenário</h2>", '<p lang="en">Where each scenario comes from</p>']
+    for s in scenarios:
+        links = " · ".join(f'<a href="{escape(u)}">{escape(u.removeprefix("https://doi.org/"))}</a>' for u in s.sources) or "sem fonte própria / no source of its own"
+        h += [f"<h3>{escape(s.title_pt)}</h3>", both(s.caveat_pt, s.caveat_en), f"<p>{links}</p>"]
     return "".join(h) + SCRIPT
 
 

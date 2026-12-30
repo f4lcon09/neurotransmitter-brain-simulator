@@ -1,0 +1,63 @@
+{
+  "extends": "typical",
+  "group": "experimental",
+  "direction_read": "hypothesis",
+  "sources": [
+    "https://doi.org/10.1371/journal.pcbi.1013463",
+    "https://doi.org/10.1016/j.neuroimage.2023.120318"
+  ],
+  "title_pt": "Repouso, versão experimental",
+  "title_en": "Rest, experimental version",
+  "caveat_pt": "Candidato a repouso: junta atrasos entre regiões e uma inibição que se ajusta sozinha. O ritmo fica perto de 9 Hz e a ligação entre pares, perto da medida em pessoas. Achamos esse ponto por tentativa, sabendo o alvo, então a semelhança não valida o modelo. Alguns valores não têm fonte.",
+  "caveat_en": "A candidate for rest: it combines delays between regions with inhibition that adjusts itself. The rhythm stays near 9 Hz and pairwise locking near the measured one. We found this point by scanning, knowing the target, so the match does not validate the model. Some values have no source.",
+  "params": {
+    "alpha": {
+      "value": 0.9,
+      "low": 0.7,
+      "high": 1,
+      "label": "hypothesis",
+      "source": "",
+      "note": "Point found by our own scan (docs/handoff/015-isp-plus-delays.md), not fitted to data and not validated."
+    },
+    "velocity_m_s": {
+      "value": 8,
+      "low": 6,
+      "high": 10,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1016/j.neuroimage.2023.120318",
+      "note": "Starting assumption (prior 8 +/- 2) of the study, not a result. Delay = straight-line distance / velocity."
+    },
+    "isp_rho": {
+      "value": 3.5,
+      "low": 3.25,
+      "high": 3.75,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1371/journal.pcbi.1013463",
+      "note": "Target firing rate, ceiling 5. Point found by our own scan (docs/handoff/015-isp-plus-delays.md), not fitted to data and not validated. Paper default 2.5, explored 1 to 4, in another parameter set."
+    },
+    "isp_tau": {
+      "value": 0.5,
+      "low": 0.01,
+      "high": 50,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1371/journal.pcbi.1013463",
+      "note": "Seconds. Paper default 2; shorter here so that inhibition settles within the discarded time."
+    },
+    "isp_bound": {
+      "value": 1,
+      "low": 1,
+      "high": 1,
+      "label": "passages",
+      "source": "https://doi.org/10.1371/journal.pcbi.1013463",
+      "note": "Bounding exponent of the paper."
+    },
+    "c4_min": {
+      "value": 3.375,
+      "low": 0,
+      "high": 33.75,
+      "label": "hypothesis",
+      "source": "",
+      "note": "Lowest inhibition allowed. Not stated in the text read; our choice."
+    }
+  }
+}

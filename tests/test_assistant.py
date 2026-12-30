@@ -51,6 +51,13 @@ class TestAssistant(unittest.TestCase):
     def test_citations_and_markdown_are_cleaned(self):
         self.assertEqual(a.tidy("## Sinapse\nUma **junção**\u30101\u2020L1-L4\u3011\u301012\u3011 [2]."), "Sinapse\nUma junção[1][12] [2].")
 
+    def test_only_named_scenarios_are_detailed(self):
+        self.assertEqual(a.named_scenarios("O que é GABA?"), [])
+        self.assertEqual(a.named_scenarios("O que muda no cenário com menos GABA?")[:1], ["gaba-higher"])
+        self.assertTrue({"down-inhibition-higher", "down-inhibition-lower"} <= set(a.named_scenarios("E na síndrome de Down?")))
+        self.assertNotIn("borderline-hyperexcitation (", a.simulation_data("O que é autismo?"))
+        self.assertIn("rest-experimental", a.simulation_data("oi"))
+
     def test_scenario_warnings_do_not_depend_on_the_model(self):
         self.assertIn("não é a mesma inibição", " ".join(a.caveats("O que muda com a nicotina?")))
         self.assertEqual(len(a.caveats("Compare the typical and acetylcholine scenarios", "en")), 2)
@@ -60,7 +67,7 @@ class TestAssistant(unittest.TestCase):
         self.assertIsNone(a.NoRedirect().redirect_request(None, None, 302, "", {}, "http://example.com"))
 
     def test_message_carries_rules_evidence_and_fits_the_plan(self):
-        for q, lang in (("O que é ocitocina?", "pt"), ("What does EEG measure?", "en")):
+        for q, lang in (("O que é ocitocina?", "pt"), ("What does EEG measure?", "en"), ("Compare os cenários de autismo, Down, bipolaridade e borderline com GABA e glutamato", "pt")):
             messages = a.build_messages(q, lang)
             text = " ".join(m["content"] for m in messages)
             for part in ("Never give a diagnosis", "[hypothesis]", "nicotine-2023"):

@@ -1,0 +1,22 @@
+{
+  "extends": "typical",
+  "group": "state",
+  "direction_read": "passages",
+  "sources": [
+    "https://doi.org/10.1371/journal.pcbi.1013463"
+  ],
+  "title_pt": "Sono profundo, menos conexão entre regiões",
+  "title_en": "Deep sleep, less coupling between regions",
+  "caveat_pt": "Num modelo de 2026 ajustado a dados de sono, o sono profundo teve conexão entre regiões menor que a vigília. O valor de lá está em outra escala; usamos só a direção. O modelo também mudou o alvo de disparo, o que este cenário não faz. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "In a 2026 model fitted to sleep data, deep sleep had lower coupling between regions than wakefulness. Its value is on another scale; we use only the direction. That model also changed the firing target, which this scenario does not. The size of the change (20%) is our assumption.",
+  "params": {
+    "alpha": {
+      "value": 0.4,
+      "low": 0.2,
+      "high": 0.5,
+      "label": "hypothesis",
+      "source": "https://doi.org/10.1371/journal.pcbi.1013463",
+      "note": "Direction from the source (K 1.44 awake, 0.52 in N3, another scale). The size (20%) is our illustrative assumption, the same in every scenario."
+    }
+  }
+}

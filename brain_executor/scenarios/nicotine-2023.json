@@ -1,5 +1,10 @@
 {
   "extends": "typical",
+  "group": "substance",
+  "direction_read": "passages",
+  "sources": [
+    "https://doi.org/10.1016/j.neuroimage.2022.119782"
+  ],
   "title_pt": "Nicotina, hipótese de 2023",
   "title_en": "Nicotine, 2023 hypothesis",
   "caveat_pt": "No estudo de 2023, a nicotina reduz a conexão entre regiões e uma inibição local. O tamanho da mudança é suposição nossa, e o nosso β não é a mesma inibição que o estudo mudou. O mapa de receptores não melhorou o modelo do estudo; por isso não é usado aqui.",

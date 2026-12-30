@@ -54,8 +54,10 @@ const $=id=>document.getElementById(id),el=(t,x)=>{const e=document.createElemen
 const SEQ=[[205,226,251],[57,135,229],[13,54,107]],DIV=[[42,120,214],[227,227,224],[227,73,72]];
 let lang="pt",D,problem="",gl,metric="movie",scenario,time=0,playing=false,yaw=Math.PI,pitch=.15,zoom=1,draw3=()=>{},pick=()=>0,chosen=0;
 const mix=(r,t)=>{t=Math.min(1,Math.max(0,t))*2;const i=t<1?0:1;return r[i].map((a,k)=>Math.round(a+(r[i+1][k]-a)*(t-i)))};
+// A loop, not Math.max(...list): the list has hundreds of thousands of values with every scenario.
+const largest=rows=>{let m=0;for(const r of rows)for(const x of r)m=Math.max(m,Math.abs(x));return m};
 function range(){const all=Object.values(D.scenarios);if(metric==="locking")return[0,1];if(metric==="sd_mv"){const v=all.flatMap(s=>s.sd_mv);return[Math.min(...v),Math.max(...v)]}
-const m=metric==="a4b2"?Math.max(...D.a4b2.map(Math.abs)):Math.max(...all.flatMap(s=>s.movie.flat().map(Math.abs)));return[-m,m]}
+const m=metric==="a4b2"?largest([D.a4b2]):largest(all.flatMap(s=>s.movie));return[-m,m]}
 let span=[0,1];
 function values(){const s=D.scenarios[scenario];if(metric==="a4b2")return D.a4b2;if(metric!=="movie")return s[metric];
 const f=Math.min(time*D.movie_fs,s.movie.length-1),i=Math.floor(f),n=s.movie[Math.min(i+1,s.movie.length-1)];return s.movie[i].map((a,k)=>a+(n[k]-a)*(f-i))}

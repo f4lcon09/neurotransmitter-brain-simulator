@@ -1,0 +1,22 @@
+{
+  "extends": "glutamate-higher",
+  "group": "age",
+  "direction_read": "passages",
+  "sources": [
+    "https://doi.org/10.1093/cercor/bhae046"
+  ],
+  "title_pt": "Infância, dados do lobo parietal",
+  "title_en": "Childhood, parietal data",
+  "caveat_pt": "Numa região parietal, GABA e Glx são maiores na infância e caem até a vida adulta (86 participantes). No lobo frontal, o GABA vai na direção oposta: compare com o outro cenário. Aqui a mudança vale para o cérebro todo. Compara médias de grupos, não descreve uma pessoa. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "In one parietal region, GABA and Glx are higher in childhood and fall until adulthood (86 participants). In the frontal lobe GABA goes the other way: compare with the other scenario. Here the change applies to the whole brain. It compares group averages and does not describe a person. The size of the change (20%) is our assumption.",
+  "params": {
+    "B": {
+      "value": 26.4,
+      "low": 22,
+      "high": 30.8,
+      "label": "hypothesis",
+      "source": "",
+      "note": "GABA level or signal -> B, the size of the inhibitory response. This link is our hypothesis. The size (20%) is our illustrative assumption, the same in every scenario."
+    }
+  }
+}
