@@ -59,7 +59,7 @@ class TestAssistant(unittest.TestCase):
         self.assertIn("rest-experimental", a.simulation_data("oi"))
 
     def test_scenario_warnings_do_not_depend_on_the_model(self):
-        self.assertIn("sem apoio do estudo", " ".join(a.caveats("O que muda com a nicotina?")))
+        self.assertIn("não mexemos no nosso β", " ".join(a.caveats("O que muda com a nicotina?")))
         self.assertEqual(len(a.caveats("Compare the typical and acetylcholine scenarios", "en")), 2)
         self.assertEqual(a.caveats("Como o cérebro mede hipóteses?"), [])
 

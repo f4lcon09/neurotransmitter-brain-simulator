@@ -16,9 +16,13 @@ class TestParams(unittest.TestCase):
 
     def test_acetylcholine_hypotheses_go_opposite_ways(self):
         base, up, down = (load_scenario(n).values() for n in ("typical", "acetylcholine-2021", "nicotine-2023"))
-        for k in ("alpha", "beta"):
-            self.assertLess(down[k], base[k])
-            self.assertGreater(up[k], base[k])
+        self.assertLess(down["alpha"], base["alpha"])
+        self.assertGreater(up["alpha"], base["alpha"])
+        self.assertGreater(up["beta"], base["beta"])
+
+    def test_nicotine_changes_only_what_its_study_supports(self):
+        base, v = load_scenario("typical").values(), load_scenario("nicotine-2023").values()
+        self.assertEqual([k for k in v if v[k] != base[k]], ["alpha"])
 
     def test_every_scenario_says_what_it_is_and_what_it_is_not(self):
         base = load_scenario("typical").values()

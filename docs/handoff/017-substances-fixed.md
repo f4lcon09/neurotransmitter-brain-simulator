@@ -15,6 +15,6 @@ The faster rhythm stays without the map. The drop in pairwise locking came from 
 
 **Nicotine:** only the text and notes changed; numbers are the same. The scenario still lowers our beta by 20%, which the study does not support. With alpha alone it would be the same simulation as `deep-sleep`: 5.12 Hz from typical, and 8.67 Hz from experimental rest instead of 8.03. So much of the slower rhythm comes from beta.
 
-**Open for Vinicios:** set beta back to 0.25 in the nicotine scenario, so that it carries only what the study supports.
+**Decided by Vinicios (done in 018):** set beta back to 0.25 in the nicotine scenario, so that it carries only what the study supports.
 
 No new request for the chat Claude. 015 and 016 are open.

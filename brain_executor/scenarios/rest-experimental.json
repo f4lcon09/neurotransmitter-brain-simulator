@@ -33,7 +33,7 @@
       "high": 3.75,
       "label": "hypothesis",
       "source": "https://doi.org/10.1371/journal.pcbi.1013463",
-      "note": "Target firing rate, ceiling 5. Point found by our own scan (docs/handoff/015-isp-plus-delays.md), not fitted to data and not validated. Paper default 2.5, explored 1 to 4, in another parameter set."
+      "note": "Target firing rate, ceiling 5. Point found by our own scan (docs/handoff/015-isp-plus-delays.md), not fitted to data and not validated. Outside the paper's Table 2 range (2.0 to 3.0, default 2.5; awake fit 2.56), though it swept 1 to 4, in another parameter set and without delays."
     },
     "isp_tau": {
       "value": 0.5,
@@ -57,7 +57,7 @@
       "high": 33.75,
       "label": "hypothesis",
       "source": "",
-      "note": "Lowest inhibition allowed. Not stated in the text read; our choice."
+      "note": "Lowest inhibition allowed. The paper states no value (docs/handoff/015-answer.md); our choice. It matters little here: 0 and 10 give the same rhythm (docs/handoff/018-answers-015-016-checked.md)."
     }
   }
 }
