@@ -10,6 +10,7 @@ from pathlib import Path
 from unittest import mock
 
 from brain_executor import assistant as a
+from brain_executor import checks
 from brain_executor.server import Handler, Server
 
 KEY = {"GROQ_API_KEY": "test-value"}
@@ -43,8 +44,8 @@ class TestAssistant(unittest.TestCase):
 
     def test_link_check_wants_the_exact_link(self):
         known = "see https://doi.org/10.1371/journal.pcbi.1008737."
-        self.assertEqual(a.unknown_links("10.1371/journal.pcbi.1008737 (https://doi.org/10.1371/journal.pcbi.1008737)", known), [])
-        self.assertEqual(a.unknown_links("https://doi.org/10.1371/journal.pcbi.10087 e 10.1234/abc", known),
+        self.assertEqual(checks.unknown_links("10.1371/journal.pcbi.1008737 (https://doi.org/10.1371/journal.pcbi.1008737)", known), [])
+        self.assertEqual(checks.unknown_links("https://doi.org/10.1371/journal.pcbi.10087 e 10.1234/abc", known),
                          ["10.1234/abc", "https://doi.org/10.1371/journal.pcbi.10087"])
 
     def test_citations_and_markdown_are_cleaned(self):
@@ -69,7 +70,7 @@ class TestAssistant(unittest.TestCase):
     def test_invented_links_are_flagged(self):
         with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open", return_value=groq("Veja https://doi.org/10.1/falso.")) as sent:
             result = a.ask("O que é ocitocina?")
-        self.assertEqual(result["unknown_links"], ["https://doi.org/10.1/falso"])
+        self.assertIn("https://doi.org/10.1/falso", " ".join(result["notices"]))
         self.assertNotIn("test-value", sent.call_args[0][0].data.decode())
 
     def test_problems_become_clear_messages(self):

@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from brain_executor import assistant as a
-from brain_executor import notes
+from brain_executor import checks, notes
 
 
 class TestNotes(unittest.TestCase):
@@ -43,7 +43,7 @@ class TestMemory(unittest.TestCase):
         self.assertEqual([n["id"] for n in used], ["1"])
         text = a.build_messages("O que é ocitocina?", notes=used)[-1]["content"]
         self.assertNotIn("EEG mede", text)
-        self.assertEqual(a.unknown_links("https://doi.org/10.1/meu", text.partition(a.END)[0]), ["https://doi.org/10.1/meu"])
+        self.assertEqual(checks.unknown_links("https://doi.org/10.1/meu", text.partition(a.END)[0]), ["https://doi.org/10.1/meu"])
 
     def test_follow_up_uses_the_previous_question(self):
         def hits(question, word, previous):

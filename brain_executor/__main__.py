@@ -41,9 +41,7 @@ def main():
             r = ask(args.question, args.lang)
         except AssistantError as error:
             parser.error(str(error))
-        print(r["answer"], *r["caveats"], *r["sources"], sep="\n")
-        if r["unknown_links"]:
-            print("Links fora do nosso material / links not in our material:", *r["unknown_links"])
+        print(r["answer"], *r["notices"], *r["sources"], sep="\n")
         return
     if args.command == "fetch":
         new = atlas.fetch() + (['centroids.csv'] if atlas.fetch_centroids() else []) + surface.fetch()
@@ -61,6 +59,7 @@ def main():
             html = report.scenario_report(scenarios, results)
             args.out.mkdir(parents=True, exist_ok=True)
             means = {n: {m: round(float(np.mean([x[m] for x in r])), 3) for m in METRICS} for n, r in results.items()}
+            means = {"seeds": args.seeds, "seconds": args.seconds, "scenarios": means}
             (args.out / "run.json").write_text(json.dumps(means), encoding="utf-8")  # read by the AI assistant
             (args.out / "regions.json").write_text(json.dumps(regional_results(results)), encoding="utf-8")  # read by the 3D page
             for s in scenarios:
