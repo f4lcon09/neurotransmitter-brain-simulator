@@ -53,7 +53,7 @@ As mudanças bruscas de sincronia aparecem perto de onde o [artigo-base](https:/
 ### O que ela não mostra
 - O ponto de partida "típico" é uma escolha nossa. Nele, as regiões ficam quase totalmente sincronizadas (0,99), o que não esperamos de um cérebro em repouso.
 - O ritmo fica perto de 5 Hz, abaixo do alfa típico do repouso. O sinal é do córtex, não de uma touca de EEG.
-- O tamanho do efeito da acetilcolina e o peso do receptor A4B2 (`k`) são hipóteses, não medidas.
+- O tamanho do efeito de cada cenário é hipótese, não medida. O mapa do receptor A4B2 aparece no 3D, mas nenhum cenário o usa (`k` = 0).
 - Atrasos entre regiões e inibição que se ajusta sozinha existem como opções. Só o cenário `rest-experimental` as usa; o ponto dele foi achado por tentativa e não valida o modelo.
 - Só há córtex. Condições, sexo e idade ainda não entram.
 
@@ -69,7 +69,7 @@ Optional AI assistant: set `GROQ_API_KEY` ([create a key](https://console.groq.c
 
 Sharp synchrony transitions appear near those in the [reference paper](https://doi.org/10.1371/journal.pcbi.1008737), despite a different connectome: α onset 0.14 to 0.18 (paper 0.3), α offset 0.7 to 0.8 (0.8), β 0.10 to 0.15 (0.1), r0 0.3 to 0.4 (0.33).
 
-Limits: the "typical" working point is our choice and is almost fully synchronized (0.99), which we do not expect from a resting brain; the rhythm sits near 5 Hz, below typical resting alpha; the signal is cortical, not scalp EEG; the size of the acetylcholine effect and the A4B2 weight (`k`) are hypotheses; conduction delays and self-adjusting inhibition are options used only by `rest-experimental`, whose working point was found by scanning and does not validate the model; cortex only; no conditions, sex or age yet.
+Limits: the "typical" working point is our choice and is almost fully synchronized (0.99), which we do not expect from a resting brain; the rhythm sits near 5 Hz, below typical resting alpha; the signal is cortical, not scalp EEG; the size of every scenario effect is a hypothesis, and no scenario uses the A4B2 map (`k` = 0); conduction delays and self-adjusting inhibition are options used only by `rest-experimental`, whose working point was found by scanning and does not validate the model; cortex only; no conditions, sex or age yet.
 
 ## Technical notes
 

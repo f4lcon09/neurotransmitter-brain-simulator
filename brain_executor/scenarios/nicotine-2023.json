@@ -7,8 +7,8 @@
   ],
   "title_pt": "Nicotina, hipótese de 2023",
   "title_en": "Nicotine, 2023 hypothesis",
-  "caveat_pt": "No estudo de 2023, a nicotina reduz a conexão entre regiões e uma inibição local. O tamanho da mudança é suposição nossa, e o nosso β não é a mesma inibição que o estudo mudou. O mapa de receptores não melhorou o modelo do estudo; por isso não é usado aqui.",
-  "caveat_en": "In the 2023 study, nicotine lowers long-range coupling and a local inhibition. The size of the change is our assumption, and our β is not the same inhibition the study changed. The receptor map did not improve the study's model, so it is not used here.",
+  "caveat_pt": "No estudo de 2023, a nicotina reduz um pouco a conexão entre regiões, mais durante uma tarefa do que em repouso. A inibição que cai junto segue essa conexão por uma regra fixa do modelo; não é um efeito separado da nicotina. Reduzir também o nosso β, e em 20%, é suposição nossa, sem apoio do estudo. O mapa de receptores não melhorou o modelo do estudo; por isso não é usado aqui.",
+  "caveat_en": "In the 2023 study, nicotine slightly lowers the coupling between regions, more during a task than at rest. The inhibition that falls with it follows that coupling through a fixed rule of the model; it is not a separate effect of nicotine. Lowering our β as well, and by 20%, is our assumption, without support from the study. The receptor map did not improve the study's model, so it is not used here.",
   "params": {
     "alpha": {
       "value": 0.4,
@@ -16,7 +16,7 @@
       "high": 0.5,
       "label": "hypothesis",
       "source": "https://doi.org/10.1016/j.neuroimage.2022.119782",
-      "note": "Direction from the source; the size (20%) is our illustrative assumption. The study uses another scale (about 1.3). Source read in passages, see docs/handoff/007-answer.md."
+      "note": "Direction from the source. The study's own change is small (alpha 1.315 to 1.290 at rest, 1.240 in the task, on another scale); 20% is our illustrative assumption. Source read in passages, see docs/handoff/009-answer.md."
     },
     "beta": {
       "value": 0.2,
@@ -24,7 +24,7 @@
       "high": 0.25,
       "label": "hypothesis",
       "source": "https://doi.org/10.1016/j.neuroimage.2022.119782",
-      "note": "The study lowers feedback inhibition onto pyramidal cells (C4), not this parameter (inhibition onto excitatory interneurons). Lowering β, and by 20%, is our assumption. Source read in passages, see docs/handoff/007-answer.md."
+      "note": "No support from the study: there C4 = (0.3 + 0.6 alpha) C only follows alpha, and its beta is task input, not inhibition. Lowering our beta is our assumption. See docs/handoff/009-answer.md."
     },
     "k_receptor": {
       "value": 0,

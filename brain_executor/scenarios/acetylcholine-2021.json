@@ -7,8 +7,8 @@
   ],
   "title_pt": "Mais acetilcolina, hipótese de 2021",
   "title_en": "More acetylcholine, 2021 hypothesis",
-  "caveat_pt": "No artigo de 2021, mais acetilcolina aumenta α e β. O tamanho da mudança e o efeito por receptor são suposições nossas.",
-  "caveat_en": "In the 2021 paper, more acetylcholine raises α and β. The size of the change and the receptor effect are our assumptions.",
+  "caveat_pt": "No artigo de 2021, mais acetilcolina aumenta α e β. O tamanho da mudança é suposição nossa. O mapa de receptores não é usado: não achamos estudo em que ele melhore o ajuste de um modelo como este.",
+  "caveat_en": "In the 2021 paper, more acetylcholine raises α and β. The size of the change is our assumption. The receptor map is not used: we found no study in which it improves the fit of a model like this one.",
   "params": {
     "alpha": {
       "value": 0.6,
@@ -27,12 +27,12 @@
       "note": "Direction from the source; the size (20%) is our illustrative assumption."
     },
     "k_receptor": {
-      "value": 0.1,
+      "value": 0,
       "low": 0,
       "high": 0.2,
       "label": "hypothesis",
       "source": "",
-      "note": "Our hypothesis: regions with more A4B2 receptors change more. No study gives this number."
+      "note": "Off. No source found for its sign or size (docs/handoff/009-answer.md). It was +0.1 until 2026-12-30. The one fit test read, for nicotine, found no gain from the A4B2 map."
     }
   }
 }

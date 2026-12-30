@@ -34,6 +34,11 @@ class TestParams(unittest.TestCase):
                 self.assertIn("não descreve uma pessoa", s.caveat_pt)
                 self.assertIn("suposição nossa", s.caveat_pt)
 
+    def test_no_scenario_uses_the_receptor_map_without_a_source(self):
+        for name in scenario_names():
+            k = load_scenario(name).params["k_receptor"]
+            self.assertTrue(k.value == 0 or k.source, name)
+
     def test_competing_hypotheses_exist_side_by_side(self):
         up, down = load_scenario("down-inhibition-higher").values(), load_scenario("down-inhibition-lower").values()
         self.assertGreater(up["B"], 22)
