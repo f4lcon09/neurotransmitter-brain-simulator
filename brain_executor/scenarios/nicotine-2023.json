@@ -2,8 +2,8 @@
   "extends": "typical",
   "title_pt": "Nicotina, hipótese de 2023",
   "title_en": "Nicotine, 2023 hypothesis",
-  "caveat_pt": "No estudo de 2023 (lido só no resumo), a nicotina reduz α e β. O tamanho da mudança e o efeito por receptor são suposições nossas.",
-  "caveat_en": "In the 2023 study (abstract only), nicotine lowers α and β. The size of the change and the receptor effect are our assumptions.",
+  "caveat_pt": "No estudo de 2023, a nicotina reduz a conexão entre regiões e uma inibição local. O tamanho da mudança é suposição nossa, e o nosso β não é a mesma inibição que o estudo mudou. O mapa de receptores não melhorou o modelo do estudo; por isso não é usado aqui.",
+  "caveat_en": "In the 2023 study, nicotine lowers long-range coupling and a local inhibition. The size of the change is our assumption, and our β is not the same inhibition the study changed. The receptor map did not improve the study's model, so it is not used here.",
   "params": {
     "alpha": {
       "value": 0.4,
@@ -11,7 +11,7 @@
       "high": 0.5,
       "label": "hypothesis",
       "source": "https://doi.org/10.1016/j.neuroimage.2022.119782",
-      "note": "Direction from the source; the size (20%) is our illustrative assumption. Source read as abstract only."
+      "note": "Direction from the source; the size (20%) is our illustrative assumption. The study uses another scale (about 1.3). Source read in passages, see docs/handoff/007-answer.md."
     },
     "beta": {
       "value": 0.2,
@@ -19,15 +19,15 @@
       "high": 0.25,
       "label": "hypothesis",
       "source": "https://doi.org/10.1016/j.neuroimage.2022.119782",
-      "note": "Direction from the source; the size (20%) is our illustrative assumption. Source read as abstract only."
+      "note": "The study lowers feedback inhibition onto pyramidal cells (C4), not this parameter (inhibition onto excitatory interneurons). Lowering β, and by 20%, is our assumption. Source read in passages, see docs/handoff/007-answer.md."
     },
     "k_receptor": {
-      "value": -0.1,
+      "value": 0,
       "low": -0.2,
       "high": 0,
       "label": "hypothesis",
       "source": "",
-      "note": "Our hypothesis: regions with more A4B2 receptors change more. No study gives this number. Negative: more receptors, larger decrease."
+      "note": "Off. In the study the A4B2 map did not fit better than uniform or shuffled maps (section 3.3). It was -0.1 until 2026-12-30, with no source."
     }
   }
 }
