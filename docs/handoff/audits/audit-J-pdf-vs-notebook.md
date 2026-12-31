@@ -23,3 +23,10 @@ Method: sub-agents ran pdftotext on the open-access PDFs and compared each claim
 
 ## New PDFs added by the user at 09:30 (read in full text, all claims CONFIRMED)
 Deiber 2023 (16 BPD, 15 female; single-channel results uncorrected and exploratory; microstate effects FDR-corrected), Sano 2024 (r = -0.546, P = 0.007; Bonferroni for 3 ROIs), Kubota 2025 (Bonferroni for 3 VOIs; no Glu or GABA effect), Hargrove 2017 (SHAP p = 0.041, clothespin p = 0.024). Labels upgraded to full text.
+
+## 032 batch (Davis 2025, Le 2026, Oganesian 2024, Merk 2022; read in full text)
+- Davis 2025 (PMC accepted manuscript): outcome is VT (no reference region), not BPND; matching was by sex, age and smoking; 18.43% (p=.009, d=0.84) and 15.21% (p=.03, d=0.69) confirmed; ROIs dlPFC, vmPFC, OFC, amygdala, insula, ACC averaged. Guide 04 corrected (PT/EN); 19-25% suicide-attempt figure comparator not checked.
+- Le 2026: 30 studies, N=2298, BD n=77, evidence mainly one ketamine cohort; no BD-specific exponent difference in cross-diagnostic studies; slope treated as indirect E/I evidence. Guide 04, 06 and notebook labels updated.
+- Oganesian 2024 and Merk 2022: reviews, topics confirmed; labels set to full text in guide 05.
+- Duplicate-DOI pairs (preprint = journal): count as one study each.
+- 032 item 3 (an openly licensed neuroscience source for guides 1-3) is not answered yet.

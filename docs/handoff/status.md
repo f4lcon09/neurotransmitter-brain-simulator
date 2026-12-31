@@ -158,3 +158,4 @@ Compared PDFs vs notebook (groups 1 and 4 done; 2 and 3 pending). PT-BR notebook
 - 2026-12-31 (chat Claude): audit J group 3 applied to PT-BR. All 4 comparison groups done. Pending: handoff-file fixes and EN mirror.
 - 2026-12-31 (chat Claude): EN notebook and guides 04/05 mirrored for audit J. Still pending: handoff-file fixes (023-q2, 019, 004-result), EN guide 06 equivalents, groups-2 Hansen licence check.
 - 2026-12-31 (chat Claude): read Deiber 2023, Sano 2024, Kubota 2025, Hargrove 2017 PDFs added by user; all claims confirmed, labels updated.
+- 2026-12-31 (chat Claude): 032 partly answered: Davis, Le, Oganesian, Merk read in full text; guides 04/05/06 PT+EN corrected (Davis is VT not BPND). Open: 032 item 2 reading of the other listed studies is mostly done in audit J; item 3 (open-license neuroscience source) pending.
