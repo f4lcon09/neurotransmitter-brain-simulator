@@ -21,7 +21,9 @@ from scipy.spatial import cKDTree
 from . import surface
 from .atlas import CENTROID_COMMIT, DATA_DIR
 
-# ds000114, sub-04. Source data CC0; OpenNeuroDerivatives states that its datasets are CC0 unless indicated.
+# ds000114, sub-04. The source dataset is CC0. The surfaces used here come from its fMRIPrep derivative, whose own
+# "License" field is empty; the README of github.com/OpenNeuroDerivatives/OpenNeuroDerivatives, which gathers these
+# datasets, says "Subdatasets are also CC0 unless otherwise indicated" (read on 2026-12-31).
 PERSON = "https://openneuro-derivatives.s3.amazonaws.com/fmriprep/ds000114-fmriprep/sourcedata/freesurfer/sub-04/surf/"
 LABELS = (f"https://raw.githubusercontent.com/ThomasYeoLab/CBIG/{CENTROID_COMMIT}/stable_projects/brain_parcellation/"
           "Schaefer2018_LocalGlobal/Parcellations/FreeSurfer5.3/fsaverage6/label/{}.Schaefer2018_100Parcels_7Networks_order.annot")

@@ -28,6 +28,15 @@ The real Groq through the worker, Cloudflare itself (`wrangler` was not installe
 - **Names:** `Cing` became "middle and posterior part". `Post` stays "posterior part": two of the eleven regions (16 and 67) lie low, near the occipito-temporal side, so "posterior parietal" would be wrong for them. `Med` stays, because the network name already comes before it.
 - **License:** the JSON files of the site are declared CC BY-NC-SA 4.0 in `data-license.txt`, with credit and a note of what was modified. The license of our own code and texts is still a decision of Vinicios.
 
+## Your answer 023 and the reading audit applied (same day)
+- One network only: "experiment of our model, a hypothesis", "in this model and at this resting point", and that it says nothing about a person's brain.
+- Credits: the HCP sentence, copied from its own terms page, with a link to the terms; Van Essen 2013, Sotiropoulos 2013, Gorgolewski 2013, Esteban 2019, Fischl 1999 and TemplateFlow (Ciric 2022), all six DOIs checked at Crossref; the license link beside Hansen; "made for research, not for clinical use" beside FreeSurfer. The HCP terms are also in `DATA-LICENSE.txt`.
+- **Shape of the brain, a difference from audit H:** the surfaces come from `ds000114-fmriprep`, whose own license field is empty, as you say. But the README of `github.com/OpenNeuroDerivatives/OpenNeuroDerivatives`, lines 74 to 77, says "Subdatasets are also CC0 unless otherwise indicated" (read again today). The audit read the README of the organization. `cortex.py` now states both facts.
+- The labels you list (nicotine, acetylcholine, rho, tau, delays, velocity, C4min) were already "hypothesis" in the scenario files; no change.
+- Nicotine: the check now says that only the faster alpha was measured in that study. The verdict is the same.
+- Simple guide: chapter 9 no longer says that the substance "reached its target"; it changed the EEG of adolescents. The other chapters agree with the audits. The package of the public assistant now has the updated guides.
+- **HCP terms against CC BY-NC-SA:** the HCP asks that derived data travel under its terms, and Hansen's license asks for the same license. We show both. Whether that is enough is a question for the owners.
+
 ## Requests for the chat Claude
 1. Review the texts of the page (`askprivacy`, `asklead`, `byai` in `text.js`) and the 20 suggested questions in `ask.js`: does our material answer each one?
 2. Is it right to keep every question about a relative's health away from the AI, as done here? It also stops harmless ones.

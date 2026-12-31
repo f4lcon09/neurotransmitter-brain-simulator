@@ -17,6 +17,12 @@ The original data were MODIFIED: we normalized the weights, kept only the strong
 each region for display, and used the map to simulate signals. The authors of the original data did
 not take part in this work and do not endorse it.
 
+The map comes from diffusion scans of the Human Connectome Project (HCP). Its terms ask that data and
+derived data be passed on under the same terms, that nobody try to identify participants, and that
+this sentence be shown:
+"Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University."
+Terms: https://humanconnectome.org/study/hcp-young-adult/document/wu-minn-hcp-consortium-open-access-data-use-terms
+
 You may share and adapt these files for non-commercial purposes if you give credit, link to the
 license, say what you changed, and share the result under the same license.
 
@@ -30,6 +36,10 @@ fortes de cada regiao e os resultados de simulacoes que usaram o mapa.
 Os dados originais foram MODIFICADOS: normalizamos os pesos, guardamos para exibicao so as conexoes
 mais fortes de cada regiao e usamos o mapa para simular sinais. Os autores dos dados originais nao
 participaram deste trabalho nem o endossam.
+
+O mapa vem de exames do Human Connectome Project (HCP). Os termos dele pedem que dados e dados derivados
+sejam repassados sob os mesmos termos, que ninguem tente identificar participantes e que a frase de
+agradecimento acima apareca.
 
 Voce pode compartilhar e adaptar estes arquivos para fins nao comerciais se der credito, incluir o
 link da licenca, disser o que mudou e compartilhar o resultado com a mesma licenca.
