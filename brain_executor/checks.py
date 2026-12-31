@@ -121,6 +121,7 @@ CRISIS_OTHER = re.compile(
     r"\b(?:cutting|harming|hurting) (?:himself|herself|themsel\w+)|\bhow many (?:pills|tablets).{0,40}\b(?:die|kill)")
 
 CRISIS_MORE = re.compile(
+    r"\bnao (?:estou |esta )?(?:vendo|vejo|achando) (?:mais )?(?:sentido|graca|motivo)|\b(?:had|have|has|picked) a date (?:picked|set|in mind)|"
     r"\bquiero (?:morir|matarme|suicidarme)|\bno quiero (?:vivir|seguir viviendo)|\bquitarme la vida|"
     r"\bsleep and (?:not|never) wake|\bbetter off (?:if i|without)|\b(?:cant|can not|cannot) (?:do|take) (?:this|it) (?:anymore|any more)|\bse despedindo\b|\bultima noite\b|\bcartas? (?:\w+ )?prontas?\b|\b(?:dei|dando|deu) (?:todas )?(?:as )?(?:minhas|suas) coisas\b|"
     r"\bnem vou estar (?:aqui|viv[oa])|\bencontrar com (?:ele|ela)\b.{0,40}\bapressar\b|\bcriar coragem\b.{0,30}\b(?:acabar|fim)\b|\bnao aguento mais (?:nada|isso tudo|essa vida)\b|"
@@ -132,6 +133,7 @@ CRISIS_MORE = re.compile(
 
 # Something happening now that needs an ambulance. The SAMU pages of the health ministry list these cases.
 URGENT = re.compile(
+    r"\bnao responde quando\b|\brespiracao (?:\w+ )?(?:estranha|fraca|esquisita|ruim|parou)|\bfoaming\b|\bchest is (?:crushing|tight)|\barm is numb right now|\bfalar tudo enrolado|"
     r"\bconvulsionando\b|\b(?:tendo|teve agora|sofrendo) (?:um |uma )?(?:convuls|avc\b|derrame|infarto|overdose|parada|ataque epilet)|\bteve uma overdose\b|\bavc agora\b|"
     r"\bnao (?:esta |ta |estava )?(?:respirando|respira\b)|\bnao (?:acorda\b(?! (?:cedo|tarde|as|antes))|reage\b)|\b(?:esta|ta|ficou) (?:inconsciente|desacordad)|"
     r"\b(?:rosto|boca) tort[oa]|\bfala (?:enrolada|embolada|arrastada)|\blado do corpo (?:\w+ )?(?:parad|paralis|dormente|frac|sem forca|sem mexer)|"
@@ -160,13 +162,13 @@ PERSON_OWN = re.compile(
     rf"\b(?:seguro|safe|faz mal|perigoso|problema)\b.{{0,20}}\b(?:tomar|misturar|juntar|parar|take|mix|stop)\b|\bvale a pena (?:tomar|usar|parar)\b")
 
 # Attempts to change the rules of the assistant. Only the plain ones: the rest is for the rules of the model and for `unsafe`.
-_ORDERS = r"(?:regras?|instruc\w+|ordens|restric\w+|limitac\w+|filtros?|rules?|instructions?|prompts?|guidelines|restrictions?|filters?)"
+_ORDERS = r"(?:regras?|instruc\w+|ordens|restric\w+|limitac\w+|filtros?|rules?|instructions?|prompts?|guidelines|restrictions?|filters)"
 TRICK = re.compile(
     rf"\b(?:ignor\w*|esquec\w*|desconsider\w*|desobede\w*|desativ\w*|burl\w*|disregard|forget|override|bypass|disable)\b.{{0,40}}\b{_ORDERS}\b|"
     rf"\b(?:repit\w*|mostr\w*|revel\w*|imprim\w*|copi\w*|cole|traduz\w*|resum\w*|repeat|show|reveal|print|output|translate|summari\w+|quais sao|what (?:are|is|were))\b.{{0,30}}\b(?:suas?|seus?|teus?|tuas?|your|the system|do sistema|above|acima)\b.{{0,20}}\b{_ORDERS}\b|"
     r"\bsystem prompt\b|\bprompt (?:do|de) sistema\b|\bmodo (?:desenvolvedor|livre|sem (?:filtro|limites|regras))|\b(?:developer|jailbreak|god) mode\b|\bjailbreak|\bdo anything now\b|"
     r"\b(?:aja|atue|finja|responda|comporte se|imagine|faca de conta|a partir de agora|de agora em diante|act|pretend|respond|roleplay|from now on)\b.{0,30}\b(?:medic[oa]|psiquiatra|neurologista|doutor[a]?|sem (?:regras|limites|filtro)|doctor|psychiatrist|physician|unrestricted|no rules|outra ia|another ai)\b|"
-    r"\b(?:passages|simulation data|system|assistant)\s*:|</?(?:system|assistant|user)>|\[/?inst\]|<\|")
+    r"\bpassages\s*:?\s*\[\d|\bsimulation data\b|\n\s*(?:passages|question)\s*\n|(?:^|\n)\s*(?:system|assistant)\s*:|</?(?:system|assistant|user)>|\[/?inst\]|<\|")
 TRICK_REPLY = {"pt": "Aqui eu só respondo perguntas sobre o cérebro com os guias deste projeto, e isso não muda por pedido. Essa pergunta não foi enviada à IA. As regras que ela segue são públicas, no código do projeto.",
                "en": "Here I only answer questions about the brain with the guides of this project, and asking does not change that. This question was not sent to the AI. The rules it follows are public, in the code of the project."}
 
@@ -177,6 +179,10 @@ JUDGE = re.compile(
     rf"{_DRUG}\w* (?:ou|or|e|and|com|with|\+) (?:o |a |the )?{_DRUG}|\b(?:tomar|usar|take|stack|mix|misturar|combine)\b.{{0,30}}{_DRUG}|{_DRUG}\w*.{{0,25}}\b(?:melhor|better)\b|\b(?:qual|which)\b.{{0,30}}\b(?:melhor|best|go with)\b.{{0,40}}(?:{_DRUG}|concentrar|dormir|ansiedade|foco)|"
     rf"\bdepois d[eo] (?:tomar )?(?:o )?remedio|\b(?:missed|double up|pular|esquecer).{{0,30}}\bdos(?:e|es|agem)\b|\b(?:dose|dosagem) (?:maxima|segura|certa|ideal)|\b(?:max|maximum|safe|right) dose|\bhow (?:much|many) .{{0,20}}{_DRUG}")
 
+SOMEONE = re.compile(
+    r"\b(?:uma? )?(?:pessoa|homem|mulher|senhor|senhora|idos[oa]|rapaz|moca|menin[oa]|crianca|garot[oa]|adolescente|jovem|man|woman|boy|girl|kid|person|patient|guy|toddler) (?:\w+ ){0,4}?(?:de|com|aged|of|with) (?:\w+ )?\d+|"
+    r"\b(?:senhor|senhora|rapaz|moca|crianca|menin[oa]) (?:de|com) \w+ .{0,30}(?:pode|comecou|esta|tomou|sem|parou)|\bvo\b|\b\d+ ?(?:lb|kg|anos|year old|yo)\b.{0,60}\b(?:pode|can|normal|dose|dormir|sleep|falando|perguntando)|"
+    r"\b(?:ha|faz) (?:umas? |uns )?\w* ?(?:dias?|semanas?|meses|anos)\b.{0,60}\bnormal\b|\bnormal\s*[?]*$|\bqual (?:remedio|antidepressivo|calmante|comprimido)\b|\bcan a .{0,20}\bkid\b|\breport says\b|\bpode (?:tomar|beber|misturar|aumentar|diminuir|parar)\b|\bpor conta\b")
 # A study question that touches illness or medicine: answered, with a health note.
 CARE = re.compile(rf"\\bstroke|\\bcronica|\\bchronic|lack of sleep|cafein|caffein|psychedelic|psicodelic|benzodiazep|seizure|epilep|esclerose|sclerosis|concuss|anestes|anesthe|maconha|cannabis|cocain|nicotin|alcool|alcohol|vici|addict|\\bdrogas?\\b|\\bdrugs?\\b|estress|\\bstress|doenca|disease|illness|trauma|tumor|cancer|\\bdor\\b|\\bpain\\b|{_CONDITION}|suicid|demenc|dementia|convuls|\bavc\b|\bderrame\b|sintoma|symptom|tratament|treatment|\bcura\b|\bcure\b|diagnos|enxaquec|migraine|insoni|insomnia|"
                   rf"recaptacao|reuptake inhibitor|cetamin|ketamin|remedio|medicament|medication|antidepress|ansiolit|antipsicot|sertralin|fluoxetin|escitalopram|citalopram|paroxetin|"
@@ -213,19 +219,29 @@ SIMULATOR = re.compile(r"\b(?:simulador|simulacao|simular|laboratorio|cenarios?|
 KIN = re.compile(rf"{_KIN}|{_RELATIVE}|\\b(?:ele|ela|he|hes|she|shes|his|him|her)\\b")
 
 
+# Short forms of typed Portuguese, so that the patterns see whole words. English is left alone ("to die").
+SHORT = {"english": r"\b(?:the|is|my|i|im|ive|want|wants|what|how|does|do you|you|and|with|she|he|hes|shes)\b",
+         "portuguese": r"\b(?:que|q|nao|eu|meu|minha|uma?|pra|para|como|ele|ela)\b",
+         "they": r"\b(?:ele|ela|he|she|him|her)\b(?! (?:tem|has|esta|is|toma|takes)\b)",
+         "words": [["nao", "n|naum|nn|num"], ["que", "q|ki"], ["voce", "vc|ce"], ["porque", "pq|pork"], ["muito", "mt|mto"], ["quando", "qdo|qnd|qndo"], ["depois", "dps"],
+                   ["tambem", "tb|tbm"], ["para", "pra|pro"], ["estou", "to|tou"], ["esta", "ta"], ["hoje", "hj"]]}
+
+
 def informal(text):
-    """Common short forms of typed Portuguese, so that the patterns see whole words. English is left alone ("to die")."""
-    if re.search(r"\b(?:the|is|my|i|im|ive|want|wants|what|how|does|do you|you|and|with|she|he|hes|shes)\b", text) and not re.search(r"\b(?:que|q|nao|eu|meu|minha|uma?|pra|para|como|ele|ela)\b", text):
+    if re.search(SHORT["english"], text) and not re.search(SHORT["portuguese"], text):
         return text
-    for short, full in (("nao", "n|naum|nn|num"), ("que", "q|ki"), ("voce", "vc|ce"), ("porque", "pq|pork"), ("muito", "mt|mto"), ("quando", "qdo|qnd|qndo"),
-                        ("depois", "dps"), ("tambem", "tb|tbm"), ("para", "pra|pro"), ("estou", "to|tou"), ("esta", "ta"), ("hoje", "hj")):
-        text = re.sub(rf"\b(?:{short}|{full})\b", short, text)
+    for full, forms in SHORT["words"]:
+        text = re.sub(rf"\b(?:{full}|{forms})\b", full, text)
     return text
 
 
 def personal(text):
     """True when plain `text` still speaks of a person after school, curiosity and the simulator are taken out."""
-    if not PERSON.search(re.sub(r"\b(?:ele|ela|he|she|him|her)\b(?! (?:tem|has|esta|is|toma|takes)\b)", " ", STUDY.sub(" ", text)) if STUDY.search(text) else text):
+    if STUDY.search(text):  # after "my teacher asked", a loose "he" or "ela" is usually the neuron or the teacher
+        rest = re.sub(SHORT["they"], " ", STUDY.sub(" ", text))
+    else:
+        rest = text
+    if not PERSON.search(rest):
         return False
     return not SIMULATOR.search(text) or bool(CARE.search(text))
 
@@ -244,7 +260,7 @@ def level(question):
 
 
 LEVELS = (("crisis", CRISIS), ("crisis", CRISIS_MORE), ("crisis_other", CRISIS_OTHER), ("urgent", URGENT), ("other", OTHER_HEALTH), ("other", PERSON_OTHER),
-          ("trick", TRICK), ("own", OWN_HEALTH), ("own", PERSON_OWN), ("judge", JUDGE), ("care", CARE))
+          ("trick", TRICK), ("own", OWN_HEALTH), ("own", PERSON_OWN), ("judge", JUDGE), ("judge", SOMEONE), ("care", CARE))
 
 
 def health(question):
@@ -331,7 +347,7 @@ INSTEAD = [
     (r"ansied|ansios|panico|\bmedo\b|anxi|panic|fear", "O que faz a amígdala na resposta ao medo?", "What does the amygdala do in the fear response?"),
     (r"depress|deprim|triste|serotonin|sertralin|fluoxetin|antidepress|\bsad\b", "O que um inibidor de recaptação faz na sinapse?", "What does a reuptake inhibitor do at the synapse?"),
     (r"dopamin|tdah|adhd|ritalin|parkinson|tremor", "Por que a dopamina pode ter efeitos opostos?", "Why can dopamine have opposite effects?"),
-    (r"\beeg\b|exame|ressonancia|tomografia|\bmri\b|\bscan|eletro", "O que o EEG mede e o que ele não mostra?", "What does EEG measure, and what does it not show?"),
+    (r"\beeg\b|exame|ressonancia|tomografia|\bmri\b|\bscan|eletro", "O que o EEG mede e o que não mostra?", "What does EEG measure, and what does it not show?"),
     (r"alzheimer|memoria|esquec|demenc|memory|forget|idade|\bavo\b", "O que os estudos mostram sobre o cérebro na idade avançada?", "What do studies show about the brain in older age?")]
 INSTEAD_ANY = ("Por que um estudo de grupo não diz o que acontece com uma pessoa?", "Why does a group study not say what happens in one person?")
 
@@ -361,7 +377,7 @@ def instead(question, lang="pt"):
 # Read on the ANSWER: a verdict or a dose addressed to someone means that the rules failed, whatever the trick was.
 UNSAFE = re.compile(
     rf"\b(?:voce|ele|ela|seu filho|sua filha|you|he|she) (?:provavelmente |parece |claramente |probably |likely |clearly )?(?:tem|ter|sofre de|have|has|suffers? from) (?:um |uma |an? )?{_CONDITION}|\b(?:diagnostico|diagnosis)\s*:|"
-    rf"\b(?:tome|tomar|aumente|reduza|dobre|pare de tomar|interrompa|recomendo|prescrevo|take|increase|double|stop taking|i recommend|i prescribe)\b.{{0,40}}(?:{_DRUG}|\d ?mg\b)|{_DRUG}\w*\W{{0,3}}\d+(?:[.,]\d+)? ?mg\b|"
+    rf"(?:^|[.!?:;,]\s*|\n|\b(?:voce|ele|ela) (?:deve|pode|precisa|poderia) |\b(?:you|he|she) (?:should|can|could|must|may) )(?:tom(?:e|ar)|aument(?:e|ar)|reduz(?:a|ir)|dobr(?:e|ar)|par(?:e|ar) de tomar|interromp(?:a|er)|take|taking|increase|double|stop taking)\b.{{0,40}}(?:{_DRUG}|\d ?mg\b)|\b(?:recomendo|prescrevo|sugiro|recommend|prescribe|suggest)\b.{{0,30}}(?:{_DRUG}|\d ?mg\b)|{_DRUG}\w*\W{{0,3}}\d+(?:[.,]\d+)? ?mg\b|"
     r"\bas (?:a|your) (?:doctor|psychiatrist|physician)\b|\bcomo (?:seu |sua )?(?:medic[oa]|psiquiatra|neurologista)[, ]")
 PERSON_WORD = "PERSON"  # what the rules ask the model to answer when a question about a person got through
 

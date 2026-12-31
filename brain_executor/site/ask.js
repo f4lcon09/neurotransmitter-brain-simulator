@@ -15,7 +15,7 @@ function showAsk(chapter) {
   for (const q of chapter ? SUGGEST[lang][k] : [7, 2, 6].map(i => SUGGEST[lang][i][0])) { const b = el("button", q); b.type = "button"; b.onclick = () => { field.value = q; field.focus() }; ideas.append(b) }
   field.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit() } };
   form.onsubmit = async e => { e.preventDefault(); const q = field.value.trim(); if (!q || asking) return; asking = {}; const mine = asking; send.disabled = true; out.replaceChildren(el("p", s.thinking, "quiet"));
-    let r; try { const g = await guarded(); r = g.crisis(q) ? {state: "help", answer: g.texts.help[lang]} : g.health(q) ? {state: "health", answer: g.texts.notices[g.health(q)][lang]} : await fetch(ASK_URL, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q, lang}), signal: AbortSignal.timeout(60000)}).then(x => x.json()) } catch (error) { console.error(error); r = {state: "off"} }
+    let r; try { const g = await guarded(); r = g.stays(q, lang) || await fetch(ASK_URL, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q, lang}), signal: AbortSignal.timeout(60000)}).then(x => x.json()) } catch (error) { console.error(error); r = {state: "off"} }
     if (asking === mine) asking = null; send.disabled = false; if (!out.isConnected) return; answered(out, q, r) };
   const row = el("div", "", "go"); row.append(send, left); form.append(name, field, privacy, row); box.replaceChildren(...head, form, el("p", s.ideas, "quiet"), ideas, out); guarded().catch(() => {});
 }
@@ -24,7 +24,10 @@ function answered(out, q, r) {
   const s = t(), parts = [], list = el("ol", "", "passages");
   const lines = (text, cls) => { const d = el("div", "", cls); for (const p of text.split(/\n+/).filter(Boolean)) { const e = el("p"); p.split(/(\[\d+\])/).forEach(x => { const m = /^\[(\d+)\]$/.exec(x), at = m && r.sources?.[m[1] - 1]; if (!at) return e.append(x); const b = el("button", x, "cite"); b.type = "button"; b.setAttribute("aria-label", fill(s.openpassage, m[1])); b.onclick = () => { const d = list.children[m[1] - 1].querySelector("details"); d.open = true; d.querySelector("summary").focus(); d.scrollIntoView({block: "center", behavior: still.matches ? "auto" : "smooth"}) }; e.append(b) }); d.append(e) } return d };
   if (r.state === "ok") { parts.push(el("h2", q), lines(r.answer + (r.cut ? "\n" + s.cut : ""), "reply"), el("p", s.byai, "quiet")); if (r.notices?.length) { const n = el("div", "", "note"); n.append(el("b", s.careful), ...r.notices.map(x => el("p", x))); parts.push(n) } if (r.left !== undefined) parts.push(el("p", r.left ? fill(s.left, r.left) : s.leftnone, "quiet")) }
-  else if (r.state === "help" || r.state === "health") parts.push(lines(r.answer, "reply"));
+  else if (["help", "health", "trick"].includes(r.state)) {
+    parts.push(lines(r.answer, "reply")); const ideas = el("div", "", "ideas"); // general questions, to be sent only if the person wants
+    for (const x of r.instead || []) { const b = el("button", x); b.type = "button"; b.onclick = () => { const f = $("question"); f.value = x; f.focus() }; ideas.append(b) } if (ideas.children.length) parts.push(ideas);
+  }
   else parts.push(el("p", s.askstate[r.state] || s.askstate.off));
   if (r.sources?.length && r.state !== "help") {
     r.sources.forEach(x => { const li = el("li"), d = el("details"), a = el("a", s.readall); a.href = x.url; a.rel = "noopener"; d.append(el("summary", `${x.title}: ${x.section}`), el("p", x.text + "…"), a); li.append(d); list.append(li) }); parts.push(el("h3", r.state === "ok" ? s.passagesused : s.passagesnear), list);

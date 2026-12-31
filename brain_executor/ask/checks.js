@@ -9,7 +9,30 @@ export function guard(g) {
   const values = token => { const out = new Set(); if (/^\d{1,3}(?:[.,]\d{3})+$/.test(token)) out.add(+token.replace(/[.,]/g, "")); if ((token.match(/[.,]/g) || []).length <= 1) out.add(+token.replace(",", ".")); return out };
   // Same as Python's round: an exact half goes to the even side.
   const round = (x, d) => { const up = +x.toFixed(d), step = 10 ** -d, low = +(up - step).toFixed(d); return x - low === up - x && Math.round(up / step) % 2 ? low : up };
+  // The levels of checks.py, in the same order: crisis, crisis_other, urgent, other, own, trick and judge never leave the browser.
+  const levels = g.levels.map(([name, source]) => [name, make(source)]), [study, person, kin, simulator, ill, brain, unsafe] = ["study", "person", "kin", "simulator", "care", "brain", "unsafe"].map(k => make(g[k]));
+  const english = make(g.short.english), portuguese = make(g.short.portuguese), short = g.short.words.map(([full, forms]) => [new RegExp(`\\b(?:${full}|${forms})\\b`, "g"), full]);
+  const informal = text => english.test(text) && !portuguese.test(text) ? text : short.reduce((t, [r, full]) => t.replace(r, full), text);
+  const personal = text => { const rest = study.test(text) ? text.replace(new RegExp(g.study, "g"), " ").replace(new RegExp(g.short.they, "g"), " ") : text; return person.test(rest) && (!simulator.test(text) || ill.test(text)) };
   const it = {
+    level(question) {
+      const t = informal(plain(question)), whose = () => kin.test(t) ? "other" : "own";
+      for (const [name, r] of levels) if (r.test(t)) return name === "care" && personal(t) ? whose() : name;
+      return personal(t) ? whose() : "free";
+    },
+    studyPart(question) {
+      let best = "";
+      for (const m of question.matchAll(new RegExp(g.asks, "gi"))) {
+        const part = question.slice(m.index).split(/[.;!?\n]|,(?= *(?:eu|meu|minha|to|tô|i|my|im)(?![\p{L}\p{N}_]))/iu)[0].replace(/^[ ,]+|[ ,]+$/g, ""), t = informal(plain(part));
+        if (part.split(/\s+/).length >= 3 && brain.test(t) && ["free", "care"].includes(it.level(part)) && !person.test(t) && part.length > best.length) best = part;
+      } return best;
+    },
+    stays(question, lang) { // null when the AI may answer
+      const name = it.level(question), text = g.replies[name]?.[lang]; if (!text) return null;
+      const k = lang === "pt" ? 1 : 2, own = ["own", "other", "judge"].includes(name) ? it.studyPart(question) : "", topic = g.instead.find(x => make(x[0]).test(plain(question)));
+      return {state: ["own", "other", "judge"].includes(name) ? "health" : name === "trick" ? "trick" : "help", answer: text, instead: name === "trick" || g.replies.own[lang] && ["own", "other", "judge"].includes(name) ? [...own ? [own[0].toUpperCase() + own.slice(1) + "?"] : [], ...topic ? [topic[k]] : [], g.insteadAny[k - 1]] : []};
+    },
+    unsafe: answer => answer.replace(/^[ .[\]*"']+|[ .[\]*"']+$/g, "").toUpperCase() === "PERSON" || unsafe.test(plain(answer)),
     crisis: question => crisis.test(plain(question)),
     health: question => { const t = plain(question); return other.test(t) ? "other" : own.test(t) ? "own" : null },
     unknownLinks(answer, material) { const known = links(material); return [...links(answer)].filter(([bare]) => !known.has(bare)).map(([, u]) => u).sort() },

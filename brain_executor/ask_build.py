@@ -26,7 +26,12 @@ PUBLIC = """
 def guard():
     """Patterns and texts shared by the page and the worker."""
     return {"crisis": checks.CRISIS.pattern, "own": checks.OWN_HEALTH.pattern, "other": checks.OTHER_HEALTH.pattern, "caution": checks.CAUTION,
-            "weak": f"{checks.ABSTRACT}|{checks.HYPOTHESIS}", "help": checks.HELP, "notices": checks.NOTICES}
+            "weak": f"{checks.ABSTRACT}|{checks.HYPOTHESIS}", "help": checks.HELP, "notices": checks.NOTICES,
+            # The levels of the public assistant (checks.level), tried in this order.
+            "levels": [[name, pattern.pattern] for name, pattern in checks.LEVELS], "study": checks.STUDY.pattern, "person": checks.PERSON.pattern, "kin": checks.KIN.pattern,
+            "simulator": checks.SIMULATOR.pattern, "care": checks.CARE.pattern, "asks": checks.ASKS.pattern, "brain": checks.BRAIN.pattern, "unsafe": checks.UNSAFE.pattern,
+            "short": checks.SHORT, "replies": {"crisis": checks.HELP, "crisis_other": checks.HELP_OTHER, "urgent": checks.URGENT_HELP, "trick": checks.TRICK_REPLY, **checks.DOCTOR},
+            "careNote": checks.CARE_NOTE, "instead": checks.INSTEAD, "insteadAny": checks.INSTEAD_ANY}
 
 
 def index(lang):
