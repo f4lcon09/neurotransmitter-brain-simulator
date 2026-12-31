@@ -28,3 +28,9 @@ Licences below come from each page's own text. I opened two chapters in the brow
 - Decision: no guide 0 written from it. The licence must be clarified with the author (contact on the page) before any use.
 - Other open books: Henley "Foundations of Neuroscience" (CC BY-NC-SA 4.0), Hedges "Introduction to Neuroscience" (book page CC BY-NC-SA 4.0, open.umn.edu listing CC BY-SA: conflict), Lim "Open Neuroscience Initiative" (CC BY-NC 4.0). All three would need a decision on the NC term for a public portfolio repo.
 - Not checked: whether the OpenStax books are the problem because of their licence (they state CC BY 4.0 on their site, to be confirmed) or only because the public AI cannot fetch them; the question in 032 may need the Code side to say which.
+
+## Decision (user, 31/12 09:48)
+Stay with OpenStax for now; Vinicios will talk to Hutchins and other researchers later. No new guide 0.
+- OpenStax Anatomy and Physiology 2e: its preface says CC BY 4.0 (remix and build upon allowed with attribution to OpenStax); its references page asks for the line "Access for free at <book page URL>" on every digital page view when redistributing, says "Textbook content produced by OpenStax", and says the OpenStax name and logo are not under the CC licence. Third-party material can differ ("except where otherwise noted").
+- Not checked: the licence of the other OpenStax books that guides 1-3 cite (Psychology, Biology). Check each book's own preface before reuse.
+- Note for the Code side: CC BY allows our own-words guides; keep the attribution line in the guides' source lists.
