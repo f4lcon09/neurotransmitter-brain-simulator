@@ -2,7 +2,7 @@
 <html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulador cerebral</title>
 <meta name="description" content="Mude um mecanismo de um cérebro simulado e veja o que acontece. Educacional, não é diagnóstico.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 8h3l2-5 3 10 2-5h4' fill='none' stroke='%23d9772f' stroke-width='2'/%3E%3C/svg%3E">
@@ -17,12 +17,13 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
 <a class="skip" href="#conteudo" data-t="skip"></a>
 <header>
   <a class="brand" href="#inicio" data-t="name"></a>
-  <button id="menu" aria-expanded="false" aria-controls="nav" data-t="menu"></button>
   <nav id="nav">
-    <a href="#percurso" data-t="path"></a><a href="#partes" data-t="parts"></a><a href="#laboratorio" data-t="lab"></a><a href="#condicoes" data-t="conditions"></a><a href="#metodo" data-t="method"></a>
-    <label><span data-t="theme"></span> <select id="theme"><option value="auto" data-t="auto"></option><option value="light" data-t="light"></option><option value="dark" data-t="dark"></option></select></label>
-    <button id="lang"></button>
+    <a href="#percurso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a2 2 0 1 0 0-.1M19 5a2 2 0 1 0 0-.1M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7"/></svg><span data-t="path"></span></a><a href="#partes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 3 4 7 4 11s2 8 8 9zM15 4c4 0 6 4 6 8s-2 7-6 8z"/></svg><span data-t="parts"></span></a><a href="#laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg><span data-t="lab"></span></a><a href="#condicoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v12H4zM14 6h6M14 12h6M14 18h6"/></svg><span data-t="conditions"></span></a><a href="#metodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/></svg><span data-t="method"></span></a>
   </nav>
+  <div class="prefs">
+    <label class="themes"><span data-t="theme"></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><select id="theme"><option value="auto" data-t="auto"></option><option value="light" data-t="light"></option><option value="dark" data-t="dark"></option></select></label>
+    <button id="lang"></button>
+  </div>
 </header>
 <p id="problem" role="alert" hidden></p>
 <noscript><p>Esta página precisa de JavaScript. / This page needs JavaScript.</p></noscript>
@@ -46,7 +47,8 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
   <div class="who"><p class="quiet" id="partover"></p><h1 id="parttitle" aria-live="polite"></h1><div id="partfacts"></div><div id="partwave" class="wave"></div><p class="quiet" id="partwavecap"></p><p id="partlab"><a data-t="tolabpart"></a></p><p id="partplace"><a data-t="toplace"></a></p></div>
   <div class="walk"></div>
   <p class="pickone"><label for="partlist" data-t="chooselist"></label> <select id="partlist" class="partlist"></select> <button class="pause"></button></p>
-  <p class="quiet"><span data-t="colors"></span> <span data-t="shapenote"></span></p>
+  <p class="quiet brief"><span data-t="brief"></span> <button data-t="understand" aria-expanded="false"></button></p>
+  <p class="quiet full"><span data-t="colors"></span> <span data-t="shapenote"></span></p>
 </section>
 
 <section id="laboratorio" hidden>
@@ -54,13 +56,14 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
   <div class="bench">
     <div class="controls"><p class="place"><label for="place" data-t="place"></label> <select id="place"></select></p><div id="mechanisms"></div>
       <details id="more"><summary data-t="more"></summary><div id="others"></div></details></div>
-    <figure class="now"><figcaption id="nowname"></figcaption><div class="brain" data-brain="now"><div class="map" hidden></div></div><div class="walk"></div><div id="tools"></div><p id="labpick"></p></figure>
+    <figure class="now"><figcaption id="nowname"></figcaption><div id="peek" class="seg" role="group"></div><div class="brain" data-brain="now"><div class="map" hidden></div></div><div class="walk"></div><div id="tools"></div><p id="labpick"></p></figure>
     <figure class="rest"><figcaption data-t="rest"></figcaption><div class="brain" data-brain="rest"></div></figure>
     <dl class="facts"><div><dt data-t="rhythm"></dt><dd id="rhythm"></dd><dd class="quiet" id="rhythm0"></dd></div>
       <div><dt data-t="strength"></dt><dd id="strength"></dd><dd class="quiet" id="strength0"></dd></div></dl>
     <div class="said"><p id="said" aria-live="polite"></p><p class="quiet" id="origin"></p></div>
   </div>
-  <p class="quiet"><button class="pause"></button> <span data-t="colors"></span></p>
+  <p class="quiet brief"><span data-t="brief"></span> <button data-t="understand" aria-expanded="false"></button></p>
+  <p class="quiet"><button class="pause"></button> <span class="full" data-t="colors"></span></p>
   <div class="region">
     <div><h2 id="regionname" tabindex="-1" aria-live="polite"></h2><div id="regioninfo"></div></div>
     <div><p id="wavecap" class="quiet"></p><div id="restwave" class="wave old"></div><div id="nowwave" class="wave"></div>

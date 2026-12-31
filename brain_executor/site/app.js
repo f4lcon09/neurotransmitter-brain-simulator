@@ -36,7 +36,10 @@ async function bring(k) {
   catch (e) { console.error(e); place = 0; problem("failed"); if (route === "laboratorio") showLab() }
 }
 function putAt(k) { place = k; if (D.more.includes(chosen)) chosen = null; if (part) select(0); history.replaceState(null, "", `#laboratorio${k ? "/mudar/" + k : ""}`); showLab(); bring(k) }
-const SHOWN = {cover: () => D.base, parts: () => D.base, now: () => shown(), rest: () => D.base, step: () => step === 4 && freed ? "gaba-lower" : D.base};
+// On a phone there is room for one brain in the lab: two buttons switch it between rest and the change.
+const phone = matchMedia("(max-width:860px)"); let before = false;
+function peek(text) { const box = $("peek"), s = t(); box.hidden = !text; box.setAttribute("aria-label", s.compare); box.replaceChildren(...(text ? [[s.rest, true], [text, false]].map(([x, old]) => choice(x, before === old, () => { before = old; peek(text); paint() })) : [])) }
+const SHOWN = {cover: () => D.base, parts: () => D.base, now: () => before && phone.matches ? D.base : shown(), rest: () => D.base, step: () => step === 4 && freed ? "gaba-lower" : D.base};
 const VIEWS = {cover: new View(), step: new View(), parts: new View(), lab: new View()}, viewOf = key => VIEWS[key] || VIEWS.lab; // the two brains of the lab turn together
 const pageView = () => VIEWS[{inicio: "cover", percurso: "step", partes: "parts"}[route] || "lab"];
 // The chosen part: scope says what a tap takes out, part is its number (0 = whole brain), apart = seen alone or lit in the whole brain.
@@ -204,7 +207,7 @@ function check(name) {
 }
 
 function showLab() {
-  const s = t(), name = chosen || D.base, x = D.scenarios[name], where = $("place"), base = D.scenarios[D.base], pick = n => { chosen = n; if (D.more.includes(n)) place = 0; showLab() }, local = spot() && !waiting() ? D.scenarios[spot()] : null;
+  const s = t(), name = chosen || D.base, x = D.scenarios[name], where = $("place"), base = D.scenarios[D.base], pick = n => { chosen = n; before = false; if (D.more.includes(n)) place = 0; showLab() }, local = spot() && !waiting() ? D.scenarios[spot()] : null;
   const focus = document.activeElement?.dataset?.pick;
   const button = (text, n) => { const b = choice(text, chosen === n, () => pick(n)); b.dataset.pick = n || "rest-" + text; return b };
   $("mechanisms").replaceChildren(...D.mechanisms.map(([k, low, high]) => {
@@ -212,7 +215,7 @@ function showLab() {
     const mid = choice(s.restlow, chosen !== low && chosen !== high, () => pick(null)); mid.dataset.pick = "rest-" + k; seg.append(button(s.low, low), mid, button(s.high, high)); row.append(title, seg); return row }));
   $("others").replaceChildren(...D.more.map(n => button(title(n), n))); if (D.more.includes(chosen)) $("more").open = true; if (focus) document.querySelector(`[data-pick="${focus}"]`)?.focus();
   if (where.dataset.lang !== lang) { where.dataset.lang = lang; where.replaceChildren(...[s.allbrain, ...NETS.map(n => s.nets[n])].map((text, i) => { const o = el("option", text); o.value = i; return o })) } where.value = place; const bench = document.querySelector(".bench"); bench.classList.toggle("single", !chosen); bench.querySelector(".rest").hidden = !chosen; // two equal brains side by side only confuse
-  if (place) return showPlace(local);
+  peek(chosen && !waiting() ? label(chosen) : ""); if (place) return showPlace(local);
   for (const [id, k] of [["rhythm", "rhythm"], ["strength", "strength"]]) $(id).previousElementSibling.textContent = s[k]; $("bandbox").hidden = false;
   $("nowname").textContent = chosen ? label(chosen) : s.rest; $("rhythm").textContent = hz(name); $("strength").textContent = mv(name); $("rhythm0").textContent = chosen ? fill(s.was, hz(D.base)) : ""; $("strength0").textContent = chosen ? fill(s.was, mv(D.base)) : "";
   const c = x.change, rhythm = {up: s.faster, down: s.slower}[c.peak_hz] || s.same, size = {up: s.larger, down: s.smaller}[c.sd_mv] || s.samesize;
@@ -269,7 +272,7 @@ function go(focus = true) {
   const [r, n, k] = location.hash.slice(1).split("/"); if (r === "conteudo") return; route = ROUTES.includes(r) ? r : "inicio"; if (route === "percurso") step = Math.min(5, Math.max(1, Math.floor(+n) || 1)); over = part = told = shots.length = 0; if (r === "percurso") scope = "region";
   place = 0; if (D && r === "laboratorio" && n === "mudar" && +k >= 1 && +k <= 7) { place = Math.floor(+k); if (D.more.includes(chosen)) chosen = null; bring(place) }
   if (D && (r === "partes" || r === "laboratorio") && COUNT[n] && +k >= 1 && +k <= COUNT[n]) { scope = n; part = Math.floor(+k) } apart = true; if (D) aim();
-  $("nav").classList.remove("open"); $("menu").setAttribute("aria-expanded", false); render(); if (focus) { scrollTo(0, 0); const h = document.querySelector("main>section:not([hidden]) h1"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}) } }
+  render(); if (focus) { scrollTo(0, 0); const h = document.querySelector("main>section:not([hidden]) h1"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}) } }
 }
 function theme(value) { root.dataset.theme = value === "auto" ? (system.matches ? "light" : "dark") : value; Object.values(VIEWS).forEach(v => { v.set = null; v.reset() }); if (D) { aim(); render(); wake() } }
 function toggle() { playing = !playing; run() }
@@ -279,7 +282,7 @@ $("lang").onclick = () => { lang = lang === "pt" ? "en" : "pt"; store.set("lang"
 all(".partlist").forEach(e => e.onchange = () => { const [sc, k] = e.value.split("/"); k ? select(+k, sc, true) : select(0) });
 addEventListener("keydown", e => { if (!D || (route !== "partes" && route !== "laboratorio") || e.target.closest?.("select,input")) return; if (e.key === "Escape" && part) select(0); else if ((e.key === "PageDown" || e.key === "PageUp") && (route === "partes" || part && document.activeElement?.tagName === "CANVAS")) { e.preventDefault(); step1(e.key === "PageDown" ? 1 : -1) } });
 $("place").onchange = e => putAt(+e.target.value);
-$("menu").onclick = () => $("menu").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
+all(".brief button").forEach(b => b.onclick = () => { const p = b.parentElement; b.setAttribute("aria-expanded", p.classList.toggle("open")) }); phone.onchange = () => { before = false; if (D && route === "laboratorio") showLab() };
 $("back").onclick = () => location.hash = `percurso/${step - 1}`; $("next").onclick = () => location.hash = step === 5 ? "laboratorio" : `percurso/${step + 1}`;
 all(".pause").forEach(b => b.onclick = toggle); addEventListener("hashchange", () => go()); document.addEventListener("visibilitychange", () => { if (!document.hidden) wake() });
 go(false);

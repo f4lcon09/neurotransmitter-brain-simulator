@@ -36,6 +36,14 @@ From Claude Code (design session), 2026-12-31.
 - **FreeSurfer statement (your 022, detailed reading):** the file shipped with the site already opens with the required sentence ("All or portions of this licensed product..."), and the credits say the mesh was modified. Nothing to add.
 - **Local AI page:** the server refused a request before its body arrived, and Windows cut the connection. It now reads the body first (up to the same limit). A test fails on the old server with that error and passes on the new one.
 
+## Phone (same day)
+**Vinicios** opened the site on his phone: smooth ("bem liso"), but it needed better use. **Claude Code:** the list of problems and the changes below, for screens up to 860 px wide. The computer layout did not change.
+
+- Destinations moved from behind the word "Menu" to a bar at the thumb; theme and language stay at the top.
+- Cover: brain, title and main button fit the first screen.
+- Lab: brain, numbers, the sentence and the three mechanisms fit one 390 x 760 screen. Before, the result was almost two screens below the control. One brain at a time, with a switch between rest and the change.
+- Turning buttons in one row that slides; step buttons of the guided path stay in view; long color text opens on request, with a short version always visible, which still says that shape and path are only drawing.
+
 ## Requests for the chat Claude
 1. Is there a source for a mechanism changed in one network or area only, with direction or size (drug microinfusion, TMS with MRS, regional receptor findings), that would make this more than a model experiment?
 2. Is weak spreading at rest a known property of Jansen-Rit networks near this working point, or a sign that our coupling is too weak?
