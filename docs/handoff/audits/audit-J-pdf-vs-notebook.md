@@ -9,6 +9,9 @@ Method: sub-agents ran pdftotext on the open-access PDFs and compared each claim
 - Deco 2018: Eq. 12 confirmed (g = 1 + sE x d5HT2A, E pool only; sE ~0.2; AAL-90; shuffled map p < 0.0016). "Inferred sign" caveat dropped.
 - Read-depth labels upgraded: Gao 2017 (preprint, LFP/ECoG not scalp EEG), Østergaard 2024, Monge-Asensio 2026, Adams 2020 (preprint).
 
+- Group 2 (applied): Ashok 2017 (D2/3 up only in psychotic mania; Chang/Anand are euthymic-state DAT); Hansen atlas cortex-only wording; McKeon preprint label; Dalla Porta uses Allen gene expression (not PET); Thomson 2024 limits and label.
+- Group 2 not applied: Hansen licence CC BY-NC-SA wording in guide 07 (paper copy on disk says CC BY 4.0; check data page); Card 2024 figures (45 y, 97.5%, 248 h) rest on published text via audit-B, the disk PDF is the preprint; replace Hansen, Card and other preprints by final versions when possible.
+
 ## Not yet applied (handoff/audit files, EN mirror, other groups)
 - audits/023-q2: Ahmadizadeh K=250, Gaglioti is Larter-Breakspear (not JR), Momi "their words" not found.
 - handoff/019: Vakalopoulos is a Hypothesis and Theory article.

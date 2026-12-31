@@ -148,3 +148,4 @@
 
 ## 2026-12-31 (chat Claude): audit J
 Compared PDFs vs notebook (groups 1 and 4 done; 2 and 3 pending). PT-BR notebook and guides 04/06 corrected; see docs/handoff/audits/audit-J-pdf-vs-notebook.md. EN mirror pending. Downloads: 68 PDFs on D:, rest need user browser.
+- 2026-12-31 (chat Claude): audit J group 2 applied to PT-BR notebook and guide 06; group 3 pending; EN mirror pending.
