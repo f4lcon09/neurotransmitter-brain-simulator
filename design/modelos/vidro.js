@@ -6,18 +6,21 @@ const GLASS_V = VERTEX.replace("uniform vec3 X", EXTRA + "uniform vec3 X").repla
 void main(){`).replace("sig=u.x;", "sig=u.x;hit=shot(k.x)*w.x+shot(k.y)*w.y+shot(k.z)*w.z;");
 const GLASS = `#version 300 es
 precision highp float;in vec3 v,q0;in float hit,sig,sky,edge,full;flat in float r,kind;uniform float mode,hush;out vec4 o;
-void main(){if(mode>1.5){o=vec4(r/255.,0.,0.,1.);return;}float z=abs(normalize(v).z),rim=pow(1.-z,2.6);vec3 ice=vec3(.50,.74,.90);if(mode<.5){o=vec4(ice*rim*.03,1.);return;}
-o=vec4(ice*(rim*.85+.03)*mix(.55,1.,smoothstep(0.,.5,sky))+vec3(1.,.56,.22)*hush*smoothstep(.45,1.,sig)*(rim*.3+.04)+vec3(.80,.93,1.)*hit*(rim*.75+.16),1.);}`;
+void main(){if(mode>1.5){o=vec4(r/255.,0.,0.,1.);return;}vec3 n=normalize(v),ice=vec3(.50,.74,.90);float z=abs(n.z),rim=pow(1.-z,2.6);if(mode<.5){o=vec4(ice*rim*.016,1.);return;}
+// The near surface is tinted glass: folds are dark and cover what is behind them, crowns are clear and catch a soft light. That keeps front and back apart.
+float cave=smoothstep(.04,.62,sky),l=max((dot(n,normalize(vec3(-.5,.65,.58)))+.15)/1.15,0.);
+vec3 c=ice*(rim*mix(.10,.62,cave)+(.025+.30*l*l*l)*cave)+vec3(1.,.56,.22)*hush*smoothstep(.45,1.,sig)*(rim*.3+.05)*cave+vec3(.80,.93,1.)*hit*(rim*.75+.18);
+o=vec4(c,mix(.88,.16,cave));}`;
 const FIBER_V = `#version 300 es
-precision highp float;in vec3 p,q;in vec4 a;in vec2 b;uniform highp sampler2D t;${EXTRA}uniform vec3 X,Y,E,C;uniform vec2 s,view;uniform float wide,fast;out float side,hot,white,calm;
+precision highp float;in vec3 p,q;in vec4 a;in vec2 b;uniform highp sampler2D t;${EXTRA}uniform vec3 X,Y,E,C;uniform vec2 s,view;uniform float wide,fast;out float side,hot,white,calm,fog;
 vec4 at(vec3 m){m-=C;return vec4(dot(m,X)*s.x,dot(m,Y)*s.y,-dot(m,E)*.3,1.);}
 void main(){vec4 A=at(p),B=at(q);vec2 d=(B.xy-A.xy)*view;d=length(d)>1e-6?normalize(d):vec2(1.,0.);int R=int(a.z);float k=min(a.y*fast,${LATE - 1}.),i=min(floor(k),${LATE - 2}.);bool main1=b.y<2.;
 hot=main1?smoothstep(.35,.95,mix(texelFetch(t,ivec2(R,int(i)+1),0).x,texelFetch(t,ivec2(R,int(i)+2),0).x,k-i)):0.;
 vec4 x=texelFetch(f,ivec2(R,0),0)*${RUN}-a.y,g=texelFetch(f,ivec2(R,2),0),w=mix(exp(-x*x*900.),exp(-max(x,0.)*5.5),step(0.,x))*g;white=max(max(w.x,w.y),max(w.z,w.w));
 float mine=over>.5&&(abs(a.z-over)<.5||(main1&&abs(b.x-over)<.5))?1.:0.;calm=(main1?.5:0.)+mine*1.1;side=a.x;float on=max(calm,max(hot,white));
-gl_Position=A+vec4(vec2(-d.y,d.x)*a.x*(on<.02?0.:wide*(1.+1.5*hot+2.4*white+.5*mine))/view*2.,0.,0.);hot*=mix(.4,1.,a.w);}`;
+gl_Position=A+vec4(vec2(-d.y,d.x)*a.x*(on<.02?0.:wide*(1.+1.5*hot+2.4*white+.5*mine))/view*2.,0.,0.);hot*=mix(.4,1.,a.w);fog=mix(.12,1.,smoothstep(.20,-.14,A.z));}`;
 const FIBER = `#version 300 es
-precision highp float;in float side,hot,white,calm;uniform float hush;out vec4 o;void main(){float e=exp(-side*side*3.2);o=vec4((vec3(.16,.30,.40)*calm*(1.-hot)+vec3(1.,.54,.20)*hot*.95*hush+vec3(.86,.96,1.)*white*1.2)*e,1.);}`;
+precision highp float;in float side,hot,white,calm,fog;uniform float hush;out vec4 o;void main(){float e=exp(-side*side*3.2);o=vec4(((vec3(.16,.30,.40)*calm*(1.-hot)+vec3(1.,.54,.20)*hot*1.45*hush)*fog+vec3(.86,.96,1.)*white*1.3*mix(.4,1.,fog))*e,1.);}`;
 const PICK_NONE = {pick() {}, hover() {}, wake() {}};
 
 let D, movie, time = 0, last = 0, clock = 0, over = 0, hush = 1; // hush: the orange steps back while a click travels
@@ -50,7 +53,7 @@ class Glass extends Brain {
     gl.bindTexture(gl.TEXTURE_2D, this.colors); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, SLOTS, LATE + 1, 0, gl.RGBA, gl.FLOAT, px); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.fired); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, SLOTS, 3, 0, gl.RGBA, gl.FLOAT, hits); gl.activeTexture(gl.TEXTURE0);
     gl.viewport(0, 0, w, h); gl.depthMask(true); gl.disable(gl.BLEND); gl.clearColor(.0235, .043, .063, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); const s = this.scale(w, h) / dpr;
     gl.colorMask(false, false, false, false); this.use(this.glassy, w, h); this.whole(this.skin); gl.colorMask(true, true, true, true); gl.depthMask(false); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_COLOR); gl.disable(gl.DEPTH_TEST); gl.uniform1f(this.at.mode, 0); this.whole(this.skin);
-    this.use(this.fiber, w, h); gl.uniform2f(this.at.view, w, h); gl.uniform1f(this.at.wide, Math.max(1.1, s / 190) * dpr); gl.uniform1f(this.at.fast, (LATE - 1) / REACH / 6); gl.bindVertexArray(this.fan); gl.drawArrays(gl.TRIANGLES, 0, this.fanCount); gl.enable(gl.DEPTH_TEST); this.use(this.glassy, w, h); gl.uniform1f(this.at.mode, 1); this.whole(this.skin);
+    this.use(this.fiber, w, h); gl.uniform2f(this.at.view, w, h); gl.uniform1f(this.at.wide, Math.max(1.1, s / 190) * dpr); gl.uniform1f(this.at.fast, (LATE - 1) / REACH / 6); gl.bindVertexArray(this.fan); gl.drawArrays(gl.TRIANGLES, 0, this.fanCount); gl.enable(gl.DEPTH_TEST); this.use(this.glassy, w, h); gl.uniform1f(this.at.mode, 1); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.whole(this.skin);
   }
 }
 let brain; const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true;

@@ -18,3 +18,7 @@ Vinicios gostou do vidro e do movimento dos fios, e pediu "algo mais rapido e in
 - **Mouse:** a região apontada acende com as 5 ligações mais fortes dela; arrastar gira, a roda aproxima.
 - **Clique:** um impulso branco se espalha pelas ligações mais fortes, até 4 passos, perdendo força. Até 4 cliques ao mesmo tempo.
 - **Laranja é simulação; branco não é.** O clique só percorre o mapa medido (Hansen 2022). O mapa não diz o sentido das ligações. Velocidade, perda de força e número de passos são escolhas de desenho.
+
+### Contraste do vidro
+
+Vinicios receou que, em alguns ângulos, a transparência fizesse "virar tudo uma coisa só", e sugeriu melhorar os contrastes em vez de tirar a translucidez. Comparado antes e depois em seis ângulos, no mesmo instante do sinal: sulcos escuros que cobrem o que está atrás, luz suave no alto das dobras, contornos mais fracos e fios do fundo mais apagados que os da frente.
