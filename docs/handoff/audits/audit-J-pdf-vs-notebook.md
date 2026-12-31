@@ -1,0 +1,22 @@
+# Audit J: PDFs on disk vs notebook claims (2026-12-31, chat Claude)
+Method: sub-agents ran pdftotext on the open-access PDFs and compared each claim in the notebooks/guides. Many PDFs are preprints or accepted manuscripts, not the final journal text.
+
+## Corrected in PT-BR notebook/guides
+- Chmiel 2025: "hiperexcitação" -> "hiperarousal" (24 studies, 1998-2023). Giannoulis typo "pré-cúnus" fixed.
+- Porges 2021: voxel frontal when available (mixed regions); only 3 of 8 datasets include older adults.
+- Williams 2023: peak 12.8 Hz -> 12.9 Hz at prior means.
+- Siebenhühner 2024: positive in delta/theta/gamma, negative only in high alpha and beta; negative group 5-HT1b, MOR, H3, CB1, a4b2.
+- Deco 2018: Eq. 12 confirmed (g = 1 + sE x d5HT2A, E pool only; sE ~0.2; AAL-90; shuffled map p < 0.0016). "Inferred sign" caveat dropped.
+- Read-depth labels upgraded: Gao 2017 (preprint, LFP/ECoG not scalp EEG), Østergaard 2024, Monge-Asensio 2026, Adams 2020 (preprint).
+
+- Group 2 (applied): Ashok 2017 (D2/3 up only in psychotic mania; Chang/Anand are euthymic-state DAT); Hansen atlas cortex-only wording; McKeon preprint label; Dalla Porta uses Allen gene expression (not PET); Thomson 2024 limits and label.
+- Group 2 not applied: Hansen licence CC BY-NC-SA wording in guide 07 (paper copy on disk says CC BY 4.0; check data page); Card 2024 figures (45 y, 97.5%, 248 h) rest on published text via audit-B, the disk PDF is the preprint; replace Hansen, Card and other preprints by final versions when possible.
+
+- Group 3 (applied): Lehue N=15 analysed (preprint Feb 2025); Coronel-Oliveros 2021 numbers now read; Coronel-Oliveros 2026 sleep-fit connectome (young, 90x90, 31 M), ReDLat 45 provide SC and EEG, code on GitHub/Zenodo declared; Siebenhuhner 2025 label; Flesher arrays (88 and 32 channels EACH).
+- Group 3 not applied (handoff files and EN): Merkin 'mid-life slowing' is background from Michels 2013/Scally 2018; Garwood premotor numbers (preprint); 004-result rho range; Abeysuriya synchrony 2-3x data; Salvatore is mouse data; Dalla Porta 2025 is not fitted to data.
+
+## Not yet applied (handoff/audit files, EN mirror, other groups)
+- audits/023-q2: Ahmadizadeh K=250, Gaglioti is Larter-Breakspear (not JR), Momi "their words" not found.
+- handoff/019: Vakalopoulos is a Hypothesis and Theory article.
+- Coronel-Oliveros nicotine: disk PDF is the April 2022 preprint (map helped in task); the "no improvement" claim (v4) is unverified here.
+- Groups 2 and 3 still pending; EN notebook mirror pending.
