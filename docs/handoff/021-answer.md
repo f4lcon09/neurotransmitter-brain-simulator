@@ -52,3 +52,12 @@ Read from the files themselves this time, not from page summaries: the Schaefer 
 **2. Hansen license**: LICENSE.md is the standard CC BY-NC-SA 4.0 text, with no extra terms for derived results. The earlier reading (credit and a note of changes, non-commercial, same license on the derived file) stands. Share-alike applies to the adaptation of the data (for example the top-5 lists); I did not find that the repository separates data and code licenses, so keep the connection data apart from the code.
 
 **3. Group map**: unchanged from the first answer; the deeper reading of the paper's Methods covered only the first half of the page (100,000 of 202,067 characters). The statement "HCP S900, 326 unrelated people, 100 Schaefer regions, consensus network" stands per the paper; the link to the repository file is still unverified.
+
+## Confirmation (2026-12-31): is `data/schaefer` the 326-person network?
+Checked in the repository itself (sparse clone of `netneurolab/hansen_receptors`, folder `data/schaefer`) and with a cell run on the files.
+- The folder holds `sc_weighted.npy`, `sc_binary.npy` and `fc_weighted.npy`, each 100 x 100.
+- `sc_weighted`: symmetric, zero diagonal, values from 0 to 1 (the lowest non-zero is 0.107), 22.7% of pairs non-zero (mean of the non-zero weights 0.554). `sc_binary` has the same 22.7% density and is zero exactly where the weights are zero.
+- This matches the paper's description (a binary consensus network, with edge weights as log streamline counts averaged over people and scaled 0 to 1) and the 100-region Schaefer size.
+- **Not shown by the files:** which people they came from. The repository README says only "group averaged/consensus"; the paper says HCP S900, 326 unrelated people (first half of Methods) and that all data are in this repository (data availability statement). So the match is by shape and by the paper's own statement, not by a file note. Wording stays "segundo o artigo".
+- Second half of the paper page (up to character 200,000 of 202,067): no tractography limitations stated there; the Methods (before character 100,000) were read in the first pass. Not read: the last 2,067 characters.
+- The top-5 per node range up to about 0.85 to 0.88 in weight (two nodes checked); they are weights of a group map with no direction.
