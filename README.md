@@ -3,7 +3,7 @@
 **Português:** base de pesquisa (Fase 1) de um simulador e analisador cerebral de neurotransmissores. Reúne um caderno de pesquisa e sete guias didáticos, com a fonte e o nível de leitura de cada achado.
 **English:** research base (Phase 1) for a brain neurotransmitter simulator and analyzer. It holds a research notebook and seven teaching guides (Guide 6 is Portuguese only), with the source and reading depth of each finding.
 
-> Status: simulation engine v0 built (see [brain_executor](brain_executor/README.md)); the HTML demo is not built yet. This material is educational and is **not medical advice**; it does not diagnose or describe any individual person.
+> Status: simulation engine v0 built (see [brain_executor](brain_executor/README.md)); the HTML demo is built but not published. This material is educational and is **not medical advice**; it does not diagnose or describe any individual person.
 
 ## Contents
 

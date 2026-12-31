@@ -2,6 +2,7 @@
 
 The files are downloaded by `fetch` and never stored in this repository. Labels: CBIG, MIT.
 Mesh: made by FreeSurfer and shipped by nilearn, which lists its license as unknown.
+It is a FreeSurfer template, so the FreeSurfer license probably applies (docs/handoff/022-answer.md).
 It is an average template for display, not a person's brain, and distances must not be
 measured on it.
 """

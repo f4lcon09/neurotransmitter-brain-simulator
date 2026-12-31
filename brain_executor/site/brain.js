@@ -91,12 +91,12 @@ function closeUp(region) {
 }
 
 const VERTEX = `#version 300 es
-precision highp float;in vec4 p,id;in vec3 n,rs,ws;uniform highp sampler2D t,f;uniform vec3 X,Y,E,C;uniform vec2 s;uniform float open,mid,over,sel,lit;
-out vec3 v,q0;out float hit,sig,sky,edge,full;flat out float r,kind;
-float shot(int k){vec4 a=texelFetch(f,ivec2(k,0),0),h=step(0.,a)*exp(-max(a,0.)*3.2)*texelFetch(f,ivec2(k,1),0);float i=float(k);return max(max(h.x,h.y),max(h.z,h.w))+(over>.5&&abs(i-over)<.5?.5:0.)+(sel>.5&&abs(i-sel)<.5?.5:0.);}
+precision highp float;in vec4 p,id;in vec3 n,rs,ws;uniform highp sampler2D t,f;uniform vec3 X,Y,E,C;uniform vec2 s;uniform float open,mid,lit;
+out vec3 v,q0;out float hit,sig,sky,edge,full;flat out float r,kind,mine;
+float shot(int k){vec4 a=texelFetch(f,ivec2(k,0),0),h=step(0.,a)*exp(-max(a,0.)*3.2)*texelFetch(f,ivec2(k,1),0);return max(max(h.x,h.y),max(h.z,h.w));}
 vec2 late(int k,vec3 q){vec4 a=texelFetch(t,ivec2(k,0),0);float d=min(distance(q,a.xyz)*${((LATE - 1) / REACH / PACE).toFixed(3)},${LATE - 1}.),i=min(floor(d),${LATE - 2}.);return vec2(mix(texelFetch(t,ivec2(k,int(i)+1),0).x,texelFetch(t,ivec2(k,int(i)+2),0).x,d-i),a.w);}
 void main(){float h=p.w>0.?1.:-1.,a=h*open*1.5708,c=cos(a),d=sin(a);mat2 R=mat2(c,d,-d,c);vec3 q=p.xyz/32767.,m=n;q0=q;q.x-=h*mid;q.xy=R*q.xy;m.xy=R*m.xy;q.x+=h*mix(mid,1.04,open);
-r=id.x;edge=id.y/255.;kind=id.z;sky=id.w/127.5;vec3 w=ws/(ws.x+ws.y+ws.z+1e-5);ivec3 k=ivec3(rs);
+r=id.x;mine=texelFetch(t,ivec2(int(r),1),0).y;edge=id.y/255.;kind=id.z;sky=id.w/127.5;vec3 w=ws/(ws.x+ws.y+ws.z+1e-5);ivec3 k=ivec3(rs);
 vec2 u=late(k.x,q0)*w.x+late(k.y,q0)*w.y+late(k.z,q0)*w.z;sig=u.x;full=u.y;hit=shot(k.x)*w.x+shot(k.y)*w.y+shot(k.z)*w.z+lit*full*.2;
 v=vec3(dot(m,X),dot(m,Y),dot(m,E));q-=C;gl_Position=vec4(dot(q,X)*s.x,dot(q,Y)*s.y,-dot(q,E)*.3,1.);}`;
 const FRAGMENT = `#version 300 es
@@ -123,23 +123,25 @@ if(kind<.5&&((over>.5&&abs(r-over)<.5)||(sel>.5&&abs(r-sel)<.5)))c=mix(c,mark,1.
 o=vec4(c,1.);}`;
 // Glass. Folds are dark and cover what is behind them, crowns are clear and catch a soft light: that keeps front and back apart.
 const GLASS = `#version 300 es
-precision highp float;in vec3 v,q0;in float hit,sig,sky,edge,full;flat in float r,kind;uniform float ink,px,back,hush,lit,dense;uniform vec3 hue;out vec4 o;
-void main(){vec3 n=normalize(v),ice=vec3(.50,.74,.90),dark=vec3(.08,.137,.23),c;float z=abs(n.z),rim=pow(1.-z,2.6),cave=smoothstep(.04,.62,sky),l=max((dot(n,normalize(vec3(-.5,.65,.58)))+.15)/1.15,0.),hot=smoothstep(.45,1.,sig)*hush*full,dim=mix(1.,mix(.40,1.,full),lit),A;
+precision highp float;in vec3 v,q0;in float hit,sig,sky,edge,full;flat in float r,kind,mine;uniform float ink,px,back,hush,lit,dense,focus;uniform vec3 hue;out vec4 o;
+void main(){vec3 n=normalize(v),ice=vec3(.50,.74,.90),dark=vec3(.08,.137,.23),c;float z=abs(n.z),rim=pow(1.-z,2.6),cave=smoothstep(.04,.62,sky),l=max((dot(n,normalize(vec3(-.5,.65,.58)))+.15)/1.15,0.),hot=smoothstep(.45,1.,sig)*hush*full,dim=mix(1.,mix(.40,1.,full),lit),A,rim2=mine*(1.-smoothstep(1.3,2.6,edge/max(fwidth(edge),1e-5)/px)),fade=focus*(1.-mine);
 if(back>1.5){o=vec4(.0235,.043,.063,1.);return;}
 if(back>.5){A=rim*(ink>.5?.05:.016);o=vec4((ink>.5?dark:ice)*A,A);return;}
-if(ink<.5){c=(ice*(rim*mix(.10,.62,cave)+(.025+.30*l*l*l)*cave)+hue*hot*(rim*.3+.05)*cave)*dim+vec3(.80,.93,1.)*hit*(rim*.75+.18);o=vec4(c,mix(.88,.16,cave));return;}
+if(ink<.5){c=(ice*(rim*mix(.10,.62,cave)+(.025+.30*l*l*l)*cave)+hue*hot*(rim*.3+.05)*cave)*dim+vec3(.80,.93,1.)*hit*(rim*.75+.18);A=mix(.88,.16,cave);
+// The region under the pointer, or chosen: clear, bright and outlined, while the rest steps back.
+c=c*(1.-.5*fade)+vec3(.55,.82,1.)*mine*(.17+.42*l*l+.6*rim)*mix(.35,1.,cave);A=mix(A,A*.6,mine);c=mix(c,vec3(.90,.97,1.),rim2*.95);o=vec4(c,max(A,rim2*.95));return;}
 float tone=clamp((.55-l)*1.2,0.,1.)+(1.-cave)*.5,y=(q0.y*88.+q0.z*18.)*dense,f=abs(fract(y)-.5)/fwidth(y)/px,line=(1.-smoothstep(tone*1.3-.4,tone*1.3+.4,f))*smoothstep(.06,.3,tone)*.42;
-c=mix(vec3(.955,.935,.89)*(.80+.24*l),hue,hot*.25);c=mix(c,vec3(.30,.44,.66),min(hit,1.)*.42);c=mix(c,dark,max((1.-cave)*.62,max(line,smoothstep(.62,.95,1.-z)*.8)));
-A=mix(.88,.34,cave);A=max(A,max(line,rim));c=mix(vec3(.86,.89,.92),c,dim);o=vec4(c*A,A);}`;
+c=mix(vec3(.955,.935,.89)*(.80+.24*l),hue,hot*.25);c=mix(c,vec3(.30,.44,.66),min(hit,1.)*.42);c=mix(c,vec3(.33,.53,.82),mine*.6);c=mix(c,dark,max((1.-cave)*.62,max(line,smoothstep(.62,.95,1.-z)*.8)));
+A=mix(.88,mix(.34,.62,mine),cave);A=max(A,max(line,rim));c=mix(vec3(.89,.87,.82),c,dim*(1.-.55*fade));c=mix(c,dark,rim2);o=vec4(c*A,max(A,rim2))+vec4(c*max(rim2-A,0.),0.);}`;
 const FIBER = [`#version 300 es
-precision highp float;in vec3 p,q;in vec4 a;in vec2 b;uniform highp sampler2D t,f;uniform vec3 X,Y,E,C;uniform vec2 s,view;uniform float open,mid,over,sel,lit,wide;out float side,hot,white,calm,fog;
+precision highp float;in vec3 p,q;in vec4 a;in vec2 b;uniform highp sampler2D t,f;uniform vec3 X,Y,E,C;uniform vec2 s,view;uniform float open,mid,one,lit,wide,focus;out float side,hot,white,calm,fog;
 vec4 at(vec3 q,float h){float a=h*open*1.5708,c=cos(a),d=sin(a);q.x-=h*mid;q.xy=mat2(c,d,-d,c)*q.xy;q.x+=h*mix(mid,1.04,open);q-=C;return vec4(dot(q,X)*s.x,dot(q,Y)*s.y,-dot(q,E)*.3,1.);}
 void main(){int R=int(a.z);vec4 S=texelFetch(t,ivec2(R,0),0),T=texelFetch(t,ivec2(int(b.x),0),0);float h=S.x<0.?-1.:1.;vec4 A=at(p,h),B=at(q,h);vec2 d=(B.xy-A.xy)*view;d=length(d)>1e-6?normalize(d):vec2(1.,0.);
-float k=min(a.y*${((LATE - 1) / REACH / 6).toFixed(3)},${LATE - 1}.),i=min(floor(k),${LATE - 2}.),first=b.y<2.?1.:0.,own=sel>.5&&abs(a.z-sel)<.5?1.:0.,there=lit<.5?1.:sel>.5?own:S.w*T.w,show=max(first,own)*mix(.10,1.,there);
+float k=min(a.y*${((LATE - 1) / REACH / 6).toFixed(3)},${LATE - 1}.),i=min(floor(k),${LATE - 2}.),first=b.y<2.?1.:0.,from=texelFetch(t,ivec2(R,1),0).y,to=texelFetch(t,ivec2(int(b.x),1),0).y,own=one*from,there=lit<.5?1.:max(own,S.w*T.w),show=max(first,own)*mix(.10,1.,there);
 hot=show*smoothstep(.35,.95,mix(texelFetch(t,ivec2(R,int(i)+1),0).x,texelFetch(t,ivec2(R,int(i)+2),0).x,k-i));
 vec4 x=texelFetch(f,ivec2(R,0),0)*${RUN}-a.y,w=mix(exp(-x*x*900.),exp(-max(x,0.)*5.5),step(0.,x))*texelFetch(f,ivec2(R,2),0);white=max(max(w.x,w.y),max(w.z,w.w));
-float mine=over>.5&&(abs(a.z-over)<.5||(first>.5&&abs(b.x-over)<.5))?1.:0.;calm=show*.5+max(mine,own)*1.1;if(S.x*T.x<0.){float gone=1.-smoothstep(0.,.3,open);hot*=gone;white*=gone;calm*=gone;} // a line between the halves makes no sense once they are apart
-float on=max(calm,max(hot,white));side=a.x;gl_Position=A+vec4(vec2(-d.y,d.x)*a.x*(on<.02?0.:wide*(1.+1.5*hot+2.4*white+.5*max(mine,own)))/view*2.,0.,0.);hot*=mix(.4,1.,a.w);fog=mix(.12,1.,smoothstep(.20,-.14,A.z));}`, `#version 300 es
+float mine=max(own,first*(one>.5?to:from*to));hot*=1.-.7*focus*(1.-mine);calm=show*.5*(1.-.7*focus*(1.-mine))+max(mine,own)*1.7;if(S.x*T.x<0.){float gone=1.-smoothstep(0.,.3,open);hot*=gone;white*=gone;calm*=gone;} // a line between the halves makes no sense once they are apart
+float on=max(calm,max(hot,white));side=a.x;gl_Position=A+vec4(vec2(-d.y,d.x)*a.x*(on<.02?0.:wide*(1.+1.5*hot+2.4*white+1.1*max(mine,own)))/view*2.,0.,0.);hot*=mix(.4,1.,a.w);fog=mix(.12,1.,smoothstep(.20,-.14,A.z));}`, `#version 300 es
 precision highp float;in float side,hot,white,calm,fog;uniform float ink,hush;uniform vec3 hue;out vec4 o;
 void main(){float e=exp(-side*side*3.2),h=hot*hush;if(ink<.5){vec3 c=min(((vec3(.16,.30,.40)*calm*(1.-hot)+hue*h*1.45)*fog+vec3(.86,.96,1.)*white*1.3*mix(.4,1.,fog))*e,1.);o=vec4(c,max(c.r,max(c.g,c.b)));return;}
 float w=clamp(white*1.6,0.,1.),A=clamp(max(max(calm*.7,h*2.)*fog,w*mix(.5,1.,fog))*e,0.,1.);o=vec4(mix(mix(vec3(.22,.38,.60),hue,clamp(h*2.,0.,1.)),vec3(.04,.09,.30),w)*A,A);}`];
@@ -237,7 +239,7 @@ class Brain {
     this.values = values; const gl = this.gl, c = this.canvas; if (!gl || !values || !c.clientWidth) return; const {sel, over, full, shots, clock} = this.state, v = this.view, set = v.set, light = this.theme === "light";
     const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr); if (c.width !== w || c.height !== h) { c.width = w; c.height = h } c.style.touchAction = set ? "none" : "";
     const px = new Float32Array(SLOTS * (LATE + 1) * 4);
-    for (let r = 0; r < SLOTS; r++) { const real = r > LEFT_WALL && r < RIGHT_WALL; if (real) px.set(MESH.spots[r-1], r * 4); px[r*4+3] = !full || full.has(r) ? 1 : 0; if (real) for (let k = 0; k < LATE; k++) px[(SLOTS * (k + 1) + r) * 4] = Math.max(-1, Math.min(1, values[k * 100 + r - 1])) }
+    for (let r = 0; r < SLOTS; r++) { const real = r > LEFT_WALL && r < RIGHT_WALL; if (real) px.set(MESH.spots[r-1], r * 4); px[r*4+3] = !full || full.has(r) ? 1 : 0; px[(SLOTS + r) * 4 + 1] = this.state.marked?.has(r) ? 1 : this.state.soft?.has(r) ? .4 : 0; if (real) for (let k = 0; k < LATE; k++) px[(SLOTS * (k + 1) + r) * 4] = Math.max(-1, Math.min(1, values[k * 100 + r - 1])) }
     const mark = light ? [.08, .137, .23] : [1, .92, .8]; gl.bindTexture(gl.TEXTURE_2D, this.colors); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, SLOTS, LATE + 1, 0, gl.RGBA, gl.FLOAT, px); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     const s = this.scale(w, h) / dpr, dense = 2 ** Math.round(Math.log2(Math.max(.25, s / 330))); if (!set) { this.light(shots, clock); this.glassy(w, h, s, dpr, dense); return }
     this.setup(w, h); const at = this.at; gl.uniform1f(at.ink, light ? 1 : 0); gl.uniform1f(at.px, dpr); gl.uniform1f(at.sel, set ? 0 : sel); gl.uniform1f(at.over, set ? 0 : over); gl.uniform3fv(at.mark, mark); gl.uniform3fv(at.hue, HOT[this.theme]); gl.uniform3fv(at.spot, light ? [.72, .2, .11] : [1, .7, .43]); gl.uniform1f(at.lift, set ? 1 - v.rest : 0); gl.uniform1f(at.dense, dense); gl.uniform1f(at.fade, 1);
@@ -262,7 +264,7 @@ class Brain {
   }
   // Back outlines, light inside, near surface: painted one over the other.
   glassy(w, h, s, dpr, dense) {
-    const gl = this.gl, {sel, over, full} = this.state, ready = p => { this.setup(w, h, p); const at = this.at; gl.uniform1f(at.ink, this.theme === "light" ? 1 : 0); gl.uniform1f(at.sel, sel); gl.uniform1f(at.over, over); gl.uniform1f(at.lit, full ? 1 : 0); gl.uniform1f(at.hush, this.hush); gl.uniform3fv(at.hue, HOT[this.theme]); return at };
+    const gl = this.gl, {full, marked = new Set()} = this.state, {focus = 0} = this.state, ready = p => { this.setup(w, h, p); const at = this.at; gl.uniform1f(at.ink, this.theme === "light" ? 1 : 0); gl.uniform1f(at.one, marked.size === 1 ? 1 : 0); gl.uniform1f(at.focus, focus); gl.uniform1f(at.lit, full ? 1 : 0); gl.uniform1f(at.hush, this.hush); gl.uniform3fv(at.hue, HOT[this.theme]); return at };
     let at = ready(this.clear); gl.uniform1f(at.px, dpr); gl.uniform1f(at.dense, dense); gl.uniform1f(at.back, 2); if (this.theme === "light") gl.colorMask(false, false, false, false); this.whole(this.skin); gl.colorMask(true, true, true, true); gl.uniform1f(at.back, 1); // in the dark theme the inside starts dark, or the glow of the page washes it out
     gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.whole(this.skin);
     at = ready(this.fiber); gl.uniform2f(at.view, w, h); gl.uniform1f(at.wide, Math.max(1.1, s / 190) * dpr); gl.bindVertexArray(this.fan); gl.drawArrays(gl.TRIANGLES, 0, fibers().data.length / 12);

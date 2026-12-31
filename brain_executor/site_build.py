@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import atlas, cortex, eeg_check, surface
+from . import atlas, cortex, eeg_check, local, surface
 from .params import load_scenario
 
 SOURCE = Path(__file__).parent / "site"
@@ -84,12 +84,37 @@ def site_data(folder):
             "smallest": SMALLEST, "scenarios": {n: entry(n) for n in dict.fromkeys([*shown, *listed])}}
 
 
+def local_data(folder):
+    """(summary for the page, {network number: its results}): one mechanism changed in one network."""
+    path = folder / local.FILE
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing; run: python -m brain_executor local")
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    if saved["values"] != {n: str(load_scenario(n).values()) for n in saved["values"]}:
+        raise ValueError(f"{path} is old; run: python -m brain_executor local")
+    rest, files = {m: np.array(v) for m, v in saved["rest"].items()}, {}
+    for number, net in enumerate(local.NETS, 1):
+        files[number] = {}
+        for name, nets in saved["runs"].items():
+            r, inside = nets[net], np.isin(np.arange(100), nets[net]["inside"])
+            hit = (np.array(r["moved"]["peak_hz"]) != 0) | (np.array(r["moved"]["sd_mv"]) != 0)
+            now = {m: np.array(r[m]) for m in local.MEASURES}
+            side = lambda where: {m: [round(float(rest[m][where].mean()), 3), round(float(now[m][where].mean()), 3)] for m in local.MEASURES}
+            files[number][name] = {"inside": side(inside), "outside": side(~inside), "reached": (np.flatnonzero(hit & ~inside) + 1).tolist(), "kept": int((~hit & inside).sum()),
+                                   "region_hz": now["peak_hz"].round(1).tolist(), "region_mv": now["sd_mv"].round(1).tolist(), "top_mv": r["top_mv"], "movie": r["movie"]}
+    chance = [max(pair) for pair in zip(*saved["control"].values())]
+    return {"seeds": saved["seeds"], "seconds": saved["seconds"], "chance": max(chance)}, files
+
+
 def build(folder):
     """Writes the pages to folder/site and returns that path."""
-    data = json.dumps(site_data(folder), ensure_ascii=False)
+    summary, files = local_data(folder)
+    data = json.dumps(site_data(folder) | {"local": summary}, ensure_ascii=False)
     out = folder / "site"
     shutil.copytree(SOURCE, out, dirs_exist_ok=True)
     (out / "data.json").write_text(data, encoding="utf-8")
+    for number, results in files.items():
+        (out / f"local-{number}.json").write_text(json.dumps(results), encoding="utf-8")
     (out / "brain.bin").unlink(missing_ok=True)  # name used until docs/handoff/022
     (out / "brain.bin.gz").write_bytes(cortex.brain_bytes())
     shutil.copy(cortex.DATA_DIR / cortex.LICENSE, out / cortex.LICENSE)  # must travel with the shape
