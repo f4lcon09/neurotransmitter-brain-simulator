@@ -31,6 +31,6 @@ Licences below come from each page's own text. I opened two chapters in the brow
 
 ## Decision (user, 31/12 09:48)
 Stay with OpenStax for now; Vinicios will talk to Hutchins and other researchers later. No new guide 0.
-- OpenStax Anatomy and Physiology 2e: its preface says CC BY 4.0 (remix and build upon allowed with attribution to OpenStax); its references page asks for the line "Access for free at <book page URL>" on every digital page view when redistributing, says "Textbook content produced by OpenStax", and says the OpenStax name and logo are not under the CC licence. Third-party material can differ ("except where otherwise noted").
+- CORRECTION (31/12, chat Claude): I wrote that OpenStax Anatomy and Physiology 2e is CC BY 4.0, from web-search snippets. The live preface page (openstax.org/books/anatomy-and-physiology-2e/pages/preface, read in the browser) says CC BY-NC-SA 4.0: non-commercial use, attribution to OpenStax, derivatives under the same licence. Claude Code was right (see 033). The 'CC BY 4.0' lines above are wrong.
 - Not checked: the licence of the other OpenStax books that guides 1-3 cite (Psychology, Biology). Check each book's own preface before reuse.
 - Note for the Code side: CC BY allows our own-words guides; keep the attribution line in the guides' source lists.
