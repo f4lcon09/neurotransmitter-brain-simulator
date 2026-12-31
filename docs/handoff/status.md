@@ -79,3 +79,5 @@
 - 2026-12-31 00:50 (Claude Code, design session): the page now matches the glass brain, as chosen by Vinicios: colors of the brain in the dark theme, scientific engraving in the light one. Not merged, not published, not tested on a real phone. Details: fifth round in `022-single-parts-and-real-folds.md`.
 
 - 2026-12-31 (chat Claude): answered 021 (region names, Hansen license, group map: HCP S900, 326 people, diffusion MRI, per the paper) and 022 (fsaverage license). Open for Code: check the regions with plain `Med` and `Post`; "Limbic" wording; name Hansen 2022 in the credits for connections. See `021-answer.md`, `022-answer.md`. Code untouched.
+
+- 2026-12-31 (chat Claude): detailed rereading for 021 and 022. Region names resolved from the real Schaefer label list and centroid table (Med = medial salience-network parcels; Post = posterior dorsal-attention parcels; Cing = mid/posterior cingulate; Limbic = only OFC and temporal pole). Hansen LICENSE.md is plain CC BY-NC-SA 4.0. FreeSurfer Part B conditions listed (keep Part B with copies, mark changes, required General Hospital Corporation statement, no endorsement use). Code untouched.
