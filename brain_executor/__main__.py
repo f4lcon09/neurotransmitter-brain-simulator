@@ -36,6 +36,7 @@ def main():
     d = sub.add_parser("site", help="monta a demo pública em output/site / builds the public demo")
     d.add_argument("--out", type=Path, default=Path("output"))
     e = sub.add_parser("lemon", help="mede o EEG aberto de 40 pessoas (2,2 GB) / measures the open EEG of 40 people")
+    e.add_argument("--ages", type=Path, metavar="CSV", help="lista de participantes: compara jovens e idosos já baixados / participant list: compares young and older people already downloaded")
     e.add_argument("--data", type=Path, required=True, help="pasta dos EEGs, fora do repositório / EEG folder, outside the repository")
     e.add_argument("--out", type=Path, default=Path("output"))
     q = sub.add_parser("ask", help="pergunta à IA (Groq) / asks the AI (Groq)")
@@ -60,6 +61,10 @@ def main():
         return
     if args.command == "lemon":
         from . import lemon
+        if args.ages:
+            lemon.compare_ages(args.data, args.ages, args.out)
+            print(f"Pronto / done: {args.out / 'ages.json'}")
+            return
         lemon.fetch(args.data)
         lemon.measure(args.data, args.out)
         print(f"Pronto / done: {args.out / 'people.json'}")
