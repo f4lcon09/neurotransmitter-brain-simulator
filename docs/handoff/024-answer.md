@@ -45,7 +45,9 @@ What exists (all at abstract or snippet depth, not read in full):
 
 How to use it: the model change from 9.0 to 3.85 Hz at 30% less glutamate is a **plausible kind of event** (slowing and shape change near a bifurcation) but I cannot say it reproduces a published threshold. So for the demo: call the 3.85 Hz result "a change of regime in our model, as classic Jansen-Rit analyses allow", never "a finding". Say that the slow rhythm may be a relaxation-type oscillation, not an EEG delta in the clinical sense. Before it goes beyond a limit note, someone should read Mahdi 2024 and Spiegler 2010 in full text. From memory, not checked: the literature usually varies the synaptic gains A, B and the input p; I did not verify that A itself is the parameter varied.
 
-## Request 3. Is OpenStax attribution (book, section, license CC BY 4.0) enough?
+## Request 3. Is OpenStax attribution (book, section, license) enough?
+
+> CORRECTION (31/12, chat Claude): the OpenStax books are CC BY-NC-SA 4.0, not CC BY 4.0 (A&P 2e preface read on the live page; see 033-answer). Read every 'CC BY 4.0' and the BY deed link below as CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/). NC-SA adds: non-commercial use, and derivatives under the same licence. The suggested footer should say CC BY-NC-SA 4.0.
 
 I am not a lawyer; this is the general shape of the CC BY 4.0 conditions, **from memory and not re-checked against OpenStax's own attribution page in this round**. CC BY asks for: who made it (the creator and, if given, the publisher), the title, the license with a link, a link to the work, and a note that you changed it. Your block already gives book, section, license, and says "O texto é um resumo nosso". Missing, by that shape:
 - the creator (OpenStax, Rice University), once, in the sources header;
