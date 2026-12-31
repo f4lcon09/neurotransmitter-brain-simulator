@@ -122,12 +122,15 @@
 - Open questions for the user: opening the Edge extension in a normal window; inviting `micheleoliveiracod` manually; HCP terms decision.
 - Files touched: docs/handoff/024-answer.md, 026-answer.md, 027-answer.md, 028-answer.md, status.md. No code, scenarios or text.js changed.
 
+- 2026-12-31 04:11 (Claude Code): the gap between the two alpha shares (39% and 44 to 48%) comes from subtracting the electrode average again in `lemon.py`, not from the electrode summary; 027 did not say so. Published theta and beta directions would turn the older-adults label into "disagrees"; Vinicios decides. See `029-alpha-share-and-reference.md`.
+
 ## 2026-12-31 (chat Claude) — Edge reads done
 - Done: read Le 2026, Williams 2023 and Schaefer 2018 in real text in the user's Edge (no captcha). Details in `docs/handoff/audits/audit-I-edge-reads.md`.
 - Found: Williams numbers confirmed (Kuramoto 0.05/0.03, wPLI 0.09, N=75 eyes open, 148 regions, 8 ± 2 m/s prior); Le 2026: bipolar evidence limited, no pooling, E/I only indirect; Schaefer 2018 paper publishes 400-1000 parcels, NOT 100.
 - Not done: Deco 2018, Gendra 2024; CBIG repo license; source of "0.886/√N".
 - For Code: do not cite Schaefer 2018 as the source of the 100-parcel map in code/UI text without "100-parcel version from the project repository".
 - Files touched: audit-I-edge-reads.md, both notebooks (Schaefer origin and unread lists), status.md. No code changed.
-- 2026-12-31 04:11 (Claude Code): the gap between the two alpha shares (39% and 44 to 48%) comes from subtracting the electrode average again in `lemon.py`, not from the electrode summary; 027 did not say so. Published theta and beta directions would turn the older-adults label into "disagrees"; Vinicios decides. See `029-alpha-share-and-reference.md`.
 - 2026-12-31 04:14 (Claude Code, design session): reviewed texts of 024, 026, 027 and 028 applied on the design branch. The OpenStax license shown in the guide was wrong (CC BY; the book pages say CC BY-NC-SA 4.0) and is fixed. For Vinicios: filter for relatives, older-adults label, and the OpenStax rule about generative AI before connecting the assistant.
 - 2026-12-31 04:16 (Claude Code, design session): credit of the regions in the demo now names the 100-region version from the authors' repository (CBIG), after audit I.
+
+- 2026-12-31 04:13 (Claude Code): Vinicios wants Jabès 2021 read in full before the older-adults label is decided. Seven points to check: `030-read-jabes-2021.md`. Label and `eeg_expected.json` unchanged.
