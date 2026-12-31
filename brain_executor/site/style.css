@@ -30,7 +30,7 @@ figcaption{font-size:.95rem}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:28px}.num{font-size:2.3rem;line-height:1.1;font-weight:500;margin:0}.stack{display:grid;gap:14px}
 .mech b{display:block;font-weight:600;line-height:1.25}.mech span{display:block;color:var(--ink2);font-size:.86rem;line-height:1.3}
 .controls .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:7px 0 0;border:1px solid var(--line);border-radius:var(--btn);padding:2px}.controls .seg button{padding:6px 8px;font-size:.95rem}
-.controls .place select{padding-left:0}
+.controls .place select{padding-left:0}.controls #size{grid-template-columns:repeat(4,1fr)}#size button:disabled{opacity:.55;cursor:default;background:none}
 #sizerow{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}#what{margin:14px 0 6px;font-size:.9rem;line-height:1.45;color:var(--ink2)}#what b{display:block;color:var(--ink);font-weight:500;margin-bottom:4px}
 .seg{display:inline-flex;gap:2px;margin-left:-11px}.seg button{color:var(--ink2);padding:6px 11px}.seg button[aria-pressed=true],.seg button[aria-pressed=true]:hover,#others button[aria-pressed=true]{background:color-mix(in srgb,var(--ink) 15%,transparent);color:var(--ink);font-weight:600}
 #mechanisms{display:flex;flex-direction:column;gap:18px;margin-top:1rem}#others{display:grid;gap:8px;padding:6px 0 8px}#others button{text-align:left;border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:.93rem;line-height:1.35}#others button[aria-pressed=true]{border-color:var(--ink)}summary{cursor:pointer;min-height:44px;line-height:1.35;padding:10px 0}
