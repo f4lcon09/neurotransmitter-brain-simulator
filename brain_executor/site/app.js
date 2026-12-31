@@ -213,16 +213,23 @@ function check(name) {
   d.append(el("p", c["note_" + lang])); if (c.sources.length) d.append(el("p", `${s.eeg} (${s.read[c.read]})`, "quiet"), links(c.sources)); box.append(d); return box;
 }
 
+// The percentage in plain words, with the numbers the simulation used: a part of the model, never the amount of a substance.
+function whatChanged() {
+  const s = t(), knob = chosen && D.knobs[chosen]; if (!knob) return [s.whatrest];
+  const n = place || D.more.includes(chosen) ? D.size_percent : size, value = v => v.toLocaleString(lang === "pt" ? "pt-BR" : "en", {maximumFractionDigits: 2}), pairs = Object.values(knob).flatMap(([rest, by]) => [value(rest), value(by[n])]);
+  const text = fill(s.what[chosen], ...(D.more.includes(chosen) ? pairs : [n, ...pairs])), [first, ...others] = text.split("|"); return [el("b", first), " " + others.join(" ") + (place ? " " + fill(s.whatplace, s.nets[NETS[place - 1]]) : "")];
+}
+
 function showLab() {
   const s = t(), name = !place && spot() || chosen || D.base, x = D.scenarios[name], where = $("place"), base = D.scenarios[D.base], pick = n => { chosen = n; before = false; if (D.more.includes(n)) place = 0; showLab() }, local = spot() && !waiting() ? D.scenarios[spot()] : null;
   const focus = document.activeElement?.dataset?.pick;
   const button = (text, n) => { const b = choice(text, chosen === n, () => pick(n)); b.dataset.pick = n || "rest-" + text; return b };
   $("mechanisms").replaceChildren(...D.mechanisms.map(([k, low, high]) => {
-    const row = el("div", "", "mech"), seg = el("div", "", "seg"), title = el("b", s.mech[k]); title.id = "m-" + k; seg.setAttribute("role", "group"); seg.setAttribute("aria-labelledby", title.id);
-    const mid = choice(s.restlow, chosen !== low && chosen !== high, () => pick(null)); mid.dataset.pick = "rest-" + k; seg.append(button(s.low, low), mid, button(s.high, high)); row.append(title, seg); return row }));
+    const row = el("div", "", "mech"), seg = el("div", "", "seg"), title = el("b", s.mech[k]), words = el("div"); words.append(title, el("span", s.mechabout[k])); title.id = "m-" + k; seg.setAttribute("role", "group"); seg.setAttribute("aria-labelledby", title.id);
+    const mid = choice(s.restlow, chosen !== low && chosen !== high, () => pick(null)); mid.dataset.pick = "rest-" + k; seg.append(button(s.low, low), mid, button(s.high, high)); row.append(words, seg); return row }));
   $("others").replaceChildren(...D.more.map(n => button(title(n), n))); if (D.more.includes(chosen)) $("more").open = true; if (focus) document.querySelector(`[data-pick="${focus}"]`)?.focus();
   if (where.dataset.lang !== lang) { where.dataset.lang = lang; where.replaceChildren(...[s.allbrain, ...NETS.map(n => s.nets[n])].map((text, i) => { const o = el("option", text); o.value = i; return o })) } where.value = place; const bench = document.querySelector(".bench"); bench.classList.toggle("single", !chosen); bench.querySelector(".rest").hidden = !chosen; // two equal brains side by side only confuse
-  $("sizerow").hidden = !!place; $("size").replaceChildren(...Object.keys(D.sizes["gaba-lower"]).map(n => { const b = choice(n + "%", size === +n, () => resize(+n)); b.dataset.pick = "size-" + n; return b })); if (focus?.startsWith("size-")) document.querySelector(`[data-pick="${focus}"]`)?.focus();
+  $("sizerow").hidden = !!place || D.more.includes(chosen); $("what").replaceChildren(...whatChanged()); $("size").replaceChildren(...Object.keys(D.sizes["gaba-lower"]).map(n => { const b = choice(n + "%", size === +n, () => resize(+n)); b.dataset.pick = "size-" + n; return b })); if (focus?.startsWith("size-")) document.querySelector(`[data-pick="${focus}"]`)?.focus();
   showSizes(); peek(chosen && !waiting() ? label(chosen) : ""); if (place) return showPlace(local);
   for (const [id, k] of [["rhythm", "rhythm"], ["strength", "strength"]]) $(id).previousElementSibling.textContent = s[k]; $("bandbox").hidden = false;
   $("nowname").textContent = chosen ? label(chosen) : s.rest; $("rhythm").textContent = hz(name); $("strength").textContent = mv(name); $("rhythm0").textContent = chosen ? fill(s.was, hz(D.base)) : ""; $("strength0").textContent = chosen ? fill(s.was, mv(D.base)) : "";

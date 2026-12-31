@@ -14,6 +14,7 @@ import numpy as np
 from . import atlas, cortex, eeg_check, lemon, local, sizes, surface
 from .measures import BANDS
 from .params import load_scenario
+from .run import scenario_values
 
 SOURCE = Path(__file__).parent / "site"
 BASE = eeg_check.BASE
@@ -32,6 +33,18 @@ PEOPLE_FILE = "people.json"  # group numbers of `lemon`; no single person is eve
 PEOPLE = {"men": 28, "women": 12, "p50": 44.04, "alpha_low": 35.6, "alpha_mid": 56.5}
 AGES_FILE = "ages.json"  # group numbers of `lemon --ages`, docs/handoff/028
 LINKS = 5  # strongest connections shown per region
+
+
+def knobs():
+    """What each button really changes: {mechanism: {parameter: [value at rest, {size: new value}]}}, for the words beside it."""
+    rest, out = scenario_values(BASE), {}
+    for name in sizes.MECHANISMS:
+        parameter, values = sizes.changed(name)
+        out[name] = {parameter: [rest[parameter], dict(zip(sizes.SIZES, map(float, values)))]}
+    for name in MORE:
+        new = scenario_values(name, BASE)
+        out[name] = {k: [rest[k], {sizes.SCENARIO_SIZE: float(new[k])}] for k in rest if new[k] != rest[k]}
+    return out
 
 
 def strongest_links(weights, count=LINKS):
@@ -86,7 +99,7 @@ def site_data(folder):
         return out
 
     return {"base": BASE, "mechanisms": MECHANISMS, "more": MORE, "conditions": CONDITIONS, "movie_fs": regions["movie_fs"], "seeds": saved["seeds"],
-            "seconds": saved["seconds"], "wave_region": WAVE_REGION, "size_percent": sizes.SCENARIO_SIZE, "names": surface.region_names(), "points": cortex.region_points().round(3).tolist(), "links": strongest_links(atlas.connectome()),
+            "seconds": saved["seconds"], "wave_region": WAVE_REGION, "size_percent": sizes.SCENARIO_SIZE, "knobs": knobs(), "names": surface.region_names(), "points": cortex.region_points().round(3).tolist(), "links": strongest_links(atlas.connectome()),
             "smallest": SMALLEST, "scenarios": {n: entry(n) for n in dict.fromkeys([*shown, *listed])}}
 
 

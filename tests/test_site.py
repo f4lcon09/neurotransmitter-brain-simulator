@@ -28,6 +28,30 @@ class TestText(unittest.TestCase):
         self.assertEqual(pt ^ en, set())
 
 
+class TestKnobs(unittest.TestCase):
+    """The words beside the buttons: what the percentage changes in the model."""
+
+    def test_the_change_shown_is_the_percentage_chosen(self):
+        for name, knob in s.knobs().items():
+            for rest, by_size in knob.values():
+                if name not in s.MORE:
+                    self.assertEqual(set(by_size), set(s.sizes.SIZES))
+                    for size, new in by_size.items():
+                        self.assertAlmostEqual(abs(new / rest - 1) * 100, size)
+                        self.assertEqual(new < rest, name.endswith("lower"))
+
+    def test_every_button_has_words_for_each_number_in_both_languages(self):
+        text = (s.SOURCE / "text.js").read_text(encoding="utf-8")
+        for name, knob in s.knobs().items():
+            words = re.findall(rf'"{name}": "([^"]*)"', text)
+            self.assertEqual(len(words), 2, name)
+            for w in words:
+                self.assertEqual(w.count("{}"), 2 * len(knob) + (name not in s.MORE), name)
+                self.assertNotRegex(w, r"\d")
+                weaker = all(by[20] < rest for rest, by in knob.values())
+                self.assertRegex(w, "weaker|less abrupt|mais frac|menos brusca" if weaker else "stronger|more abrupt|mais fort|mais brusca")
+
+
 class TestDrawing(unittest.TestCase):
     def test_links_are_the_strongest_and_never_the_region_itself(self):
         w = np.array([[9, 1, 3, 0], [1, 9, 2, 0], [3, 2, 9, 0], [0, 0, 0, 9.0]])
