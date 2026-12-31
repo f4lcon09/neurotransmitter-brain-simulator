@@ -167,3 +167,5 @@ Compared PDFs vs notebook (groups 1 and 4 done; 2 and 3 pending). PT-BR notebook
 - 2026-12-31 (chat Claude): notebooks PT+EN updated with "read in passages" for the 032 sources. 032-answer item 3 corrected: Hutchins chapters say All Rights Reserved and are drafts, so no guide 0 written; licence question open.
 
 - 2026-12-31 09:49 (Claude Code): what stops the public AI from reading OpenStax is a rule on the pages of the books (no use in generative AI without permission), not a technical fault. Same rule and CC BY-NC-SA 4.0 on the five books checked, against the CC BY 4.0 noted in 032. Vinicios stays with OpenStax, no guide 0 now. Details: `033-openstax-and-the-public-ai.md`. Also ready, waiting for a health professional: a review sheet with the six health texts of the demo.
+
+- 2026-12-31 (chat Claude): 032 decision recorded: stay with OpenStax (A&P 2e is CC BY 4.0); Hutchins licence to be asked later by Vinicios.
