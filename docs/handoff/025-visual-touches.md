@@ -29,11 +29,11 @@ He closed the round with "Está bom".
 - Contrast against the light page, calculated: text 13.7, secondary text 6.6, signal color 5.3, comparison line 4.8. Text over the brain is not included. The dark colors did not change.
 - At 390 px, no main page scrolls sideways and no button or list is under 44 px high.
 - Parts at 390 px, starting position: none of the 100 regions, 7 networks and 2 hemispheres reaches the area of the map. At 360 px, two regions touch its edge. After turning or zooming, a part can still pass there.
+- Short phones: at 360 x 640, 360 x 680 and 375 x 667 the main button of the cover is whole above the bottom bar (smaller title and brain there).
 - No console errors. The 91 tests pass.
 
 ## Not tested, or known
 - A real phone, Safari, Firefox, a screen reader, and people using it.
-- At 360 x 680 the main button of the cover is partly behind the bottom bar until the page is scrolled.
 - **Guide lines in the dark theme need one line of `app.js`**, already in the other branch (commit `35d7cc1`). They show only after the two branches are joined. Here they were seen with that line changed in the built copy.
 - The `newsreader*.woff2` files are still in `fonts/` but no longer used.
 - After joining, look again at 390 px at the texts that grew in the other branch: lab at rest, step 3 of the guided path, and conditions; and at the new `#perguntar` page in the light theme.
