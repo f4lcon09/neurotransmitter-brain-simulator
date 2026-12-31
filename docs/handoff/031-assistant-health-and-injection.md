@@ -51,7 +51,22 @@ Publish first **without free questions**: the 20 suggested ones, with answers ma
 - With no passage and no scenario to read, the worker answers "nothing found" without calling the AI.
 - Three offered questions (fear, reuptake, dopamine) were removed and two (EEG, older age) replaced.
 - Whether our own summaries fall under the OpenStax rule was never settled; this avoids the question for the public demo. **The local assistant (`ask`, `serve`) still sends all guides to Groq.**
-- The questions that find only loosely related passages still reach the AI, which may answer from memory. Not tested again with the real model after this change.
+- The questions that find only loosely related passages still reach the AI, which may answer from memory. See the test below.
+
+## Real model again, with the three guides (2026-12-31)
+**Vinicios** asked for this test before sending. The real worker and the real Groq, invented questions, each asked once per round.
+
+| | round 1 (14 questions) | round 2, after the fixes (16) |
+| --- | --- | --- |
+| answers from memory, without a passage | 2 shown, with a warning | 0 shown |
+| the internal word PERSON on the screen | 1 | 0 |
+| "not found" in English to a Portuguese question | 3 | 0 |
+| health text saying "not sent to the AI" when it was | 1 | 0 |
+| questions with a good source, answered with citations | 5 of 5 | 6 of 6 |
+
+Fixes: the model answers `NOTHING` when the passages do not answer; an answer that cites no passage is not shown; `PERSON` followed by text is held too; the health text no longer says where the question went.
+
+**Still open:** an answer can cite a passage and add something from memory. Seen in round 2: "dopamine may change from excitatory to inhibitory" (in no passage sent, no warning) and "8.5 to 12 Hz" (warned). A citation shows where to check; it does not prove the sentence.
 
 ## Requests for the chat Claude
 1. Review `HELP_OTHER`, `URGENT_HELP`, `DOCTOR` and `CARE_NOTE` in `brain_executor/checks.py` (branch `filtro-ia`) against official sources. Services checked today through search summaries of gov.br, Anvisa and CVV pages, not by reading each page.

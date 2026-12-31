@@ -54,6 +54,7 @@ export default {
     try {
       const {sent, list} = messages(question, lang, found), {answer, cut} = await groq(env, list);
       if (check.unsafe(answer)) return reply({state: "health", answer: material.guard.replies.judge[lang], instead: [material.guard.insteadAny[lang === "pt" ? 0 : 1]]}); // second barrier: the model judged someone, or saw that the question does
+      if (check.nothing(answer)) return reply({state: "nothing", left: turn.left}); // what has no source is not shown
       return reply({state: "ok", answer, cut, left: turn.left, sources: read, notices: [...check.level(question) === "care" ? [material.guard.careNote[lang]] : [], ...named(question).map(s => s.caveat[lang]), ...check.notices(question, answer, sent, found.map(([, h, n, t]) => `${h}\n${n}\n${t}`), lang)]});
     } catch (e) { if (e.code !== 429) await meter.back(turn.who); return reply({state: e.code === 429 ? "minute" : "off", sources: read}) }
   }

@@ -32,7 +32,9 @@ export function guard(g) {
       const k = lang === "pt" ? 1 : 2, own = ["own", "other", "judge"].includes(name) ? it.studyPart(question) : "", topic = g.instead.find(x => make(x[0]).test(plain(question)));
       return {state: ["own", "other", "judge"].includes(name) ? "health" : name === "trick" ? "trick" : "help", answer: text, instead: name === "trick" || g.replies.own[lang] && ["own", "other", "judge"].includes(name) ? [...own ? [own[0].toUpperCase() + own.slice(1) + "?"] : [], ...topic ? [topic[k]] : [], g.insteadAny[k - 1]] : []};
     },
-    unsafe: answer => answer.replace(/^[ .[\]*"']+|[ .[\]*"']+$/g, "").toUpperCase() === "PERSON" || unsafe.test(plain(answer)),
+    unsafe: answer => /^[^A-Za-z0-9]*PERSON\s*(?:[.\]*:\n]|$)/i.test(answer) || unsafe.test(plain(answer)),
+    // The model said that the guides do not answer, or answered without pointing at any passage: that comes from its memory.
+    nothing: answer => /^[^A-Za-z0-9]*NOTHING\b/.test(answer) || !/\[\d/.test(answer),
     crisis: question => crisis.test(plain(question)),
     health: question => { const t = plain(question); return other.test(t) ? "other" : own.test(t) ? "own" : null },
     unknownLinks(answer, material) { const known = links(material); return [...links(answer)].filter(([bare]) => !known.has(bare)).map(([, u]) => u).sort() },

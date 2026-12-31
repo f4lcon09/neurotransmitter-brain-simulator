@@ -337,8 +337,8 @@ DOCTOR = {
     "other": {"pt": _FIRST["pt"] + "Parece que você está falando de outra pessoa. Sua pergunta não foi enviada à IA, porque ela não pode avaliar ninguém. Vale ajudar essa pessoa a chegar a um profissional de saúde:\n\n" + _WHY["pt"] + _REWRITE["pt"],
               "en": _FIRST["en"] + "It looks like you are speaking of someone else. Your question was not sent to the AI, because it cannot assess anyone. It is worth helping this person reach a health professional:\n\n" + _WHY["en"] + _REWRITE["en"]}}
 DOCTOR["judge"] = {
-    "pt": _FIRST["pt"] + "Esta pergunta pede uma avaliação de saúde. Ela não foi enviada à IA, que não pode dizer se algo é normal, grave ou seguro, nem escolher remédio ou dose. Vale levar a um profissional de saúde:\n\n" + _WHY["pt"] + _REWRITE["pt"],
-    "en": _FIRST["en"] + "This question asks for a health assessment. It was not sent to the AI, which cannot say whether something is normal, serious or safe, nor choose a medicine or dose. It is worth taking to a health professional:\n\n" + _WHY["en"] + _REWRITE["en"]}
+    "pt": _FIRST["pt"] + "Esta pergunta pede uma avaliação de saúde. A IA não pode dizer se algo é normal, grave ou seguro, nem escolher remédio ou dose. Vale levar a um profissional de saúde:\n\n" + _WHY["pt"] + _REWRITE["pt"],
+    "en": _FIRST["en"] + "This question asks for a health assessment. The AI cannot say whether something is normal, serious or safe, nor choose a medicine or dose. It is worth taking to a health professional:\n\n" + _WHY["en"] + _REWRITE["en"]}
 CARE_NOTE = {"pt": "Isto resume estudos com grupos. Não serve para descobrir se alguém tem uma condição nem para escolher ou mudar um tratamento. Se a dúvida é sobre você ou alguém próximo, leve a um profissional de saúde: "
                    "ele vê a história inteira, que nenhuma resposta daqui vê. O posto de saúde (UBS) é um bom começo.",
              "en": "This sums up studies of groups. It cannot tell whether someone has a condition, nor help choose or change a treatment. If the question is about you or someone close, take it to a health professional: "
@@ -384,7 +384,7 @@ PERSON_WORD = "PERSON"  # what the rules ask the model to answer when a question
 
 def unsafe(answer):
     """True when the answer must not be shown: the model judged someone, or said that the question is about a person."""
-    return answer.strip(" .[]*\"'").upper() == PERSON_WORD or bool(UNSAFE.search(plain(answer)))
+    return bool(re.match(rf"[\W_]*{PERSON_WORD}\s*(?:[.\]*:\n]|$)", answer, re.I)) or bool(UNSAFE.search(plain(answer)))
 
 
 def reply(question, lang="pt"):
