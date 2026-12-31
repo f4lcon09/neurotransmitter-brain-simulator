@@ -113,3 +113,11 @@
 - 2026-12-31 03:51 (Claude Code): older against young people in LEMON (202 people). The slower peak appears in people (-0.75 Hz) and in the model (-0.83 Hz), but theta falls in people and rises in the model, and beta rises only in people. Verdicts, model and demo unchanged. 95 tests pass (1 skipped). Two requests: `028-young-and-older-people.md`.
 - 2026-12-31 03:54 (Claude Code, design session): design branch joined to local `main` with the approval of Vinicios (2577b78). After that, on the branch only: note under the older-adults label in Conditions, "only the main rhythm matches". Label and rule unchanged; texts not reviewed by the chat Claude yet. Details: end of `028-young-and-older-people.md`.
 - 2026-12-31 04:04 (Claude Code, design session): after the check by the visual touches session, on the design branch: pages opened from the menu no longer start 68 px down on a phone, and the older-adults note says that the label covers only the main rhythm.
+
+## 2026-12-31 (chat Claude): answers 024, 027, 028; independent LEMON recomputation
+- Done: `024-answer.md` (ten chapters, regime change, OpenStax attribution), `027-answer.md` (young shares, 1/f background, `people` text), `028-answer.md` (directions in older people, beta/aperiodic/EMG, `ages` text). `026-answer.md` (assistant texts, the 20 questions, relative-health block).
+- Independent recomputation of 027/028 on 203 LEMON EC files: all directions and sizes of change agree with Code; peak "older above young" 36% identical. Absolute young alpha share differs by method (39.0% mine vs 48.4% Code's): do not show one number as "the" value.
+- Found: no published numeric young eyes-closed shares in our bands; no pre-registered 1/f parameters for Jansen-Rit (Jedynak 2015 scanned noise values against one sleep spectrum); no source testing EMG as the cause of the older-adult beta rise.
+- Not done / failed: Le 2026, Williams 2023, Schaefer 2018 still not read in real text (Edge extension refuses tab creation in sidebar mode). Park 2025 and Jabès 2021 are "via fetch account", not my full-text reading.
+- Open questions for the user: opening the Edge extension in a normal window; inviting `micheleoliveiracod` manually; HCP terms decision.
+- Files touched: docs/handoff/024-answer.md, 026-answer.md, 027-answer.md, 028-answer.md, status.md. No code, scenarios or text.js changed.
