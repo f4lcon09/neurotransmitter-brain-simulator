@@ -1,12 +1,13 @@
 // 3D brain without libraries (WebGL 2). Every region is a real piece, cut along its border, with thickness,
-// so a part can be seen alone. Two looks: soft tissue in the dark theme, engraved paper in the light one.
-// Three colors only: plain tissue (or paper), one above the mean, one below.
-const HUES = {dark: [[.96,.50,.20], [.22,.56,.86]], light: [[.80,.22,.13], [.16,.36,.68]]};
+// so a part can be seen alone. The whole brain is glass, with light running inside along the measured connections;
+// a part alone is solid. Dark theme: tinted glass. Light theme: thin engraved paper.
+const HOT = {dark: [1,.54,.20], light: [.80,.20,.11]}; // the signal of a region, when well above its mean
 // A point shows the signal of its region a little late: the further from the middle of the region, the later. So the wave runs. The path is drawing, the signal is not.
 const LATE = 16, REACH = .16, PACE = 3; // moments kept, seconds they cover, brain half-lengths per second
 const HOME = {dark: [Math.PI * .8, .22], light: [Math.PI, .1]};
 const SIDES = {left: [Math.PI, .05], right: [0, .05], top: [-Math.PI / 2, 1.45], front: [Math.PI / 2, .05], back: [-Math.PI / 2, .05], inside: [-Math.PI / 2, .05]};
 const LEFT_WALL = 0, RIGHT_WALL = 101, SLOTS = 102, STRIDE = 24; // the inner walls are not simulated; regions go from 1 to 100
+const BENDS = 26, RUN = 1.25, HOPS = 4, KEEP = .72, CLICKS = 4; // pieces per line; speed of a click in brain half-lengths per second; regions in a row; what each step keeps; clicks at once
 let MESH = null;
 const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2], near = (from, to) => from + Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
@@ -90,27 +91,28 @@ function closeUp(region) {
 }
 
 const VERTEX = `#version 300 es
-precision highp float;in vec4 p,id;in vec3 n,rs,ws;uniform highp sampler2D t;uniform vec3 X,Y,E,C;uniform vec2 s;uniform float open,mid;
-out vec3 v,q0;out float sig,sky,edge,full;flat out float r,kind;
+precision highp float;in vec4 p,id;in vec3 n,rs,ws;uniform highp sampler2D t,f;uniform vec3 X,Y,E,C;uniform vec2 s;uniform float open,mid,over,sel,lit;
+out vec3 v,q0;out float hit,sig,sky,edge,full;flat out float r,kind;
+float shot(int k){vec4 a=texelFetch(f,ivec2(k,0),0),h=step(0.,a)*exp(-max(a,0.)*3.2)*texelFetch(f,ivec2(k,1),0);float i=float(k);return max(max(h.x,h.y),max(h.z,h.w))+(over>.5&&abs(i-over)<.5?.5:0.)+(sel>.5&&abs(i-sel)<.5?.5:0.);}
 vec2 late(int k,vec3 q){vec4 a=texelFetch(t,ivec2(k,0),0);float d=min(distance(q,a.xyz)*${((LATE - 1) / REACH / PACE).toFixed(3)},${LATE - 1}.),i=min(floor(d),${LATE - 2}.);return vec2(mix(texelFetch(t,ivec2(k,int(i)+1),0).x,texelFetch(t,ivec2(k,int(i)+2),0).x,d-i),a.w);}
 void main(){float h=p.w>0.?1.:-1.,a=h*open*1.5708,c=cos(a),d=sin(a);mat2 R=mat2(c,d,-d,c);vec3 q=p.xyz/32767.,m=n;q0=q;q.x-=h*mid;q.xy=R*q.xy;m.xy=R*m.xy;q.x+=h*mix(mid,1.04,open);
 r=id.x;edge=id.y/255.;kind=id.z;sky=id.w/127.5;vec3 w=ws/(ws.x+ws.y+ws.z+1e-5);ivec3 k=ivec3(rs);
-vec2 u=late(k.x,q0)*w.x+late(k.y,q0)*w.y+late(k.z,q0)*w.z;sig=u.x;full=u.y;
+vec2 u=late(k.x,q0)*w.x+late(k.y,q0)*w.y+late(k.z,q0)*w.z;sig=u.x;full=u.y;hit=shot(k.x)*w.x+shot(k.y)*w.y+shot(k.z)*w.z+lit*full*.2;
 v=vec3(dot(m,X),dot(m,Y),dot(m,E));q-=C;gl_Position=vec4(dot(q,X)*s.x,dot(q,Y)*s.y,-dot(q,E)*.3,1.);}`;
 const FRAGMENT = `#version 300 es
-precision highp float;in vec3 v,q0;in float sig,sky,edge,full;flat in float r,kind;uniform float ink,px,pick,sel,over,glass,fade,lift,dense;uniform vec3 mark,spot,warm,cool;out vec4 o;
+precision highp float;in vec3 v,q0;in float sig,sky,edge,full;flat in float r,kind;uniform float ink,px,pick,sel,over,glass,fade,lift,dense;uniform vec3 mark,spot,hue;out vec4 o;
 float hash(vec3 p){p=fract(p*.3183+.1)*17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 e=vec2(0.,1.);return mix(mix(mix(hash(i),hash(i+e.yxx),f.x),mix(hash(i+e.xyx),hash(i+e.yyx),f.x),f.y),mix(mix(hash(i+e.xxy),hash(i+e.yxy),f.x),mix(hash(i+e.xyy),hash(i+e.yyy),f.x),f.y),f.z);}
 void main(){if(pick>.5){o=vec4(r/255.,0.,0.,1.);return;}
 vec3 n=normalize(v);if(kind>.5&&n.z<0.)n=-n;float z=max(n.z,0.);
 if(glass>1.5){o=vec4(spot*(.6+.4*z),1.);return;}if(glass>.5){o=vec4(mark,1.)*(pow(1.-z,2.2)*.5+.035)*fade;return;}
 vec3 L=normalize(vec3(-.5,.62,.6)),H=normalize(L+vec3(0.,0.,1.)),c;float l=max((dot(n,L)+.25)/1.25,0.),cave=mix(smoothstep(.12,.72,sky),.55+.45*smoothstep(.1,.6,sky),lift),grain=noise(q0*95.)*.6+noise(q0*210.)*.4;
-float near=edge/max(fwidth(edge),1e-5)/px,hover=float(abs(r-over)<.5&&over>.5),a=(sig>0.?smoothstep(.42,.92,sig):smoothstep(.5,1.,-sig)*.6)*full,spec=max(dot(n,H),0.),depth=smoothstep(.55,1.,kind-2.);vec3 hue=sig>0.?warm:cool;
+float near=edge/max(fwidth(edge),1e-5)/px,hover=float(abs(r-over)<.5&&over>.5),a=smoothstep(.42,.92,sig)*full,spec=max(dot(n,H),0.),depth=smoothstep(.55,1.,kind-2.);
 if(ink<.5){
-if(kind>.5){vec3 b=kind<1.5?vec3(.62,.54,.47):mix(vec3(.70,.60,.52),hue*.7,a*(1.-depth));c=b*(.25+.8*l)*(.92+.16*grain);}
+if(kind>.5){vec3 b=kind<1.5?vec3(.34,.45,.53):mix(vec3(.42,.54,.62),hue*.7,a*(1.-depth));c=b*(.25+.8*l)*(.92+.16*grain);}
 else{ // light and shadow show only the shape, color only the signal: the color is painted on, and only the crest of the wave glows a little
-vec3 skin=mix(vec3(.36,.215,.19),vec3(.80,.69,.62),cave)*(.96+.08*grain);skin=mix(skin,hue*mix(.42,1.,cave),a*.86);
-c=skin*(.16+.92*l)*mix(.30,1.08,cave)*mix(.5,1.,smoothstep(.0,.5,z));c+=pow(spec,14.)*.035*cave+(sig>0.?warm*a*a*.22*mix(.3,1.,cave):vec3(0.));c=mix(vec3(dot(c,vec3(.3,.59,.11)))*vec3(.42,.5,.52),c,full);}
+vec3 skin=mix(vec3(.07,.12,.17),vec3(.36,.50,.60),cave)*(.96+.08*grain);skin=mix(skin,hue*mix(.42,1.,cave),a*.86);
+c=skin*(.16+.92*l)*mix(.30,1.08,cave)*mix(.5,1.,smoothstep(.0,.5,z));c+=pow(spec,14.)*.035*cave+hue*a*a*.22*mix(.3,1.,cave)+vec3(.50,.74,.90)*pow(1.-z,2.6)*.35*cave;c=mix(vec3(dot(c,vec3(.3,.59,.11)))*vec3(.42,.5,.52),c,full);}
 c=mix(c,c*1.22+.05,hover);
 }else{
 vec3 dark=vec3(.08,.137,.23),paper=vec3(.955,.935,.89);float tone=clamp((.58-l)*1.2,0.,1.)+(1.-cave)*.62,y=(q0.y*88.+q0.z*18.)*dense,f=abs(fract(y)-.5)/fwidth(y)/px;
@@ -119,9 +121,43 @@ else{c=mix(paper,hue,a*.85)*(.70+.36*l)*mix(.62,1.03,cave)*(.97+.06*grain);c=mix
 c=mix(c,dark,(1.-smoothstep(.10,.28,n.z))*.85*mix(.45,1.,full));c=mix(c,c*1.06+.05,hover);}
 if(kind<.5&&((over>.5&&abs(r-over)<.5)||(sel>.5&&abs(r-sel)<.5)))c=mix(c,mark,1.-smoothstep(1.4,2.4,near));
 o=vec4(c,1.);}`;
-const LINE = [`#version 300 es
-in vec4 p;out float t;void main(){t=p.w;gl_Position=vec4(p.xyz,1.);}`, `#version 300 es
-precision highp float;in float t;uniform vec3 mark;out vec4 o;void main(){o=vec4(mark,1.);}`];
+// Glass. Folds are dark and cover what is behind them, crowns are clear and catch a soft light: that keeps front and back apart.
+const GLASS = `#version 300 es
+precision highp float;in vec3 v,q0;in float hit,sig,sky,edge,full;flat in float r,kind;uniform float ink,px,back,hush,lit,dense;uniform vec3 hue;out vec4 o;
+void main(){vec3 n=normalize(v),ice=vec3(.50,.74,.90),dark=vec3(.08,.137,.23),c;float z=abs(n.z),rim=pow(1.-z,2.6),cave=smoothstep(.04,.62,sky),l=max((dot(n,normalize(vec3(-.5,.65,.58)))+.15)/1.15,0.),hot=smoothstep(.45,1.,sig)*hush*full,dim=mix(1.,mix(.40,1.,full),lit),A;
+if(back>1.5){o=vec4(.0235,.043,.063,1.);return;}
+if(back>.5){A=rim*(ink>.5?.05:.016);o=vec4((ink>.5?dark:ice)*A,A);return;}
+if(ink<.5){c=(ice*(rim*mix(.10,.62,cave)+(.025+.30*l*l*l)*cave)+hue*hot*(rim*.3+.05)*cave)*dim+vec3(.80,.93,1.)*hit*(rim*.75+.18);o=vec4(c,mix(.88,.16,cave));return;}
+float tone=clamp((.55-l)*1.2,0.,1.)+(1.-cave)*.5,y=(q0.y*88.+q0.z*18.)*dense,f=abs(fract(y)-.5)/fwidth(y)/px,line=(1.-smoothstep(tone*1.3-.4,tone*1.3+.4,f))*smoothstep(.06,.3,tone)*.42;
+c=mix(vec3(.955,.935,.89)*(.80+.24*l),hue,hot*.25);c=mix(c,vec3(.30,.44,.66),min(hit,1.)*.42);c=mix(c,dark,max((1.-cave)*.62,max(line,smoothstep(.62,.95,1.-z)*.8)));
+A=mix(.88,.34,cave);A=max(A,max(line,rim));c=mix(vec3(.86,.89,.92),c,dim);o=vec4(c*A,A);}`;
+const FIBER = [`#version 300 es
+precision highp float;in vec3 p,q;in vec4 a;in vec2 b;uniform highp sampler2D t,f;uniform vec3 X,Y,E,C;uniform vec2 s,view;uniform float open,mid,over,sel,lit,wide;out float side,hot,white,calm,fog;
+vec4 at(vec3 q,float h){float a=h*open*1.5708,c=cos(a),d=sin(a);q.x-=h*mid;q.xy=mat2(c,d,-d,c)*q.xy;q.x+=h*mix(mid,1.04,open);q-=C;return vec4(dot(q,X)*s.x,dot(q,Y)*s.y,-dot(q,E)*.3,1.);}
+void main(){int R=int(a.z);vec4 S=texelFetch(t,ivec2(R,0),0),T=texelFetch(t,ivec2(int(b.x),0),0);float h=S.x<0.?-1.:1.;vec4 A=at(p,h),B=at(q,h);vec2 d=(B.xy-A.xy)*view;d=length(d)>1e-6?normalize(d):vec2(1.,0.);
+float k=min(a.y*${((LATE - 1) / REACH / 6).toFixed(3)},${LATE - 1}.),i=min(floor(k),${LATE - 2}.),first=b.y<2.?1.:0.,own=sel>.5&&abs(a.z-sel)<.5?1.:0.,there=lit<.5?1.:sel>.5?own:S.w*T.w,show=max(first,own)*mix(.10,1.,there);
+hot=show*smoothstep(.35,.95,mix(texelFetch(t,ivec2(R,int(i)+1),0).x,texelFetch(t,ivec2(R,int(i)+2),0).x,k-i));
+vec4 x=texelFetch(f,ivec2(R,0),0)*${RUN}-a.y,w=mix(exp(-x*x*900.),exp(-max(x,0.)*5.5),step(0.,x))*texelFetch(f,ivec2(R,2),0);white=max(max(w.x,w.y),max(w.z,w.w));
+float mine=over>.5&&(abs(a.z-over)<.5||(first>.5&&abs(b.x-over)<.5))?1.:0.;calm=show*.5+max(mine,own)*1.1;if(S.x*T.x<0.){float gone=1.-smoothstep(0.,.3,open);hot*=gone;white*=gone;calm*=gone;} // a line between the halves makes no sense once they are apart
+float on=max(calm,max(hot,white));side=a.x;gl_Position=A+vec4(vec2(-d.y,d.x)*a.x*(on<.02?0.:wide*(1.+1.5*hot+2.4*white+.5*max(mine,own)))/view*2.,0.,0.);hot*=mix(.4,1.,a.w);fog=mix(.12,1.,smoothstep(.20,-.14,A.z));}`, `#version 300 es
+precision highp float;in float side,hot,white,calm,fog;uniform float ink,hush;uniform vec3 hue;out vec4 o;
+void main(){float e=exp(-side*side*3.2),h=hot*hush;if(ink<.5){vec3 c=min(((vec3(.16,.30,.40)*calm*(1.-hot)+hue*h*1.45)*fog+vec3(.86,.96,1.)*white*1.3*mix(.4,1.,fog))*e,1.);o=vec4(c,max(c.r,max(c.g,c.b)));return;}
+float w=clamp(white*1.6,0.,1.),A=clamp(max(max(calm*.7,h*2.)*fog,w*mix(.5,1.,fog))*e,0.,1.);o=vec4(mix(mix(vec3(.22,.38,.60),hue,clamp(h*2.,0.,1.)),vec3(.04,.09,.30),w)*A,A);}`];
+
+// The strongest connections of every region as thin ribbons bent towards the middle, the same for all brains. The last ones only show when touched.
+function fibers() {
+  if (MESH.fibers) return MESH.fibers; const out = [];
+  const far = MESH.spots.map((a, r) => MESH.links[r].map((j, rank) => {
+    const b = MESH.spots[j], at = t => a.map((x, k) => (x * (1-t) * (1-t) + b[k] * t * t) * .97 + (x + b[k]) / 2 * t * (1-t)), p = Array.from({length: BENDS + 2}, (_, i) => at(i / BENDS)); let far = 0;
+    for (let i = 0; i < BENDS; i++) { const len = Math.hypot(...p[i].map((x, k) => p[i+1][k] - x)); for (const [k, side] of [[0,-1],[0,1],[1,-1],[1,-1],[0,1],[1,1]]) out.push(...p[i+k], ...p[i+k+1], side, far + k * len, r + 1, Math.sin(Math.PI * Math.min(1, (i + k) / BENDS)) ** .5, j + 1, rank); far += len } return far }));
+  return MESH.fibers = {far, data: new Float32Array(out)};
+}
+// When the light of a click reaches each region: the shortest way along those connections. It walks the measured map; it is not a simulation.
+function spread(from, start) {
+  const {far} = fibers(), when = new Array(101).fill(Infinity), hop = new Array(101).fill(0), open = new Set([from]); when[from] = 0;
+  while (open.size) { const r = [...open].reduce((a, b) => when[a] <= when[b] ? a : b); open.delete(r); if (hop[r] < HOPS) MESH.links[r-1].forEach((j, k) => { const t = when[r] + far[r-1][k] / RUN; if (t < when[j+1]) { when[j+1] = t; hop[j+1] = hop[r] + 1; open.add(j + 1) } }) }
+  return {when, hop, start};
+}
 
 // Where the brain is turned and what it is looking at. Brains side by side share one, so they move together.
 class View {
@@ -153,16 +189,17 @@ class View {
 class Brain {
   // on: {pick(region or 0), hover(region or 0, brain, x, y), wake()}
   constructor(box, view, on) {
-    this.box = box; this.view = view; this.on = on; this.map = box.querySelector(".map"); const c = this.canvas = document.createElement("canvas"); c.tabIndex = 0; c.setAttribute("role", "img"); box.prepend(c); this.values = null; this.state = {sel: 0, over: 0, full: null, links: []};
+    this.box = box; this.view = view; this.on = on; this.map = box.querySelector(".map"); const c = this.canvas = document.createElement("canvas"); c.tabIndex = 0; c.setAttribute("role", "img"); box.prepend(c); this.values = null; this.state = {sel: 0, over: 0, full: null, shots: [], clock: 0};
     const gl = this.gl = c.getContext("webgl2", {antialias: true}); if (!gl) { box.hidden = true; return }
-    const program = (a, b) => { const g = gl.createProgram(); for (const [k, x] of [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]]) { const h = gl.createShader(k); gl.shaderSource(h, x); gl.compileShader(h); gl.attachShader(g, h) } gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(g) + gl.getAttachedShaders(g).map(h => gl.getShaderInfoLog(h)).join("") || "WebGL"); return g };
-    try { this.main = program(VERTEX, FRAGMENT); this.line = program(...LINE) } catch (e) { console.error(e); this.gl = null; box.hidden = true; return }
+    const program = (a, b) => { const g = gl.createProgram(); if (a === VERTEX) ["p", "n", "id", "rs", "ws"].forEach((n, i) => gl.bindAttribLocation(g, i, n)); for (const [k, x] of [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]]) { const h = gl.createShader(k); gl.shaderSource(h, x); gl.compileShader(h); gl.attachShader(g, h) } gl.linkProgram(g); if (!gl.getProgramParameter(g, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(g) + gl.getAttachedShaders(g).map(h => gl.getShaderInfoLog(h)).join("") || "WebGL"); const at = {}; for (let i = gl.getProgramParameter(g, gl.ACTIVE_UNIFORMS); i--;) { const n = gl.getActiveUniform(g, i).name; at[n] = gl.getUniformLocation(g, n) } gl.useProgram(g); if (at.f) gl.uniform1i(at.f, 1); return {g, at} };
+    try { this.solid = program(VERTEX, FRAGMENT); this.clear = program(VERTEX, GLASS); this.fiber = program(...FIBER) } catch (e) { console.error(e); this.gl = null; box.hidden = true; return }
     this.skin = this.load(MESH.skin, MESH.index); this.shell = this.close = null;
-    this.thin = gl.createVertexArray(); gl.bindVertexArray(this.thin); this.arcs = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.arcs); { const i = gl.getAttribLocation(this.line, "p"); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, 16, 0) }
+    this.fan = gl.createVertexArray(); gl.bindVertexArray(this.fan); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, fibers().data, gl.STATIC_DRAW); for (const [n, size, at] of [["p", 3, 0], ["q", 3, 12], ["a", 4, 24], ["b", 2, 40]]) { const i = gl.getAttribLocation(this.fiber.g, n); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, size, gl.FLOAT, false, 48, at) }
+    this.fired = gl.createTexture(); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this.fired); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST); gl.activeTexture(gl.TEXTURE0);
     this.colors = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.colors); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
     // One pixel is enough to ask which region is under the pointer.
     this.spot = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.spot); for (const [kind, format] of [[gl.COLOR_ATTACHMENT0, gl.RGBA8], [gl.DEPTH_ATTACHMENT, gl.DEPTH_COMPONENT16]]) { const b = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, b); gl.renderbufferStorage(gl.RENDERBUFFER, format, 1, 1); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, kind, gl.RENDERBUFFER, b) } gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    this.at = Object.fromEntries(["X", "Y", "E", "C", "s", "ink", "px", "open", "mid", "pick", "sel", "over", "mark", "spot", "warm", "cool", "glass", "fade", "lift", "dense"].map(n => [n, gl.getUniformLocation(this.main, n)])); this.lineMark = gl.getUniformLocation(this.line, "mark"); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     this.input(); new ResizeObserver(() => this.draw()).observe(box);
   }
   input() {
@@ -180,7 +217,7 @@ class Brain {
   }
   load(data, index, old) {
     const gl = this.gl, m = old || {vao: gl.createVertexArray(), data: gl.createBuffer(), index: gl.createBuffer()}; gl.bindVertexArray(m.vao); gl.bindBuffer(gl.ARRAY_BUFFER, m.data); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.index); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, index, gl.STATIC_DRAW); m.count = index.length;
-    for (const [name, size, kind, norm, at] of [["p", 4, gl.SHORT, false, 0], ["n", 3, gl.BYTE, true, 8], ["id", 4, gl.UNSIGNED_BYTE, false, 12], ["rs", 3, gl.UNSIGNED_BYTE, false, 16], ["ws", 3, gl.UNSIGNED_BYTE, true, 20]]) { const i = gl.getAttribLocation(this.main, name); gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, size, kind, norm, STRIDE, at) } gl.bindVertexArray(null); return m;
+    [["p", 4, gl.SHORT, false, 0], ["n", 3, gl.BYTE, true, 8], ["id", 4, gl.UNSIGNED_BYTE, false, 12], ["rs", 3, gl.UNSIGNED_BYTE, false, 16], ["ws", 3, gl.UNSIGNED_BYTE, true, 20]].forEach(([, size, kind, norm, at], i) => { gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, size, kind, norm, STRIDE, at) }); gl.bindVertexArray(null); return m;
   }
   range(mesh, from, list) { const gl = this.gl; gl.bindVertexArray(mesh.vao); for (const r of list) if (from[r+1] > from[r]) gl.drawElements(gl.TRIANGLES, from[r+1] - from[r], gl.UNSIGNED_INT, from[r] * 4) }
   whole(mesh) { const gl = this.gl; gl.bindVertexArray(mesh.vao); gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0) }
@@ -190,20 +227,20 @@ class Brain {
   // Same move as the vertex shader: opening turns each half so that its inner side faces the viewer.
   shift([x, y, z]) { const h = x < 0 ? -1 : 1, v = this.view, o = v.open, a = h * o * 1.5708, c = Math.cos(a), s = Math.sin(a), q = x - h * MESH.center; return [c*q - s*y + h * (MESH.center * (1 - o) + 1.04 * o) - v.x, s*q + c*y - v.y, z - v.z] }
   place(p) { const [X, Y, E] = this.view.axes(), q = this.shift(p), w = this.box.clientWidth, h = this.box.clientHeight, s = this.scale(w, h); return [w/2 + dot(X, q)*s, h/2 - dot(Y, q)*s, dot(E, q)] }
-  setup(w, h, s = this.scale(w, h), v = this.view) { const gl = this.gl, [X, Y, E] = this.view.axes(), at = this.at; gl.useProgram(this.main); gl.uniform3fv(at.X, X); gl.uniform3fv(at.Y, Y); gl.uniform3fv(at.E, E); gl.uniform3f(at.C, v.x, v.y, v.z); gl.uniform2f(at.s, 2*s/w, 2*s/h); gl.uniform1f(at.open, v.open); gl.uniform1f(at.mid, MESH.center); gl.uniform1f(at.pick, 0); gl.uniform1f(at.glass, 0) }
+  setup(w, h, p = this.solid, s = this.scale(w, h), v = this.view) { const gl = this.gl, [X, Y, E] = this.view.axes(), at = this.at = p.at; gl.useProgram(p.g); gl.uniform3fv(at.X, X); gl.uniform3fv(at.Y, Y); gl.uniform3fv(at.E, E); gl.uniform3f(at.C, v.x, v.y, v.z); gl.uniform2f(at.s, 2*s/w, 2*s/h); gl.uniform1f(at.open, v.open); gl.uniform1f(at.mid, MESH.center); gl.uniform1f(at.pick, 0); gl.uniform1f(at.glass, 0) }
   find(x, y) {
     const gl = this.gl, w = this.canvas.clientWidth, h = this.canvas.clientHeight; if (!gl || !w || this.view.set) return 0; const out = new Uint8Array(4);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.spot); gl.viewport(-Math.floor(x), -Math.floor(h - y), w, h); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.setup(w, h); gl.uniform1f(this.at.pick, 1); this.whole(this.skin);
     gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, out); gl.bindFramebuffer(gl.FRAMEBUFFER, null); return out[0] === RIGHT_WALL ? 0 : out[0];
   }
   draw(values = this.values) {
-    this.values = values; const gl = this.gl, c = this.canvas; if (!gl || !values || !c.clientWidth) return; const {sel, over, full, links} = this.state, v = this.view, set = v.set, light = this.theme === "light", at = this.at;
+    this.values = values; const gl = this.gl, c = this.canvas; if (!gl || !values || !c.clientWidth) return; const {sel, over, full, shots, clock} = this.state, v = this.view, set = v.set, light = this.theme === "light";
     const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr); if (c.width !== w || c.height !== h) { c.width = w; c.height = h } c.style.touchAction = set ? "none" : "";
-    const [warm, cool] = HUES[this.theme], px = new Float32Array(SLOTS * (LATE + 1) * 4);
+    const px = new Float32Array(SLOTS * (LATE + 1) * 4);
     for (let r = 0; r < SLOTS; r++) { const real = r > LEFT_WALL && r < RIGHT_WALL; if (real) px.set(MESH.spots[r-1], r * 4); px[r*4+3] = !full || full.has(r) ? 1 : 0; if (real) for (let k = 0; k < LATE; k++) px[(SLOTS * (k + 1) + r) * 4] = Math.max(-1, Math.min(1, values[k * 100 + r - 1])) }
-    const mark = light ? [.08, .137, .23] : [1, .92, .8]; gl.bindTexture(gl.TEXTURE_2D, this.colors); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, SLOTS, LATE + 1, 0, gl.RGBA, gl.FLOAT, px); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.setup(w, h);
-    const s = this.scale(w, h) / dpr; gl.uniform1f(at.ink, light ? 1 : 0); gl.uniform1f(at.px, dpr); gl.uniform1f(at.sel, set ? 0 : sel); gl.uniform1f(at.over, set ? 0 : over); gl.uniform3fv(at.mark, mark); gl.uniform3fv(at.warm, warm); gl.uniform3fv(at.cool, cool); gl.uniform3fv(at.spot, light ? [.72, .2, .11] : [1, .7, .43]); gl.uniform1f(at.lift, set ? 1 - v.rest : 0); gl.uniform1f(at.dense, 2 ** Math.round(Math.log2(Math.max(.25, s / 330)))); gl.uniform1f(at.fade, 1);
-    if (!set) { this.whole(this.skin); if (links.length) this.arc(links, w, h, dpr, mark); return }
+    const mark = light ? [.08, .137, .23] : [1, .92, .8]; gl.bindTexture(gl.TEXTURE_2D, this.colors); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, SLOTS, LATE + 1, 0, gl.RGBA, gl.FLOAT, px); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const s = this.scale(w, h) / dpr, dense = 2 ** Math.round(Math.log2(Math.max(.25, s / 330))); if (!set) { this.light(shots, clock); this.glassy(w, h, s, dpr, dense); return }
+    this.setup(w, h); const at = this.at; gl.uniform1f(at.ink, light ? 1 : 0); gl.uniform1f(at.px, dpr); gl.uniform1f(at.sel, set ? 0 : sel); gl.uniform1f(at.over, set ? 0 : over); gl.uniform3fv(at.mark, mark); gl.uniform3fv(at.hue, HOT[this.theme]); gl.uniform3fv(at.spot, light ? [.72, .2, .11] : [1, .7, .43]); gl.uniform1f(at.lift, set ? 1 - v.rest : 0); gl.uniform1f(at.dense, dense); gl.uniform1f(at.fade, 1);
     if (set.length === 1) { if (this.close?.region !== set[0]) { const m = closeUp(set[0]); this.close = this.load(m.data, m.index, this.close); this.close.region = set[0] } this.whole(this.close) }
     else { if (!this.shell) this.shell = this.load(body().data, body().index); this.range(this.shell, body().from, set.filter(r => r % RIGHT_WALL)); this.range(this.skin, MESH.from, set) }
     const rest = [...Array(SLOTS).keys()].filter(r => !set.includes(r)); if (v.rest > .01) this.glass(rest, v.rest);
@@ -214,18 +251,21 @@ class Brain {
   // Small brain in the corner that shows where the part belongs. It turns together with the part.
   locate(set, rest, dpr) {
     const gl = this.gl, m = this.map, w = m.clientWidth * dpr, h = m.clientHeight * dpr, x = m.offsetLeft * dpr, y = this.canvas.height - (m.offsetTop + m.clientHeight) * dpr; gl.viewport(x, y, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(x, y, w, h); gl.clear(gl.DEPTH_BUFFER_BIT);
-    this.setup(w, h, Math.min(w, h * this.tall(1.24)) * .48, {x: 0, y: 0, z: 0, open: 0}); gl.uniform1f(this.at.glass, 2); this.range(this.skin, MESH.from, set.filter(r => r % RIGHT_WALL)); this.glass(rest, 1.4); gl.disable(gl.SCISSOR_TEST);
+    this.setup(w, h, this.solid, Math.min(w, h * this.tall(1.24)) * .48, {x: 0, y: 0, z: 0, open: 0}); gl.uniform1f(this.at.glass, 2); this.range(this.skin, MESH.from, set.filter(r => r % RIGHT_WALL)); this.glass(rest, 1.4); gl.disable(gl.SCISSOR_TEST);
   }
-  // Curves above the surface from the chosen region to others, thicker for the first ones.
-  arc(links, w, h, dpr, mark) {
-    const gl = this.gl, [X, Y, E] = this.view.axes(), s = this.scale(w, h), o = this.view.open, out = [], flat = p => [dot(p, X) * s, dot(p, Y) * s, -dot(p, E) * .3];
-    const tri = (...v) => v.forEach(([x, y, z]) => out.push(2*x/w, 2*y/h, z, 0));
-    links.forEach(([from, to], rank) => {
-      const a = this.shift(from), b = this.shift(to), far = Math.hypot(a[0]-b[0], a[1]-b[1], a[2]-b[2]), line = [], wide = (2.6 - rank * .3) * dpr;
-      for (let i = 0; i <= 28; i++) { const t = i / 28, p = a.map((x, k) => x + (b[k] - x) * t), l = Math.hypot(...p) || 1, up = .035 + Math.sin(Math.PI * t) * (.1 + far * .3), r = Math.hypot(...a) * (1 - t) + Math.hypot(...b) * t; line.push(flat(p.map((x, k) => (x / l * (r + up)) * (1 - o) + (x + E[k] * up) * o))) }
-      for (let i = 0; i < 28; i++) { const [p, q] = [line[i], line[i+1]], l = Math.hypot(q[0]-p[0], q[1]-p[1]) || 1, nx = -(q[1]-p[1]) / l * wide / 2, ny = (q[0]-p[0]) / l * wide / 2, A = [p[0]+nx, p[1]+ny, p[2]], B = [p[0]-nx, p[1]-ny, p[2]], C = [q[0]+nx, q[1]+ny, q[2]], G = [q[0]-nx, q[1]-ny, q[2]]; tri(A, B, C, C, B, G) }
-      const end = line[28], R = 4.5 * dpr; for (let i = 0; i < 16; i++) { const a = i / 8 * Math.PI, b = (i + 1) / 8 * Math.PI; tri([end[0], end[1], end[2] - .02], [end[0] + Math.cos(a)*R, end[1] + Math.sin(a)*R, end[2] - .02], [end[0] + Math.cos(b)*R, end[1] + Math.sin(b)*R, end[2] - .02]) }
-    });
-    gl.useProgram(this.line); gl.bindVertexArray(this.thin); gl.bindBuffer(gl.ARRAY_BUFFER, this.arcs); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.STREAM_DRAW); gl.uniform3fv(this.lineMark, mark); gl.drawArrays(gl.TRIANGLES, 0, out.length / 4);
+  // Tells the shaders how long ago each click reached each region, and how strong it still was.
+  light(shots, clock) {
+    const gl = this.gl, hits = new Float32Array(SLOTS * 3 * 4).fill(-99, 0, SLOTS * 4);
+    shots.forEach((s, k) => { for (let r = 1; r < RIGHT_WALL; r++) if (s.when[r] < Infinity) { const left = KEEP ** s.hop[r]; hits[r*4+k] = clock - s.start - s.when[r]; hits[(SLOTS + r) * 4 + k] = left; hits[(SLOTS * 2 + r) * 4 + k] = s.hop[r] < HOPS ? left : 0 } });
+    gl.activeTexture(gl.TEXTURE1); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, SLOTS, 3, 0, gl.RGBA, gl.FLOAT, hits); gl.activeTexture(gl.TEXTURE0);
+    this.hush = shots.reduce((m, s) => { const age = clock - s.start; return Math.min(m, 1 - .78 * Math.max(0, Math.min(1, age / .2, (3.2 - age) / .6))) }, 1); // the simulated signal steps back while a click travels
+  }
+  // Back outlines, light inside, near surface: painted one over the other.
+  glassy(w, h, s, dpr, dense) {
+    const gl = this.gl, {sel, over, full} = this.state, ready = p => { this.setup(w, h, p); const at = this.at; gl.uniform1f(at.ink, this.theme === "light" ? 1 : 0); gl.uniform1f(at.sel, sel); gl.uniform1f(at.over, over); gl.uniform1f(at.lit, full ? 1 : 0); gl.uniform1f(at.hush, this.hush); gl.uniform3fv(at.hue, HOT[this.theme]); return at };
+    let at = ready(this.clear); gl.uniform1f(at.px, dpr); gl.uniform1f(at.dense, dense); gl.uniform1f(at.back, 2); if (this.theme === "light") gl.colorMask(false, false, false, false); this.whole(this.skin); gl.colorMask(true, true, true, true); gl.uniform1f(at.back, 1); // in the dark theme the inside starts dark, or the glow of the page washes it out
+    gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); this.whole(this.skin);
+    at = ready(this.fiber); gl.uniform2f(at.view, w, h); gl.uniform1f(at.wide, Math.max(1.1, s / 190) * dpr); gl.bindVertexArray(this.fan); gl.drawArrays(gl.TRIANGLES, 0, fibers().data.length / 12);
+    gl.enable(gl.DEPTH_TEST); at = ready(this.clear); gl.uniform1f(at.back, 0); this.whole(this.skin); gl.depthMask(true); gl.disable(gl.BLEND);
   }
 }

@@ -43,6 +43,21 @@ Seen at 1280 x 800 in both themes (from below, open), and in the dark theme also
 - Between the stored samples (50 per second) the page now uses a curve instead of straight lines.
 - Measured in Windows, RTX 2060, 1280 x 800, waiting for the graphics card: 0.8 ms per drawing, worst of 80 was 1.5 ms. Not measured on a phone.
 
+## Fourth round: a glass brain (same day)
+**Vinicios** still did not like the solid painted brain and asked for three different models. He chose "Vidro" (glass), liked how the threads move, asked for "algo mais rapido e interativo com o mouse e cliques", then for clearer contrast without losing the translucency, and approved it for the site. **Claude Code:** the three models (`design/modelos`), the drawing, the interaction and the light version for Atlas.
+
+This replaces the looks of the second and third rounds for the whole brain.
+
+- **Whole brain:** tinted glass in the dark theme, thin engraved paper in the light one. Light runs inside along the 2 strongest connections of each region (Hansen 2022), driven by the simulated signal of the region it leaves. Color only when that signal is well above the region's mean; "below the mean" has no color anymore.
+- **A part alone** stays solid, in the same colors, with the wave of the third round.
+- **Pointer:** the region under it lights up with its 5 strongest connections.
+- **Tap on the cover, on step 3 and in "see in the brain":** a white impulse (dark blue in Atlas) spreads along the 5 strongest connections of each region, up to 4 regions in a row, losing strength. On the cover, a link then opens that part. In Parts and in the lab a tap still takes the part out.
+- **The impulse is not simulation.** It walks the measured map. The page says so. Its speed, loss and number of steps, and the direction of all light, are drawing choices: the map has no direction.
+- **Time runs 12 times slower**, not 30. The connection arcs outside the brain are gone; the threads inside show the same five connections.
+- With "reduce motion" on, a tap sends no impulse.
+
+Measured in Windows, RTX 2060, 1280 x 800, waiting for the graphics card: cover 2.1 ms per drawing, worst of 50 was 3.9 ms. Nine pages at 390 px wide do not scroll sideways. 87 tests pass.
+
 ## Limits
 The page says the shape is an anonymous volunteer's, for drawing only, and that the simulation uses one value per region and group data. The volunteer's age and sex are not shown. Cerebellum, brainstem and deep structures are neither simulated nor drawn.
 

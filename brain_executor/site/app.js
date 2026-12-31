@@ -5,7 +5,7 @@ const store = { get: k => { try { return localStorage.getItem(k) } catch { retur
 const ROUTES = ["inicio", "percurso", "partes", "laboratorio", "condicoes", "metodo"], PAGES = [null, "path", "parts", "lab", "conditions", "method"], BANDS = ["delta_pct", "theta_pct", "alpha_pct", "beta_pct", "gamma_pct"];
 const still = matchMedia("(prefers-reduced-motion: reduce)"), system = matchMedia("(prefers-color-scheme: light)");
 let lang = store.get("lang") || ((navigator.language || "pt").startsWith("pt") ? "pt" : "en"), D = null, route = "inicio", step = 1, chosen = null, freed = false, pushed = 0, playing = !still.matches, time = 0, last = 0;
-const SLOW = 30, brains = {}, movies = {}; // one alpha wave takes about 3 seconds; faster than that the whole brain seems to flicker
+const SLOW = 12, brains = {}, movies = {}; // how much slower than real time
 const t = () => T[lang], num = (v, digits = 1) => v.toLocaleString(lang === "pt" ? "pt-BR" : "en", {minimumFractionDigits: digits, maximumFractionDigits: digits});
 const hz = n => num(D.scenarios[n].mean.peak_hz) + " Hz", mv = n => num(D.scenarios[n].mean.sd_mv) + " mV", title = n => D.scenarios[n]["title_" + lang];
 const heading = (tag, text) => el(tag, text);
@@ -32,7 +32,8 @@ const SHOWN = {cover: () => D.base, parts: () => D.base, now: () => chosen || D.
 const VIEWS = {cover: new View(), step: new View(), parts: new View(), lab: new View()}, viewOf = key => VIEWS[key] || VIEWS.lab; // the two brains of the lab turn together
 const pageView = () => VIEWS[{inicio: "cover", percurso: "step", partes: "parts"}[route] || "lab"];
 // The chosen part: scope says what a tap takes out, part is its number (0 = whole brain), apart = seen alone or lit in the whole brain.
-let scope = "region", part = 0, apart = true, over = 0, moving = false;
+let scope = "region", part = 0, apart = true, over = 0, moving = false, shots = [], clock = 0; // shots: clicks still travelling along the connections
+function fire(r) { if (still.matches) return; if (shots.length >= CLICKS) shots.shift(); shots.push(spread(r, clock)); wake() }
 const COUNT = {region: 100, net: 7, side: 2}, ALL = Array.from({length: 100}, (_, i) => i + 1);
 
 const parts = i => { const [, side, n, ...rest] = D.names[i - 1].split("_"), number = rest.pop(); return {side, net: n, area: rest.join("_"), number} };
@@ -45,7 +46,7 @@ const key = () => `${scope}/${part}`, one = () => scope === "region" ? part : 0;
 
 function paint() {
   if (!D || !MESH) return;
-  const lit = part && !(apart && route !== "percurso"), near = lit && one() ? D.links[part - 1].map(i => i + 1) : [], set = regionsOf(), state = {sel: one(), over, full: lit ? new Set([...set, ...near]) : null, links: near.map(i => [D.points[part - 1], D.points[i - 1]])};
+  const lit = part && !(apart && route !== "percurso"), near = lit && one() ? D.links[part - 1].map(i => i + 1) : [], set = regionsOf(), state = {sel: one(), over, full: lit ? new Set([...set, ...near]) : null, shots, clock};
   for (const box of all(".brain")) {
     if (!box.offsetParent) continue;
     const key = box.dataset.brain; let b = brains[key];
@@ -59,12 +60,13 @@ function aim(face) {
   if (part && apart) v.look([...(scope === "side" ? [part === 1 ? LEFT_WALL : RIGHT_WALL] : []), ...regionsOf()]); else { v.look(null); if (face && one()) v.face(D.points[part - 1]) }
 }
 function select(k, sc = scope, face = false) {
-  scope = sc; part = k; over = 0; for (const b of Object.values(brains)) if (b.tip) b.tip.hidden = true;
+  scope = sc; part = k; over = shots.length = 0; for (const b of Object.values(brains)) if (b.tip) b.tip.hidden = true;
   if (route === "partes" || route === "laboratorio") history.replaceState(null, "", `#${route}${part ? "/" + key() : ""}`);
-  aim(face); showRegion(); openText(); wake();
+  if (one() && (!apart || route === "percurso")) fire(part); aim(face); showRegion(); openText(); wake();
 }
+let told = 0; // region clicked on the cover
 function pick(r) {
-  if (route === "inicio") { if (r) { VIEWS.parts.set = null; VIEWS.parts.copy(VIEWS.cover); VIEWS.parts.goal = null; location.hash = `partes/region/${r}` } return }
+  if (route === "inicio") { if (r) { fire(r); told = r; showRegion() } return }
   if (route === "percurso") return select(r === part ? 0 : r, "region");
   if (pageView().set) return; // a part alone is only turned; the buttons leave it
   select(partWith(r));
@@ -87,7 +89,7 @@ function names(b) {
 }
 function tick(now) {
   const dt = Math.min(Math.max(now - last, 0), 100) / 1000; last = now; if (document.hidden) { moving = false; return } // the first frame can be older than `last`
-  let busy = playing; for (const v of Object.values(VIEWS)) busy = v.move(dt, still.matches) || busy; if (playing) time += dt / SLOW;
+  let busy = playing; for (const v of Object.values(VIEWS)) busy = v.move(dt, still.matches) || busy; if (playing) time += dt / SLOW; clock += dt; while (shots.length && clock - shots[0].start > 5) shots.shift(); if (shots.length) busy = true;
   const c = VIEWS.cover; if (playing && route === "inicio" && !c.turned && !c.goal && root.dataset.theme === "dark") c.yaw = HOME.dark[0] + Math.sin(time * SLOW / 9) * .45;
   paint(); if (busy) requestAnimationFrame(tick); else moving = false;
 }
@@ -131,10 +133,11 @@ function showParts() {
   if (!part) { facts.replaceChildren(el("p", s.choosetext[scope])); $("partwave").replaceChildren(); $("partwavecap").textContent = ""; return }
   const dl = el("dl", "", "pairs"); for (const [text, k, unit] of [[s.rhythmrest, "region_hz", " Hz"], [s.strength, "region_mv", " mV"]]) { const d = el("div"); d.append(el("dt", text), el("dd", span(D.base, k, unit))); dl.append(d) }
   facts.replaceChildren(dl); wave($("partwave"), D.base, regionsOf()); $("partwavecap").textContent = scope === "region" ? s.oneof : s.eachof;
-  if (one() && !apart) facts.append(el("h2", s.strongest), linkList(), el("p", s.linksabout, "quiet"));
+  if (one() && !apart) facts.append(el("h2", s.strongest), linkList(), el("p", `${s.linksabout} ${s.clicknote}`, "quiet"));
 }
 function showRegion() {
-  const s = t(); if (route === "inicio") { $("coverpick").textContent = s.hint; return } if (route === "partes") return showParts();
+  const s = t(); if (route === "inicio") {
+    const say = $("coverpick"); say.textContent = told ? regionName(told) + ". " : s.hintcover; if (!told) return; const a = el("a", s.seepart); a.href = `#partes/region/${told}`; a.onclick = () => { VIEWS.parts.set = null; VIEWS.parts.copy(VIEWS.cover); VIEWS.parts.goal = null }; say.append(a, el("small", s.clicknote)); return } if (route === "partes") return showParts();
   if (route === "percurso") { const p = $("steppick"); if (p) p.textContent = part ? fill(s.linked, regionName(part), D.links[part - 1].map(i => regionName(i + 1)).join("; ")) : s.hint; return }
   if (route !== "laboratorio") return;
   const name = chosen || D.base, here = $("labpick"), out = $("regioninfo"), set = part ? regionsOf() : undefined; walk(); maps(); list($("regionlist"));
@@ -144,7 +147,7 @@ function showRegion() {
   if (!part) out.replaceChildren(el("p", s.choosetext[scope]));
   else {
     const rows = [[s.rhythm, "region_hz", " Hz"], [s.strength, "region_mv", " mV"]].map(([text, k, unit]) => [text, span(D.base, k, unit), ...(chosen ? [span(name, k, unit)] : [])]);
-    out.replaceChildren(el("p", overline(), "quiet"), tableOf([s.inthis, s.rest, ...(chosen ? [label(chosen)] : [])], rows), ...(one() ? [el("h3", s.strongest), linkList(), el("p", s.linksabout, "quiet")] : []));
+    out.replaceChildren(el("p", overline(), "quiet"), tableOf([s.inthis, s.rest, ...(chosen ? [label(chosen)] : [])], rows), ...(one() ? [el("h3", s.strongest), linkList(), el("p", `${s.linksabout} ${s.clicknote}`, "quiet")] : []));
   }
   $("wavecap").textContent = part ? (one() ? fill(s.signalof, partName()) : s.eachof) : fill(s.signalof, regionName(D.wave_region + 1)); wave($("nowwave"), name, set); wave($("restwave"), D.base, set);
 }
@@ -167,7 +170,7 @@ function showStep() {
     limit.append(el("span", s.fire)); g.append(limit, level); g.setAttribute("aria-hidden", "true");
     [s.none, s.push, s.brake].forEach((x, i) => seg.append(choice(x, i === pushed, () => { pushed = i; level.className = "level" + ["", " up", " down"][i]; say.textContent = s.gauge[i]; [...seg.children].forEach((b, j) => b.setAttribute("aria-pressed", j === i)) })));
     box.append(g, seg, say); v.append(box);
-  } else if (step === 3) { const say = el("p", s.hint); say.id = "steppick"; say.setAttribute("aria-live", "polite"); v.append(brain(), tools(VIEWS.step, ["left", "top", "right", "inside"]), say, el("p", s.linksabout, "quiet"), el("p", s.slow, "quiet"), pause()) }
+  } else if (step === 3) { const say = el("p", s.hint); say.id = "steppick"; say.setAttribute("aria-live", "polite"); v.append(brain(), tools(VIEWS.step, ["left", "top", "right", "inside"]), say, el("p", `${s.linksabout} ${s.clicknote}`, "quiet"), el("p", s.slow, "quiet"), pause()) }
   else if (step === 4) {
     const box = el("div", "", "stack"), seg = el("div", "", "seg"), pair = el("div", "", "pair"), say = el("p"); say.setAttribute("aria-live", "polite");
     const side = (name, text, old) => { const d = el("div"), w = el("div", "", "wave" + (old ? " old" : "")); d.append(el("p", text, "quiet"), el("p", hz(name), "num"), w); wave(w, name); return d };
@@ -237,7 +240,7 @@ function render() {
   ({percurso: showStep, partes: () => { showParts(); paint() }, laboratorio: showLab, condicoes: showConditions, metodo: showMethod}[route] || showCover)();
 }
 function go(focus = true) {
-  const [r, n, k] = location.hash.slice(1).split("/"); if (r === "conteudo") return; route = ROUTES.includes(r) ? r : "inicio"; if (route === "percurso") step = Math.min(5, Math.max(1, Math.floor(+n) || 1)); over = part = 0; if (r === "percurso") scope = "region";
+  const [r, n, k] = location.hash.slice(1).split("/"); if (r === "conteudo") return; route = ROUTES.includes(r) ? r : "inicio"; if (route === "percurso") step = Math.min(5, Math.max(1, Math.floor(+n) || 1)); over = part = told = shots.length = 0; if (r === "percurso") scope = "region";
   if (D && (r === "partes" || r === "laboratorio") && COUNT[n] && +k >= 1 && +k <= COUNT[n]) { scope = n; part = Math.floor(+k) } apart = true; if (D) aim();
   $("nav").classList.remove("open"); $("menu").setAttribute("aria-expanded", false); render(); if (focus) { scrollTo(0, 0); const h = document.querySelector("main>section:not([hidden]) h1"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}) } }
 }
@@ -255,6 +258,6 @@ go(false);
 (async () => {
   try {
     const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(`${u}: ${r.status}`); return r }, [d, b] = await Promise.all([get("data.json").then(r => r.json()), get("brain.bin.gz").then(unpack)]);
-    D = d; readMesh(b); MESH.spots = D.points; const tops = Object.values(d.scenarios).filter(s => s.movie).map(s => s.top_mv); D.color_mv = d.scenarios[d.base].top_mv * .75; D.wave_mv = Math.max(...tops) * .8; go(false); run();
+    D = d; readMesh(b); MESH.spots = D.points; MESH.links = D.links; const tops = Object.values(d.scenarios).filter(s => s.movie).map(s => s.top_mv); D.color_mv = d.scenarios[d.base].top_mv * .75; D.wave_mv = Math.max(...tops) * .8; go(false); run();
   } catch (e) { console.error(e); problem("failed") }
 })();
