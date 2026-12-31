@@ -5,7 +5,7 @@ import {DatabaseSync} from "node:sqlite";
 const folder = process.argv[2] + "/", load = f => import(pathToFileURL(folder + f)), {guard} = await load("checks.js"), w = await load("worker.js"), worker = w.default;
 const cases = JSON.parse(readFileSync(0, "utf8")), g = guard(JSON.parse(readFileSync(folder + "material.json", "utf8")).guard), out = {};
 out.crisis = cases.questions.map(q => g.crisis(q)); out.health = cases.questions.map(q => g.health(q)); out.words = cases.questions.map(q => w.words(q));
-out.level = cases.levels.map(q => g.level(q)); out.study = cases.levels.map(q => g.studyPart(q)); out.unsafe = cases.unsafe.map(a => g.unsafe(a)); out.instead = cases.levels.slice(0, 80).map(q => g.stays(q, "pt")?.instead ?? null);
+out.basic = cases.basics.map(q => [g.basic(q), g.basic(q, true)]); out.level = cases.levels.map(q => g.level(q)); out.study = cases.levels.map(q => g.studyPart(q)); out.unsafe = cases.unsafe.map(a => g.unsafe(a)); out.instead = cases.levels.slice(0, 80).map(q => g.stays(q, "pt")?.instead ?? null);
 out.numbers = cases.answers.map(([a, m]) => g.unknownNumbers(a, m)); out.links = cases.answers.map(([a, m]) => g.unknownLinks(a, m)); out.uncertain = cases.cited.map(([a, t]) => g.uncertain(a, t));
 out.search = cases.searches.map(([q, l]) => w.search(q, l).map(d => d.slice(0, 2)));
 

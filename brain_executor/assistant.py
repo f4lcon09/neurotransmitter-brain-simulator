@@ -1,4 +1,4 @@
-"""AI assistant (Groq) that answers from this repository's guides and notebook.
+"""AI assistant (Groq) that answers from the guides of this repository that do not lean on OpenStax.
 
 It is not a trained model: for each question the closest passages are picked and sent
 along, because the free plan is small (8,000 tokens per minute were listed on
@@ -48,6 +48,11 @@ Rules:
 - Answer in {language}, in short plain sentences, explaining technical terms once and keeping names such as A4B2 in their standard form. Write plain text, without Markdown."""
 
 
+FROM_GUIDE = {"pt": "Isto é explicado no capítulo {} do guia simples da demo, sem IA.", "en": "Chapter {} of the simple guide of the demo explains this, without AI."}
+NOTHING = {"pt": "Não achei nada sobre isso nos guias que a IA pode ler: 4 (condições), 5 (interfaces cérebro-computador) e 7 (o modelo). O básico está nos guias 1 a 3, na pasta pt-BR. A IA não lê esses porque eles usam livros da OpenStax, que não permite esse uso sem autorização.",
+           "en": "I found nothing about this in the guides the AI may read: 4 (conditions), 5 (brain-computer interfaces) and 7 (the model). The basics are in guides 1 to 3, in the en folder. The AI does not read them because they use OpenStax books, and OpenStax does not allow that use without permission."}
+
+
 class AssistantError(Exception):
     """A problem to show to the user, already in PT-BR / EN."""
 
@@ -72,7 +77,11 @@ def words(text):
 
 @lru_cache
 def passages(lang):
-    """[(file, heading, intro, text)] of the guides and notebook in one language.
+    """[(file, heading, intro, text)] of what the AI may read, on this computer and in the public demo.
+
+    A file that cites OpenStax is left out whole: the pages of its books forbid feeding them to generative
+    AI, and a summary may lean on a book cited further up. Today guides 4, 5 and 7 are left. People get the
+    basics from the short chapters of the site (checks.basic), which never go to the AI.
 
     A long section is split. Its first paragraph often says how the sources were read,
     so the later pieces carry it as `intro` and the evidence level is not lost.
@@ -80,7 +89,10 @@ def passages(lang):
     out = []
     for path in sorted((ROOT / FOLDERS[lang]).glob("0[0-57]-*.md")):
         heading, block, first, intro = "", "", "", ""
-        for part in re.split(r"\n\s*\n", path.read_text(encoding="utf-8")):
+        whole = path.read_text(encoding="utf-8")
+        if "openstax" in whole.lower():
+            continue
+        for part in re.split(r"\n\s*\n", whole):
             title = re.match(r"#+\s*(.+)", part)
             if block and (title or len(block) + len(part) > CHUNK):
                 out.append((path.name, heading, intro, block))
@@ -240,8 +252,13 @@ def ask(question, lang="pt", history=(), notes=()):
     if checks.crisis(question):  # never sent to the AI
         return {"answer": checks.HELP[lang], "notices": [], "sources": [], "notes": [], "help": True}
     previous = history[-1][0] if history else ""
+    chapter = checks.basic(question)
+    if chapter:  # explained in the simple guide: no AI. The page keeps `guide` replies out of what is sent later
+        return {"answer": FROM_GUIDE[lang].format(chapter), "notices": [], "sources": [], "notes": [], "guide": True, "chapter": chapter}
     found = search(question, lang, previous=previous)
     used = pick_notes(question, notes, previous)
+    if not (found or used or history or named_scenarios(question)):  # nothing to read: the AI would answer from memory
+        return {"answer": NOTHING[lang], "notices": [], "sources": [], "notes": [], "guide": True}
     messages = build_messages(question, lang, found, history, used)
     answer = tidy(call(messages))
     material = messages[-1]["content"].partition(END)[0]

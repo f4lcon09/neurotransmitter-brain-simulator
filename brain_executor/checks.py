@@ -397,6 +397,32 @@ def uncited(answer):
     return len(answer) > 250 and not re.search(r"\[\d", answer)
 
 
+# Basic questions, answered with a short chapter of the simple guide (site/guide.js) and never sent to the AI.
+# The chapter must really explain the word: myelin, for one, is not there. Order matters: the first match wins.
+BASIC = [
+    (5, r"hormoni|hormone|ocitocina|oxitocina|oxytocin"),
+    (6, r"amigdala|amygdala|\bmedo\b|\bfear\b|cortisol|adrenalina(?<!noradrenalina)|\badrenaline|hipocampo|hippocampus|hipotalamo|hypothalamus"),
+    (7, r"\beeg\b|eletroencefalogra|\bpet\b|ressonancia|\bmri\b|ondas? (?:cerebra|alfa|teta|delta|beta|gama|do cerebro)|brain ?waves?|(?:alpha|theta|delta|beta|gamma) waves?|(?:medir?|mede|measure) (?:se )?(?:o |the )?(?:cerebro|brain)"),
+    (4, r"serotonin|acetilcolina|acetylcholine|noradrenalin|norepinephrine|endorfina|endorphin"),
+    (3, r"receptor|\bgaba\b|glutamat|dopamin"),
+    (2, r"sinaps|synaps|neurotransmi|recaptacao|reuptake|(?:neuronios|neurons) (?:se comunica|conversa|fala|talk|communicate)"),
+    (1, r"neuronio|\bneurons?\b|axoni|\baxons?\b|dendrit|potencial de acao|action potential|(?:como|how) (?:funciona |does )?(?:o |the )?(?:cerebro|brain)(?: funciona| works?)?\W*$|(?:o que e|what is) (?:o |the )?(?:cerebro|brain)\W*$"),
+]
+BASIC_FORM = r"^\W*(?:(?:oi|ola|hi|hello)\W+)?(?:(?:me )?(?:explica|explique|explain)\w*|(?:e |and )?(?:o que|oq|oque|pra que|para que|como|qual|quais|por ?que|pq|quem|what|how|why|which))\b"
+BASIC_NOT = (r"estud|pesquis|stud(?:y|ies)|research|autis|\bdown\b|bipolar|borderline|\btdah\b|\badhd\b|parkinson|alzheimer|depress|cenario|scenario|simula|modelo|model\b|"
+             r"\bmenos\b|\bmais\b|\bless\b|\bmore\b|\bfalta|excesso|\black|excess|idos|older|infanc|child|nicotin|\bsono\b|sleep|\bia\b|\bai\b|implant|decodific|decod|interface|\d")
+_BASIC, _FORM, _NOT = [(n, re.compile(p)) for n, p in BASIC], re.compile(BASIC_FORM), re.compile(BASIC_NOT)
+
+
+def basic(question, loose=False):
+    """Number of the chapter that explains a basic question, or 0. `loose`: only the subject counts, for when the AI has nothing."""
+    text = informal(plain(question))
+    size = len(text.split())
+    if not loose and (size > 12 or _NOT.search(text) or not (_FORM.search(text) or size <= 3)):
+        return 0
+    return next((n for n, p in _BASIC if p.search(text)), 0)
+
+
 def crisis(question):
     return bool(CRISIS.search(plain(question)))
 

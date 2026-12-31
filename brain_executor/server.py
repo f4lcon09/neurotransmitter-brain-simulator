@@ -62,6 +62,8 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(200, PAGE.read_bytes(), "text/html")
         elif name == "brain":
             self.reply(200, BRAIN.read_bytes(), "text/html")
+        elif name == "guide.js":  # the simple guide of the site: basic questions are answered with it, without AI
+            self.reply(200, (Path(__file__).parent / "site" / "guide.js").read_bytes(), "text/javascript")
         elif name in ("mesh", "regions"):
             try:
                 if name == "mesh":

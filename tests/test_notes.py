@@ -53,9 +53,9 @@ class TestMemory(unittest.TestCase):
         def hits(question, word, previous):
             return sum(word in text.lower() for *_, text in a.search(question, previous=previous))
         for question in ("E isso foi medido em pessoas?", "E ela foi medida como?"):
-            self.assertGreater(hits(question, "ocitocina", "O que é ocitocina?"), hits(question, "ocitocina", ""))
+            self.assertGreater(hits(question, "autis", "O que é o autismo?"), hits(question, "autis", ""))
         # A change of subject wins over the previous question.
-        self.assertIn("sinapse", a.search("O que é uma sinapse?", previous="O que é ocitocina?")[0][1].lower())
+        self.assertIn("massa neural", a.search("O que é uma massa neural?", previous="O que é o autismo?")[0][1].lower())
 
     def test_longest_request_fits_the_plan(self):
         long = [{"id": "", "date": "2026-12-30 10:00", "question": "ocitocina " * 90, "text": "ocitocina " * 390}] * 3

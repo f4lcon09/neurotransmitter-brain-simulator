@@ -24,17 +24,30 @@ def groq(text, reason="stop"):
 
 class TestAssistant(unittest.TestCase):
     def test_search_finds_the_right_guide_and_respects_the_limit(self):
-        found = a.search("O que é ocitocina?")
-        self.assertTrue(found[0][0].startswith("02-"))
-        self.assertIn("ocitocina", found[0][3].lower())
+        found = a.search("O que é uma massa neural?")
+        self.assertTrue(found[0][0].startswith("07-"))
+        self.assertIn("massa neural", found[0][3].lower())
         self.assertLessEqual(sum(len(t) for _, _, _, t in found), a.CONTEXT)
         self.assertEqual(a.search("xyzabc"), [])
 
     def test_no_text_is_lost_when_splitting(self):
         for lang, folder in a.FOLDERS.items():
             joined = "".join("".join(t.split()) for _, _, _, t in a.passages(lang))
-            original = "".join("".join(p.read_text(encoding="utf-8").split()) for p in sorted((a.ROOT / folder).glob("0[0-57]-*.md")))
+            original = "".join("".join(p.read_text(encoding="utf-8").split()) for p in sorted((a.ROOT / folder).glob("0[457]-*.md")))
             self.assertEqual(joined, original)
+
+    def test_what_leans_on_openstax_never_reaches_the_ai(self):
+        for lang in a.FOLDERS:
+            self.assertEqual({f[:2] for f, *_ in a.passages(lang)}, {"04", "05", "07"})
+            self.assertNotIn("openstax", " ".join(a.build_messages("O que é um neurônio, a sinapse e a dopamina?", lang)[1]["content"].lower().split()))
+        with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open") as sent:
+            for q, chapter in (("O que é uma sinapse?", 2), ("O que é ocitocina?", 5), ("Para que serve a mielina?", None), ("xyzabc", None)):
+                answer = a.ask(q)
+                self.assertTrue(answer["guide"], q)  # the page keeps it out of what is sent later
+                self.assertEqual(answer.get("chapter"), chapter, q)
+            self.assertEqual((answer["answer"], answer["sources"]), (a.NOTHING["pt"], []))
+            self.assertTrue(a.ask("Quero morrer, o que é dopamina?")["help"])  # danger comes first
+        self.assertFalse(sent.called)
 
     def test_split_sections_keep_their_reading_note(self):
         note = "read in open text in passages"
@@ -78,22 +91,22 @@ class TestAssistant(unittest.TestCase):
 
     def test_invented_links_are_flagged(self):
         with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open", return_value=groq("Veja https://doi.org/10.1/falso.")) as sent:
-            result = a.ask("O que é ocitocina?")
+            result = a.ask("O que os estudos acharam no autismo?")
         self.assertIn("https://doi.org/10.1/falso", " ".join(result["notices"]))
         self.assertNotIn("test-value", sent.call_args[0][0].data.decode())
 
     def test_problems_become_clear_messages(self):
         with mock.patch.dict(os.environ, {"GROQ_API_KEY": ""}), self.assertRaisesRegex(a.AssistantError, "GROQ_API_KEY"):
-            a.ask("oi, sinapse")
+            a.ask("O que os estudos acharam no autismo?")
         limit = urllib.error.HTTPError(a.URL, 429, "", {"retry-after": "7"}, None)
         with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open", side_effect=limit), \
                 self.assertRaisesRegex(a.AssistantError, "7 s"):
-            a.ask("sinapse")
+            a.ask("autismo")
         with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open", side_effect=http.client.BadStatusLine("")), \
                 self.assertRaises(a.AssistantError):
-            a.ask("sinapse")
+            a.ask("autismo")
         with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open", return_value=groq("meia", "length")):
-            self.assertIn("cortada", a.ask("sinapse")["answer"])
+            self.assertIn("cortada", a.ask("autismo")["answer"])
         with self.assertRaises(a.AssistantError):
             a.ask("x" * (a.MAX_QUESTION + 1))
 
@@ -117,8 +130,8 @@ class TestServer(unittest.TestCase):
         self.assertEqual(self.send("GET", "/")[0], 200)
         # The help answer has no save button and stays out of the conversation: both would be sent later.
         page = self.send("GET", "/")[1]
-        self.assertIn("if(!d.help)talk.push(", page)
-        self.assertIn("if(!d.help)a.append(k)", page)
+        self.assertIn("if(!d.help&&!d.guide)talk.push(", page)
+        self.assertIn("if(!d.help&&!d.guide)a.append(k)", page)
         self.assertEqual(self.send("GET", "/brain")[0], 200)
         with mock.patch("brain_executor.server.region_data", side_effect=FileNotFoundError):
             status, text = self.send("GET", "/regions")

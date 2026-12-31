@@ -13,12 +13,18 @@ function showAsk(chapter) {
   const privacy = el("p", s.askprivacy, "quiet"); privacy.id = "askprivacy"; const head = [el("h1", s.asktitle), el("p", s.asklead, "lead")];
   if (chapter) { const p = el("p", "", "quiet"), a = el("a", `${chapter}. ${GUIDE[lang].chapters[k].t}`); a.href = `#guia/${chapter}`; p.append(s.fromchapter + " ", a); head.unshift(p) }
   if (!ASK_URL) return box.replaceChildren(...head, el("p", s.asknot));
-  for (const q of SUGGEST[lang][k] || Object.values(SUGGEST[lang]).map(x => x[0])) { const b = el("button", q); b.type = "button"; b.onclick = () => { field.value = q; field.focus() }; ideas.append(b) }
+  for (const q of SUGGEST[lang][k] || [lang === "pt" ? "O que é um neurônio?" : "What is a neuron?", ...Object.values(SUGGEST[lang]).map(x => x[0])]) { const b = el("button", q); b.type = "button"; b.onclick = () => { field.value = q; field.focus() }; ideas.append(b) }
   field.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit() } };
   form.onsubmit = async e => { e.preventDefault(); const q = field.value.trim(); if (!q || asking) return; asking = {}; const mine = asking; send.disabled = true; out.replaceChildren(el("p", s.thinking, "quiet"));
-    let r; try { const g = await guarded(); r = g.stays(q, lang) || await fetch(ASK_URL, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q, lang}), signal: AbortSignal.timeout(60000)}).then(x => x.json()) } catch (error) { console.error(error); r = {state: "off"} }
+    let r; try { const g = await guarded(); const chapter = g.basic(q); r = g.stays(q, lang) || (chapter ? {state: "guide", chapter} : null) || await fetch(ASK_URL, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q, lang}), signal: AbortSignal.timeout(60000)}).then(x => x.json()); if (r.state === "nothing") r.chapter = g.basic(q, true) } catch (error) { console.error(error); r = {state: "off"} }
     if (asking === mine) asking = null; send.disabled = false; if (!out.isConnected) return; answered(out, q, r) };
   const row = el("div", "", "go"); row.append(send, left); form.append(name, field, privacy, row); box.replaceChildren(...head, form, el("p", s.ideas, "quiet"), ideas, out); guarded().catch(() => {});
+}
+// A chapter of the simple guide, as it is: people may read it, the AI does not get it.
+function explained(chapter) {
+  const s = t(), c = GUIDE[lang].chapters[chapter - 1], box = el("div", "", "reply"), a = el("a", fill(s.openchapter, chapter)), p = el("p"); a.href = `#guia/${chapter}`; p.append(a);
+  box.append(...c.p.map(x => rich("p", x))); if (c.list) { const ul = el("ul"); for (const [name, text] of c.list) ul.append(el("li", `${name}: ${text}`)); box.append(ul) } if (c.after) box.append(rich("p", c.after));
+  return [el("h2", c.t), box, rich("p", `**${s.cannot}:** ${c.n}`), p];
 }
 // Everything from outside is written as text, never as HTML.
 function answered(out, q, r) {
@@ -29,6 +35,7 @@ function answered(out, q, r) {
     parts.push(lines(r.answer, "reply")); const ideas = el("div", "", "ideas"); // general questions, to be sent only if the person wants
     for (const x of r.instead || []) { const b = el("button", x); b.type = "button"; b.onclick = () => { const f = $("question"); f.value = x; f.focus() }; ideas.append(b) } if (ideas.children.length) parts.push(ideas);
   }
+  else if (r.chapter) parts.push(el("p", r.state === "guide" ? s.fromguide : s.fromguidenear, "quiet"), ...explained(r.chapter));
   else parts.push(el("p", s.askstate[r.state] || s.askstate.off));
   if (r.sources?.length && r.state !== "help") {
     r.sources.forEach(x => { const li = el("li"), d = el("details"), a = el("a", s.readall); a.href = x.url; a.rel = "noopener"; d.append(el("summary", `${x.title}: ${x.section}`), el("p", x.text + "…"), a); li.append(d); list.append(li) }); parts.push(el("h3", r.state === "ok" ? s.passagesused : s.passagesnear), list);

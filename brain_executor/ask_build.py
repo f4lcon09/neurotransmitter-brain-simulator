@@ -32,20 +32,11 @@ def guard():
             "levels": [[name, pattern.pattern] for name, pattern in checks.LEVELS], "study": checks.STUDY.pattern, "person": checks.PERSON.pattern, "kin": checks.KIN.pattern,
             "simulator": checks.SIMULATOR.pattern, "care": checks.CARE.pattern, "asks": checks.ASKS.pattern, "brain": checks.BRAIN.pattern, "unsafe": checks.UNSAFE.pattern,
             "short": checks.SHORT, "replies": {"crisis": checks.HELP, "crisis_other": checks.HELP_OTHER, "urgent": checks.URGENT_HELP, "trick": checks.TRICK_REPLY, **checks.DOCTOR},
-            "careNote": checks.CARE_NOTE, "instead": checks.INSTEAD, "insteadAny": checks.INSTEAD_ANY}
-
-
-def allowed(lang):
-    """Passages the public AI may read: only from files that never cite OpenStax, whose pages forbid feeding the books to generative AI.
-
-    The whole file is left out, not the paragraph, because a summary may lean on a book cited further up.
-    """
-    folder = assistant.ROOT / assistant.FOLDERS[lang]
-    return [d for d in assistant.passages(lang) if "openstax" not in (folder / d[0]).read_text(encoding="utf-8").lower()]
+            "careNote": checks.CARE_NOTE, "basic": checks.BASIC, "basicForm": checks.BASIC_FORM, "basicNot": checks.BASIC_NOT, "instead": checks.INSTEAD, "insteadAny": checks.INSTEAD_ANY}
 
 
 def index(lang):
-    docs = allowed(lang)
+    docs = assistant.passages(lang)
     counts = [Counter(assistant.words(f"{h} {t}")) for _, h, _, t in docs]
     words = {}
     for i, c in enumerate(counts):

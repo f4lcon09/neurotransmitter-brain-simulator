@@ -33,6 +33,11 @@ export function guard(g) {
       return {state: ["own", "other", "judge"].includes(name) ? "health" : name === "trick" ? "trick" : "help", answer: text, instead: name === "trick" || g.replies.own[lang] && ["own", "other", "judge"].includes(name) ? [...own ? [own[0].toUpperCase() + own.slice(1) + "?"] : [], ...topic ? [topic[k]] : [], g.insteadAny[k - 1]] : []};
     },
     unsafe: answer => /^[^A-Za-z0-9]*PERSON\s*(?:[.\]*:\n]|$)/i.test(answer) || unsafe.test(plain(answer)),
+    basic(question, loose = false) { // the chapter of the simple guide that explains it, or 0
+      const t = informal(plain(question)), size = t.split(/\s+/).filter(Boolean).length;
+      if (!loose && (size > 12 || make(g.basicNot).test(t) || !(make(g.basicForm).test(t) || size <= 3))) return 0;
+      return (g.basic.find(([, p]) => make(p).test(t)) || [0])[0];
+    },
     // The model said that the guides do not answer, or answered without pointing at any passage: that comes from its memory.
     nothing: answer => /^[^A-Za-z0-9]*NOTHING\b/.test(answer) || !/\[\d/.test(answer),
     crisis: question => crisis.test(plain(question)),
