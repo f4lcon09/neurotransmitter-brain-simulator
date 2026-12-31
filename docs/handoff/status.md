@@ -128,3 +128,4 @@
 - Not done: Deco 2018, Gendra 2024; CBIG repo license; source of "0.886/√N".
 - For Code: do not cite Schaefer 2018 as the source of the 100-parcel map in code/UI text without "100-parcel version from the project repository".
 - Files touched: audit-I-edge-reads.md, both notebooks (Schaefer origin and unread lists), status.md. No code changed.
+- 2026-12-31 04:11 (Claude Code): the gap between the two alpha shares (39% and 44 to 48%) comes from subtracting the electrode average again in `lemon.py`, not from the electrode summary; 027 did not say so. Published theta and beta directions would turn the older-adults label into "disagrees"; Vinicios decides. See `029-alpha-share-and-reference.md`.
