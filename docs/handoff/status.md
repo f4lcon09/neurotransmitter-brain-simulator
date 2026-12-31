@@ -140,3 +140,8 @@
 - Failed: doi.org fetch for Barry & De Blasio 2017 blocked; stays "abstract only". No open copy checked.
 - Open: df=43 vs 21+24 participants unexplained [check in browser]; whether 39.0% used stored signal; label decision (Vinicios).
 - Files touched: docs/handoff/029-answer.md, 030-answer.md, status.md. No code, scenarios or notebooks changed.
+
+## 2026-12-31 (chat Claude) — PDFs and Jabès from real text
+- Done: 63 open-access PDFs downloaded to the user's disk (D:\Claudinho\PDFs_fontes); Deco 2018 read in full text (Eq. 12: g' = 1 + sE x 5-HT2A density, E-pool slope only; sE ~ 0.2); Jabès 2021 read from PDF text (see 030-answer addendum).
+- Failed/open: 46 PDFs refused by publisher sites (retry agents running), 21 have no open copy; Gendra 2024 thesis PDF sits behind the UPF repository's bot-check and was not fetched; Barry & De Blasio 2017 still abstract only.
+- Files touched: docs/handoff/030-answer.md, status.md. No code changed.

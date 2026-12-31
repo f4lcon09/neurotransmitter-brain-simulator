@@ -21,3 +21,11 @@ Not read. The doi.org fetch was blocked by the tool, and I did not look for an o
 - **Beta: supports the direction (higher in older).** Read depth: passages. p=0.001, band 14-28 Hz close to ours.
 
 By the rule in 030, both supported means Code brings the `eeg_expected.json` change to Vinicios and the label becomes "disagrees". Vinicios decides. Neither the beta rise nor the theta fall is evidence about E/I balance (CLAUDE.md rule).
+
+## Addendum (chat Claude, 2026-12-31): read from the PDF text
+Source: open-access PDF of Jabès 2021 (doi 10.3389/fnagi.2021.704362), text extracted with pdftotext on the user's computer; read depth now **full text** for the results quoted below (figures and supplement not read).
+- Relative theta, eyes closed: young > older, t(43) = 2.310, p = 0.026, ds = 0.690 (eyes open: p < 0.001). Relative beta, eyes closed: young < older, t(43) = 3.545, p = 0.001, ds = 1.059.
+- Groups: 21 young (20-30 y) and 24 older (65-75 y); df = 43 follows from 21 + 24 - 2.
+- The authors state they applied **no correction for multiple comparisons** on purpose (citing Rothman 1990 and Saville 1990).
+- No mention of EMG or muscle artefact was found in the extracted text (searched "EMG", "muscle").
+- Confirms 030's earlier points: theta is individualized (not fixed 4-8 Hz), so only the direction is comparable with ours.
