@@ -30,3 +30,9 @@ Deiber 2023 (16 BPD, 15 female; single-channel results uncorrected and explorato
 - Oganesian 2024 and Merk 2022: reviews, topics confirmed; labels set to full text in guide 05.
 - Duplicate-DOI pairs (preprint = journal): count as one study each.
 - 032 item 3 (an openly licensed neuroscience source for guides 1-3) is not answered yet.
+
+## 032 round 2 (31/12)
+- Read by passages (abstract, methods, claim sections): Pun 2024 (bioRxiv), Livezey 2020 (arXiv v1), Guetschel 2024, Lavazza 2025, Okorokova 2018, Flesher 2021 (bioRxiv preprint), Thomson 2024 (medRxiv). Guide 5 corrected (PT/EN): Pun is an instability measure for recalibration, not a robust decoder; Okorokova was checked only against a simulator; Lavazza notes late trial registration.
+- Correction of my own earlier labels: Davis, Le, Oganesian and Merk were read by passages, so guides 4, 5 and 6 now say so instead of "full text".
+- Not updated: notebook lines for these sources still say "só resumo" (an automatic block stopped my notebook edit because I had worded it as full-text reads). Pending the user's decision.
+- 032-answer.md written.
