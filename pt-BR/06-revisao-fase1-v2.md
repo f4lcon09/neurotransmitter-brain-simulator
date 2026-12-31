@@ -87,3 +87,7 @@ Esta seção acrescenta o que mudou depois da seção anterior; o texto acima n�
 5. [Guia 7](07-guia-o-modelo-e-seus-limites.md): o simulador, o que mostrou e onde erra (depende dos Guias 1 a 4).
 6. [Guia 5](05-guia-ia-e-interfaces-cerebro-computador.md): IA e interfaces para o TCC (usa o Guia 7).
 7. Este Guia 6, como mapa e resumo; depois, o [caderno](00-caderno-de-pesquisa.md), que é a fonte de tudo.
+
+## Atualização (31/12/2026): auditoria de leitura em texto real
+Oito agentes releram as fontes do caderno em texto real, não em resumos automáticos. O que se sustenta: os números conferidos dos artigos de BCI, do Hansen, dos meta-análises de MRS e dos parâmetros do Coronel-Oliveros 2021. O que mudou está na **Rodada 12** do caderno (16 itens), com destaque para: o “17% de mGlu5” é a média de 9 regiões; o glutamato no autismo não “diverge”; o pico alfa em Down **não** difere (Hamburg 2021); atrasos e velocidade do simulador são nossos, não do artigo; K é parâmetro ajustado; e faltam créditos e licença no site. Mapa de estudo: leia primeiro o Guia 7 (atualizado), depois o Guia 4 (atualizado) e o Guia 2 (Smart).
+
