@@ -130,3 +130,5 @@
 - Not done: Deco 2018, Gendra 2024; CBIG repo license; source of "0.886/√N".
 - For Code: do not cite Schaefer 2018 as the source of the 100-parcel map in code/UI text without "100-parcel version from the project repository".
 - Files touched: audit-I-edge-reads.md, both notebooks (Schaefer origin and unread lists), status.md. No code changed.
+
+- 2026-12-31 04:13 (Claude Code): Vinicios wants Jabès 2021 read in full before the older-adults label is decided. Seven points to check: `030-read-jabes-2021.md`. Label and `eeg_expected.json` unchanged.
