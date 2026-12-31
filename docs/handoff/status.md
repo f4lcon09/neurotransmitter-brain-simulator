@@ -89,3 +89,9 @@
 - 2026-12-31 (chat Claude): confirmed for 021/022. `data/schaefer` in the Hansen repo is a 100x100 symmetric 0-1 weighted network (22.7% density) consistent with the paper's consensus network; source people only by the paper's statement. FreeSurfer Part B read from LICENSE.txt: the prefaced sentence is required in every copy. Code untouched.
 - 2026-12-31 01:49 (Claude Code, design session): the lab lets the visitor choose 10, 20 or 30%; less glutamate changes regime at 30% (3.9 Hz). The demo has a simple guide of ten chapters from our guides; review asked. Next: the Groq assistant in the public demo. Details and requests: `024-sizes-and-simple-guide.md`.
 - 2026-12-31 01:57 (Claude Code, design session): the public assistant is ready to connect (Cloudflare worker that holds the Groq key, page `#perguntar`), tested only with a fake Groq. Not connected, not published: it needs the account and key of Vinicios. Details and requests: `026-public-assistant.md`.
+
+- 2026-12-31 (chat Claude): Hansen LICENSE.md read in full (437 lines): CC BY-NC-SA 4.0 legal code, no added terms found; not diffed against the official text. Correction appended to `021-answer.md`. Code untouched.
+
+- 2026-12-31 (chat Claude): Vinicios approved using Hansen 2022 and the other open-license data openly. Conditions recorded at the end of `021-answer.md` (credit, modification note, derived data under CC BY-NC-SA 4.0, original code/text licensed separately). Code untouched.
+
+- 2026-12-31 (chat Claude): answered 020 in `020-answer.md`: science review of `design/PROPOSTA-DEMO.md` (6 sentences to reword, licence section out of date) and LEMON (PDDL on INDI page, no registration, ~55 MB per preprocessed person, 1-45 Hz band-pass, minimal plan for band shares). Not read: HCP data-use terms, LEMON agreement text. 023 requests still open. Code untouched.
