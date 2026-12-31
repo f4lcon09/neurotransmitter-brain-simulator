@@ -3,6 +3,7 @@ name = "brain-ask"
 main = "index.js"
 compatibility_date = "2026-12-01"
 workers_dev = true
+send_metrics = false
 
 [vars]
 ORIGINS = "https://f4lcon09.github.io"  # only the page of the demo may ask
