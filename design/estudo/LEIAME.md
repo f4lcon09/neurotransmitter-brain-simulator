@@ -1,6 +1,6 @@
 # Estudo visual: a página combinando com o cérebro de vidro
 
-Pedido de Vinicios depois de aprovar o vidro. Três direções sobre o site de verdade, com o mesmo conteúdo. O site não mudou; falta ele escolher.
+Pedido de Vinicios depois de aprovar o vidro. Três direções sobre o site de verdade, com o mesmo conteúdo. **Escolha dele: Vidro no tema escuro e Gravura no tema claro**, já no site. Para rever o comparador, use o site do commit `bd1eb5d`: o estudo foi feito sobre o visual antigo.
 
 **O que não combinava:** fundo esverdeado com cérebro azul; laranja usado para o sinal e também para o que está escolhido; letras grossas e brilho em caixa perto de fios finos; no Laboratório do tema Noite, controles abaixo da primeira tela.
 

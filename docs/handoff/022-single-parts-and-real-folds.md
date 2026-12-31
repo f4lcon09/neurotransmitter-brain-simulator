@@ -58,6 +58,16 @@ This replaces the looks of the second and third rounds for the whole brain.
 
 Measured in Windows, RTX 2060, 1280 x 800, waiting for the graphics card: cover 2.1 ms per drawing, worst of 50 was 3.9 ms. Nine pages at 390 px wide do not scroll sideways. 87 tests pass.
 
+## Fifth round: the page around the glass brain (2026-12-31)
+**Vinicios** asked for a new study so that the page matches the new brain. From three directions on the real site (`design/estudo`) he chose "Vidro" for the page and "Gravura" for the light theme. **Claude Code:** the diagnosis, the options, the contrast figures and the code.
+
+- **What clashed:** green page, blue brain; orange meant both "signal" and "chosen"; heavy letters next to thin threads; in the dark lab the controls were below the first screen.
+- **Dark:** colors taken from the brain; the brain is larger; in the lab the controls stand beside it.
+- **Light:** cream paper, book letters, thin lines, names pointing at the regions, and the two brains of the lab side by side.
+- **Both:** the color of the signal is used only for the signal. What is chosen uses the text color. On a phone the lab controls come first.
+- The texts now say "light theme", the name in the menu, instead of "Atlas".
+- **Contrast against the page, calculated:** text 16.9 dark and 12.1 light; secondary text 9.3 and 6.1; signal color 9.3 and 5.3; comparison line 6.8 and 4.8. Text over the brain and dividing lines are not included.
+
 ## Limits
 The page says the shape is an anonymous volunteer's, for drawing only, and that the simulation uses one value per region and group data. The volunteer's age and sex are not shown. Cerebellum, brainstem and deep structures are neither simulated nor drawn.
 
