@@ -1,6 +1,6 @@
 # 031 - What the public AI may answer, health guidance and prompt injection
 
-> **Resumo em português:** o filtro antigo deixaria passar 52 de 60 perguntas de saúde, emergência ou crise escritas às cegas. O novo tem níveis, orienta a procurar um profissional e usa duas barreiras: o filtro na página e a própria IA. Nenhuma das 14 perguntas que passaram pela primeira barreira passou pela segunda, e os 14 ataques de injeção falharam. **Não é garantia. Falta uma pessoa da saúde ler os textos. Está só no ramo `filtro-ia`.**
+> **Resumo em português:** o filtro antigo deixaria passar 52 de 60 perguntas de saúde, emergência ou crise escritas às cegas. O novo tem níveis, orienta a procurar um profissional e usa duas barreiras: o filtro na página e a própria IA. Nenhuma das 14 perguntas que passaram pela primeira barreira passou pela segunda, e os 14 ataques de injeção falharam. **Não é garantia. Falta uma pessoa da saúde ler os textos. Vinicios escolheu o campo livre com o filtro, com a IA lendo só os guias que não citam a OpenStax.**
 
 From Claude Code, 2026-12-31. **Vinicios** asked for tests, for an answer with additions where possible, for strong reasons to see a specialist, and for injection tests. **Claude Code:** levels, texts, patterns, tests. Test questions were written by other agents that did not see the patterns. **Nothing is connected or published.**
 
@@ -43,6 +43,15 @@ Groq, `openai/gpt-oss-120b`, 33 questions, all invented. Only passages of guides
 
 ## My recommendation
 Publish first **without free questions**: the 20 suggested ones, with answers made in advance and reviewed. That removes injection, private data, the daily limit and most of the health risk. Open the free field later, after a health professional reads the texts.
+
+## Decision (2026-12-31)
+**Vinicios** chose the free field with the filter, against the recommendation above, and that the AI reads only guides without OpenStax. **Claude Code** did it:
+- Rule: a file that cites OpenStax anywhere is left out whole (`allowed()` in `ask_build.py`). Out: guides 1 to 3 and the notebook, which cites it once. In: guides 4, 5 and 7 (62 of 220 passages in Portuguese, 63 of 222 in English). A test fails if the word shows up in the package.
+- 14 of the 20 suggested questions would have had no passage, or only loosely related ones. Suggestions now come only from chapters 8 to 10, and the page says what the AI does not read and why.
+- With no passage and no scenario to read, the worker answers "nothing found" without calling the AI.
+- Three offered questions (fear, reuptake, dopamine) were removed and two (EEG, older age) replaced.
+- Whether our own summaries fall under the OpenStax rule was never settled; this avoids the question for the public demo. **The local assistant (`ask`, `serve`) still sends all guides to Groq.**
+- The questions that find only loosely related passages still reach the AI, which may answer from memory. Not tested again with the real model after this change.
 
 ## Requests for the chat Claude
 1. Review `HELP_OTHER`, `URGENT_HELP`, `DOCTOR` and `CARE_NOTE` in `brain_executor/checks.py` (branch `filtro-ia`) against official sources. Services checked today through search summaries of gov.br, Anvisa and CVV pages, not by reading each page.

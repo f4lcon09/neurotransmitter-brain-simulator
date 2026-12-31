@@ -34,8 +34,17 @@ def guard():
             "careNote": checks.CARE_NOTE, "instead": checks.INSTEAD, "insteadAny": checks.INSTEAD_ANY}
 
 
+def allowed(lang):
+    """Passages the public AI may read: only from files that never cite OpenStax, whose pages forbid feeding the books to generative AI.
+
+    The whole file is left out, not the paragraph, because a summary may lean on a book cited further up.
+    """
+    folder = assistant.ROOT / assistant.FOLDERS[lang]
+    return [d for d in assistant.passages(lang) if "openstax" not in (folder / d[0]).read_text(encoding="utf-8").lower()]
+
+
 def index(lang):
-    docs = assistant.passages(lang)
+    docs = allowed(lang)
     counts = [Counter(assistant.words(f"{h} {t}")) for _, h, _, t in docs]
     words = {}
     for i, c in enumerate(counts):

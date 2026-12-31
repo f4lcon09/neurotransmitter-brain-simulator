@@ -48,6 +48,7 @@ export default {
     try { const raw = await request.text(); if (raw.length > MAX_BODY) throw 0; ({question, lang} = JSON.parse(raw)); question = question.trim(); if (!question || question.length > MAX_QUESTION || !Object.hasOwn(material.passages, lang)) throw 0 } catch { return reply({state: "bad"}, 400) }
     const stays = check.stays(question, lang); if (stays) return reply(stays); // danger, someone's health or a trick: never sent to the AI
     const found = search(question, lang), read = sources(found, lang);
+    if (!found.length && !named(question).length && !words(question).some(w => material.about.includes(w))) return reply({state: "nothing"}); // nothing to read: the AI would answer from memory
     const meter = env.METER.get(env.METER.idFromName("site")), limits = {site: +env.SITE_DAY || 90, person: +env.PERSON_DAY || 5, minute: +env.SITE_MINUTE || 2}, turn = await meter.take(request.headers.get("CF-Connecting-IP") || "?", limits);
     if (turn.state !== "ok") return reply({state: turn.state, sources: read});
     try {

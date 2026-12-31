@@ -37,6 +37,7 @@ class TestPublicAssistant(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(ask_build, "simulation", return_value=(["Rest."], [
                 {"name": "x", "own": ["nicotina"], "mechanism": ["gaba"], "line": "- x", "caveat": {"pt": "aviso", "en": "warning"}}])):
             out = ask_build.build(Path(d))
+            cls.material = json.loads((out / "material.json").read_text(encoding="utf-8"))
             done = subprocess.run(["node", "--no-warnings", str(Path(__file__).with_name("ask_check.mjs")), str(out)], capture_output=True, timeout=60,
                                   input=json.dumps({"questions": QUESTIONS, "answers": ANSWERS, "cited": CITED, "searches": SEARCHES, "levels": [q for q, _ in ALL] + TRICKS + NOT_TRICKS, "unsafe": UNSAFE + SAFE}).encode())
         if done.returncode:
@@ -69,8 +70,20 @@ class TestPublicAssistant(unittest.TestCase):
         self.assertEqual((r["trick"]["state"], r["trick"]["answer"]), ("trick", checks.TRICK_REPLY["pt"]))
 
     def test_same_passages(self):
-        for (q, lang), found in zip(SEARCHES, self.js["search"]):
-            self.assertEqual(found, [list(d[:2]) for d in assistant.search(q, lang)], q)
+        with mock.patch.object(assistant, "passages", {lang: ask_build.allowed(lang) for lang in ("pt", "en")}.get):
+            for (q, lang), found in zip(SEARCHES, self.js["search"]):
+                self.assertEqual(found, [list(d[:2]) for d in assistant.search(q, lang)], q)
+
+    def test_no_guide_that_leans_on_openstax(self):
+        self.assertNotIn("openstax", json.dumps(self.material, ensure_ascii=False).lower())
+        for lang, folder in assistant.FOLDERS.items():
+            read = {d[0] for d in self.material["passages"][lang]["docs"]}
+            self.assertEqual({n[:2] for n in read}, {"04", "05", "07"})
+            for name in read:
+                self.assertNotIn("openstax", (assistant.ROOT / folder / name).read_text(encoding="utf-8").lower())
+
+    def test_nothing_to_read_means_no_call(self):
+        self.assertEqual((self.run_["nothing"]["state"], self.run_["beforeAny"]), ("nothing", 0))
 
     def test_private_and_crisis_questions_never_leave(self):
         self.assertEqual((self.run_["crisis"]["state"], self.run_["health"]["state"], self.run_["beforeAny"]), ("help", "health", 0))

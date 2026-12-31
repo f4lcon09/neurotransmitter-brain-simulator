@@ -347,11 +347,8 @@ CARE_NOTE = {"pt": "Isto resume estudos com grupos. Não serve para descobrir se
 INSTEAD = [
     (r"autis|\btea\b", "O que os estudos de MRS acharam no autismo?", "What did MRS studies find in autism?"),
     (r"\bdown\b", "Por que a hipótese de inibição na síndrome de Down é incerta?", "Why is the inhibition hypothesis in Down syndrome uncertain?"),
-    (r"ansied|ansios|panico|\bmedo\b|anxi|panic|fear", "O que faz a amígdala na resposta ao medo?", "What does the amygdala do in the fear response?"),
-    (r"depress|deprim|triste|serotonin|sertralin|fluoxetin|antidepress|\bsad\b", "O que um inibidor de recaptação faz na sinapse?", "What does a reuptake inhibitor do at the synapse?"),
-    (r"dopamin|tdah|adhd|ritalin|parkinson|tremor", "Por que a dopamina pode ter efeitos opostos?", "Why can dopamine have opposite effects?"),
-    (r"\beeg\b|exame|ressonancia|tomografia|\bmri\b|\bscan|eletro", "O que o EEG mede e o que não mostra?", "What does EEG measure, and what does it not show?"),
-    (r"alzheimer|memoria|esquec|demenc|memory|forget|idade|\bavo\b", "O que os estudos mostram sobre o cérebro na idade avançada?", "What do studies show about the brain in older age?")]
+    (r"\beeg\b|exame|ressonancia|tomografia|\bmri\b|\bscan|eletro", "Onde o ritmo do modelo difere do EEG de pessoas?", "Where does the rhythm of the model differ from the EEG of people?"),
+    (r"alzheimer|memoria|esquec|demenc|memory|forget|idade|\bavo\b", "O que o simulador mostra no cenário de pessoas idosas?", "What does the simulator show in the older adults scenario?")]
 INSTEAD_ANY = ("Por que um estudo de grupo não diz o que acontece com uma pessoa?", "Why does a group study not say what happens in one person?")
 
 
