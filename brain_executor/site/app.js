@@ -16,9 +16,11 @@ function movie(name) {
   const s = D.scenarios[name], raw = atob(s.movie), v = new Int8Array(raw.length); for (let i = 0; i < raw.length; i++) v[i] = raw.charCodeAt(i);
   return movies[name] = {at: v, k: s.top_mv / 127, frames: v.length / 100};
 }
+// The signal now and at LATE moments of the recent past, as a curve through the samples (they are too far apart for straight lines).
 function frame(name) {
-  const m = movie(name), f = time * D.movie_fs % (m.frames - 1), i = Math.floor(f), q = f - i, top = D.color_mv;
-  return Array.from({length: 100}, (_, r) => (m.at[i*100+r] * (1 - q) + m.at[(i+1)*100+r] * q) * m.k / top);
+  const m = movie(name), n = m.frames, out = new Float32Array(LATE * 100), at = (i, r) => m.at[(i % n + n) % n * 100 + r];
+  for (let k = 0; k < LATE; k++) { const f = (time - k * REACH / (LATE - 1)) * D.movie_fs, i = Math.floor(f), q = f - i; for (let r = 0; r < 100; r++) { const a = at(i-1, r), b = at(i, r), c = at(i+1, r), d = at(i+2, r); out[k*100+r] = (b + q / 2 * (c - a + q * (2*a - 5*b + 4*c - d + q * (3 * (b - c) + d - a)))) * m.k / D.color_mv } }
+  return out;
 }
 function wave(box, name, set = [D.wave_region + 1]) {
   const m = movie(name), n = 2 * D.movie_fs, x = i => i / n * 500;
@@ -253,6 +255,6 @@ go(false);
 (async () => {
   try {
     const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(`${u}: ${r.status}`); return r }, [d, b] = await Promise.all([get("data.json").then(r => r.json()), get("brain.bin.gz").then(unpack)]);
-    D = d; readMesh(b); const tops = Object.values(d.scenarios).filter(s => s.movie).map(s => s.top_mv); D.color_mv = d.scenarios[d.base].top_mv * .75; D.wave_mv = Math.max(...tops) * .8; go(false); run();
+    D = d; readMesh(b); MESH.spots = D.points; const tops = Object.values(d.scenarios).filter(s => s.movie).map(s => s.top_mv); D.color_mv = d.scenarios[d.base].top_mv * .75; D.wave_mv = Math.max(...tops) * .8; go(false); run();
   } catch (e) { console.error(e); problem("failed") }
 })();

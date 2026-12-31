@@ -1,7 +1,10 @@
 // 3D brain without libraries (WebGL 2). Every region is a real piece, cut along its border, with thickness,
 // so a part can be seen alone. Two looks: soft tissue in the dark theme, engraved paper in the light one.
-const RAMP = {dark: [[44,132,190],[92,158,192],[186,166,152],[226,142,88],[232,112,52]], light: [[30,78,156],[120,162,206],[236,233,224],[228,140,112],[184,44,26]]};
-const WALL = {dark: [150,132,120], light: [204,201,194]}, HOME = {dark: [Math.PI * .8, .22], light: [Math.PI, .1]};
+// Three colors only: plain tissue (or paper), one above the mean, one below.
+const HUES = {dark: [[.96,.50,.20], [.22,.56,.86]], light: [[.80,.22,.13], [.16,.36,.68]]};
+// A point shows the signal of its region a little late: the further from the middle of the region, the later. So the wave runs. The path is drawing, the signal is not.
+const LATE = 16, REACH = .16, PACE = 3; // moments kept, seconds they cover, brain half-lengths per second
+const HOME = {dark: [Math.PI * .8, .22], light: [Math.PI, .1]};
 const SIDES = {left: [Math.PI, .05], right: [0, .05], top: [-Math.PI / 2, 1.45], front: [Math.PI / 2, .05], back: [-Math.PI / 2, .05], inside: [-Math.PI / 2, .05]};
 const LEFT_WALL = 0, RIGHT_WALL = 101, SLOTS = 102, STRIDE = 24; // the inner walls are not simulated; regions go from 1 to 100
 let MESH = null;
@@ -87,31 +90,32 @@ function closeUp(region) {
 }
 
 const VERTEX = `#version 300 es
-precision highp float;in vec4 p,id;in vec3 n,rs,ws;uniform sampler2D t;uniform vec3 X,Y,E,C;uniform vec2 s;uniform float open,mid;
-out vec3 v,q0;out vec4 soft;out float sky,edge,full;flat out float r,kind;
+precision highp float;in vec4 p,id;in vec3 n,rs,ws;uniform highp sampler2D t;uniform vec3 X,Y,E,C;uniform vec2 s;uniform float open,mid;
+out vec3 v,q0;out float sig,sky,edge,full;flat out float r,kind;
+vec2 late(int k,vec3 q){vec4 a=texelFetch(t,ivec2(k,0),0);float d=min(distance(q,a.xyz)*${((LATE - 1) / REACH / PACE).toFixed(3)},${LATE - 1}.),i=min(floor(d),${LATE - 2}.);return vec2(mix(texelFetch(t,ivec2(k,int(i)+1),0).x,texelFetch(t,ivec2(k,int(i)+2),0).x,d-i),a.w);}
 void main(){float h=p.w>0.?1.:-1.,a=h*open*1.5708,c=cos(a),d=sin(a);mat2 R=mat2(c,d,-d,c);vec3 q=p.xyz/32767.,m=n;q0=q;q.x-=h*mid;q.xy=R*q.xy;m.xy=R*m.xy;q.x+=h*mix(mid,1.04,open);
 r=id.x;edge=id.y/255.;kind=id.z;sky=id.w/127.5;vec3 w=ws/(ws.x+ws.y+ws.z+1e-5);ivec3 k=ivec3(rs);
-soft=texelFetch(t,ivec2(k.x,0),0)*w.x+texelFetch(t,ivec2(k.y,0),0)*w.y+texelFetch(t,ivec2(k.z,0),0)*w.z;full=texelFetch(t,ivec2(k.x,1),0).x*w.x+texelFetch(t,ivec2(k.y,1),0).x*w.y+texelFetch(t,ivec2(k.z,1),0).x*w.z;
+vec2 u=late(k.x,q0)*w.x+late(k.y,q0)*w.y+late(k.z,q0)*w.z;sig=u.x;full=u.y;
 v=vec3(dot(m,X),dot(m,Y),dot(m,E));q-=C;gl_Position=vec4(dot(q,X)*s.x,dot(q,Y)*s.y,-dot(q,E)*.3,1.);}`;
 const FRAGMENT = `#version 300 es
-precision highp float;in vec3 v,q0;in vec4 soft;in float sky,edge,full;flat in float r,kind;uniform float ink,px,pick,sel,over,glass,fade,lift,dense;uniform vec3 mark,spot;out vec4 o;
+precision highp float;in vec3 v,q0;in float sig,sky,edge,full;flat in float r,kind;uniform float ink,px,pick,sel,over,glass,fade,lift,dense;uniform vec3 mark,spot,warm,cool;out vec4 o;
 float hash(vec3 p){p=fract(p*.3183+.1)*17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float noise(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 e=vec2(0.,1.);return mix(mix(mix(hash(i),hash(i+e.yxx),f.x),mix(hash(i+e.xyx),hash(i+e.yyx),f.x),f.y),mix(mix(hash(i+e.xxy),hash(i+e.yxy),f.x),mix(hash(i+e.xyy),hash(i+e.yyy),f.x),f.y),f.z);}
 void main(){if(pick>.5){o=vec4(r/255.,0.,0.,1.);return;}
 vec3 n=normalize(v);if(kind>.5&&n.z<0.)n=-n;float z=max(n.z,0.);
 if(glass>1.5){o=vec4(spot*(.6+.4*z),1.);return;}if(glass>.5){o=vec4(mark,1.)*(pow(1.-z,2.2)*.5+.035)*fade;return;}
 vec3 L=normalize(vec3(-.5,.62,.6)),H=normalize(L+vec3(0.,0.,1.)),c;float l=max((dot(n,L)+.25)/1.25,0.),cave=mix(smoothstep(.12,.72,sky),.55+.45*smoothstep(.1,.6,sky),lift),grain=noise(q0*95.)*.6+noise(q0*210.)*.4;
-float near=edge/max(fwidth(edge),1e-5)/px,hover=float(abs(r-over)<.5&&over>.5),a=smoothstep(.04,.95,soft.a)*full,spec=max(dot(n,H),0.),depth=smoothstep(.55,1.,kind-2.);
+float near=edge/max(fwidth(edge),1e-5)/px,hover=float(abs(r-over)<.5&&over>.5),a=(sig>0.?smoothstep(.42,.92,sig):smoothstep(.5,1.,-sig)*.6)*full,spec=max(dot(n,H),0.),depth=smoothstep(.55,1.,kind-2.);vec3 hue=sig>0.?warm:cool;
 if(ink<.5){
-if(kind>.5){vec3 b=kind<1.5?vec3(.62,.54,.47):mix(soft.rgb*.55+.1,vec3(.70,.60,.52),depth);c=b*(.25+.8*l)*(.92+.16*grain);}
-else{ // light and shadow show only the shape, color only the signal: colors of similar lightness, painted on and never added as light
-vec3 skin=mix(vec3(.36,.215,.19),vec3(.80,.69,.62),cave)*(.96+.08*grain);skin=mix(skin,soft.rgb*mix(.42,1.,cave),a*.74);
-c=skin*(.16+.92*l)*mix(.30,1.08,cave)*mix(.5,1.,smoothstep(.0,.5,z));c+=pow(spec,14.)*.035*cave;c=mix(vec3(dot(c,vec3(.3,.59,.11)))*vec3(.42,.5,.52),c,full);}
+if(kind>.5){vec3 b=kind<1.5?vec3(.62,.54,.47):mix(vec3(.70,.60,.52),hue*.7,a*(1.-depth));c=b*(.25+.8*l)*(.92+.16*grain);}
+else{ // light and shadow show only the shape, color only the signal: the color is painted on, and only the crest of the wave glows a little
+vec3 skin=mix(vec3(.36,.215,.19),vec3(.80,.69,.62),cave)*(.96+.08*grain);skin=mix(skin,hue*mix(.42,1.,cave),a*.86);
+c=skin*(.16+.92*l)*mix(.30,1.08,cave)*mix(.5,1.,smoothstep(.0,.5,z));c+=pow(spec,14.)*.035*cave+(sig>0.?warm*a*a*.22*mix(.3,1.,cave):vec3(0.));c=mix(vec3(dot(c,vec3(.3,.59,.11)))*vec3(.42,.5,.52),c,full);}
 c=mix(c,c*1.22+.05,hover);
 }else{
 vec3 dark=vec3(.08,.137,.23),paper=vec3(.955,.935,.89);float tone=clamp((.58-l)*1.2,0.,1.)+(1.-cave)*.62,y=(q0.y*88.+q0.z*18.)*dense,f=abs(fract(y)-.5)/fwidth(y)/px;
-if(kind>.5){c=kind<1.5?paper*.97:mix(soft.rgb,paper,.35+.6*depth);c=mix(c*(.75+.3*l),dark,(1.-smoothstep(tone*1.2-.3,tone*1.2+.5,f))*.5);}
-else{c=mix(paper,soft.rgb,a*.88)*(.70+.36*l)*mix(.62,1.03,cave)*(.97+.06*grain);c=mix(c,dark,(1.-smoothstep(tone*1.35-.4,tone*1.35+.4,f))*smoothstep(.06,.3,tone)*.6);c=mix(mix(c,vec3(.86,.89,.92),.62),c,full);}
+if(kind>.5){c=kind<1.5?paper*.97:mix(paper,hue,a*(.65-.6*depth));c=mix(c*(.75+.3*l),dark,(1.-smoothstep(tone*1.2-.3,tone*1.2+.5,f))*.5);}
+else{c=mix(paper,hue,a*.85)*(.70+.36*l)*mix(.62,1.03,cave)*(.97+.06*grain);c=mix(c,dark,(1.-smoothstep(tone*1.35-.4,tone*1.35+.4,f))*smoothstep(.06,.3,tone)*.6);c=mix(mix(c,vec3(.86,.89,.92),.62),c,full);}
 c=mix(c,dark,(1.-smoothstep(.10,.28,n.z))*.85*mix(.45,1.,full));c=mix(c,c*1.06+.05,hover);}
 if(kind<.5&&((over>.5&&abs(r-over)<.5)||(sel>.5&&abs(r-sel)<.5)))c=mix(c,mark,1.-smoothstep(1.4,2.4,near));
 o=vec4(c,1.);}`;
@@ -158,7 +162,7 @@ class Brain {
     this.colors = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, this.colors); for (const k of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST);
     // One pixel is enough to ask which region is under the pointer.
     this.spot = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, this.spot); for (const [kind, format] of [[gl.COLOR_ATTACHMENT0, gl.RGBA8], [gl.DEPTH_ATTACHMENT, gl.DEPTH_COMPONENT16]]) { const b = gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER, b); gl.renderbufferStorage(gl.RENDERBUFFER, format, 1, 1); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, kind, gl.RENDERBUFFER, b) } gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    this.at = Object.fromEntries(["X", "Y", "E", "C", "s", "ink", "px", "open", "mid", "pick", "sel", "over", "mark", "spot", "glass", "fade", "lift", "dense"].map(n => [n, gl.getUniformLocation(this.main, n)])); this.lineMark = gl.getUniformLocation(this.line, "mark"); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
+    this.at = Object.fromEntries(["X", "Y", "E", "C", "s", "ink", "px", "open", "mid", "pick", "sel", "over", "mark", "spot", "warm", "cool", "glass", "fade", "lift", "dense"].map(n => [n, gl.getUniformLocation(this.main, n)])); this.lineMark = gl.getUniformLocation(this.line, "mark"); gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL);
     this.input(); new ResizeObserver(() => this.draw()).observe(box);
   }
   input() {
@@ -195,10 +199,10 @@ class Brain {
   draw(values = this.values) {
     this.values = values; const gl = this.gl, c = this.canvas; if (!gl || !values || !c.clientWidth) return; const {sel, over, full, links} = this.state, v = this.view, set = v.set, light = this.theme === "light", at = this.at;
     const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * dpr), h = Math.round(c.clientHeight * dpr); if (c.width !== w || c.height !== h) { c.width = w; c.height = h } c.style.touchAction = set ? "none" : "";
-    const stops = RAMP[this.theme], px = new Uint8Array(SLOTS * 2 * 4); for (const r of [LEFT_WALL, RIGHT_WALL]) { px.set(WALL[this.theme], r * 4); px[(SLOTS + r) * 4] = full ? 0 : 255 }
-    for (let i = 0; i < 100; i++) { const x = Math.max(-1, Math.min(1, values[i])), t = (x + 1) * 2, k = Math.min(3, Math.floor(t)); for (let j = 0; j < 3; j++) px[(i+1)*4+j] = stops[k][j] + (stops[k+1][j] - stops[k][j]) * (t - k); px[(i+1)*4+3] = Math.abs(x) * 255; px[(SLOTS+i+1)*4] = !full || full.has(i + 1) ? 255 : 0 }
-    const mark = light ? [.08, .137, .23] : [1, .92, .8]; gl.bindTexture(gl.TEXTURE_2D, this.colors); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, SLOTS, 2, 0, gl.RGBA, gl.UNSIGNED_BYTE, px); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.setup(w, h);
-    const s = this.scale(w, h) / dpr; gl.uniform1f(at.ink, light ? 1 : 0); gl.uniform1f(at.px, dpr); gl.uniform1f(at.sel, set ? 0 : sel); gl.uniform1f(at.over, set ? 0 : over); gl.uniform3fv(at.mark, mark); gl.uniform3fv(at.spot, light ? [.72, .2, .11] : [1, .7, .43]); gl.uniform1f(at.lift, set ? 1 - v.rest : 0); gl.uniform1f(at.dense, 2 ** Math.round(Math.log2(Math.max(.25, s / 330)))); gl.uniform1f(at.fade, 1);
+    const [warm, cool] = HUES[this.theme], px = new Float32Array(SLOTS * (LATE + 1) * 4);
+    for (let r = 0; r < SLOTS; r++) { const real = r > LEFT_WALL && r < RIGHT_WALL; if (real) px.set(MESH.spots[r-1], r * 4); px[r*4+3] = !full || full.has(r) ? 1 : 0; if (real) for (let k = 0; k < LATE; k++) px[(SLOTS * (k + 1) + r) * 4] = Math.max(-1, Math.min(1, values[k * 100 + r - 1])) }
+    const mark = light ? [.08, .137, .23] : [1, .92, .8]; gl.bindTexture(gl.TEXTURE_2D, this.colors); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, SLOTS, LATE + 1, 0, gl.RGBA, gl.FLOAT, px); gl.viewport(0, 0, w, h); gl.disable(gl.BLEND); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); this.setup(w, h);
+    const s = this.scale(w, h) / dpr; gl.uniform1f(at.ink, light ? 1 : 0); gl.uniform1f(at.px, dpr); gl.uniform1f(at.sel, set ? 0 : sel); gl.uniform1f(at.over, set ? 0 : over); gl.uniform3fv(at.mark, mark); gl.uniform3fv(at.warm, warm); gl.uniform3fv(at.cool, cool); gl.uniform3fv(at.spot, light ? [.72, .2, .11] : [1, .7, .43]); gl.uniform1f(at.lift, set ? 1 - v.rest : 0); gl.uniform1f(at.dense, 2 ** Math.round(Math.log2(Math.max(.25, s / 330)))); gl.uniform1f(at.fade, 1);
     if (!set) { this.whole(this.skin); if (links.length) this.arc(links, w, h, dpr, mark); return }
     if (set.length === 1) { if (this.close?.region !== set[0]) { const m = closeUp(set[0]); this.close = this.load(m.data, m.index, this.close); this.close.region = set[0] } this.whole(this.close) }
     else { if (!this.shell) this.shell = this.load(body().data, body().index); this.range(this.shell, body().from, set.filter(r => r % RIGHT_WALL)); this.range(this.skin, MESH.from, set) }

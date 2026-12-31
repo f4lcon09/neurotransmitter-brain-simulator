@@ -33,7 +33,15 @@ From Claude Code (design session), 2026-12-30.
 - **Region spots** (start of the connection lines) must be on their own side of the middle. They depend on the same shading, so some moved within their region.
 - **Views from above and below** no longer cut the brain at the edges.
 
-Seen at 1280 x 800 in both themes (from below, open), and in the dark theme also cover, one region, connections, a network in the lab, from above, and 375 px. Whether he finds it better is for him to say. Performance was not measured again.
+Seen at 1280 x 800 in both themes (from below, open), and in the dark theme also cover, one region, connections, a network in the lab, from above, and 375 px. Whether he finds it better is for him to say. Performance: see the third round.
+
+## Third round: three colors and a running signal (same day)
+**Vinicios** asked for "no maximo 3 cores" and "como se fosse um sinal nervoso correndo". **Claude Code:** how.
+
+- **Three colors:** plain tissue near the mean, orange (red in the light theme) well above, blue well below. Color starts at about 0.4 to 0.5 of the scale, blue is drawn weaker, and the crest glows a little in the dark theme. So weak signals show no color; the legend says it. This replaces the colors of the second round.
+- **The running wave:** each point shows the simulated signal of its region with a delay that grows with the distance to the middle of the region. The rhythm, strength and phase of each region are simulated. **The path and speed inside a region are drawing**, not a result, and must not be read as a cortical traveling wave or as conduction along the connections. The page says "o ritmo é da simulação, o caminho é só desenho".
+- Between the stored samples (50 per second) the page now uses a curve instead of straight lines.
+- Measured in Windows, RTX 2060, 1280 x 800, waiting for the graphics card: 0.8 ms per drawing, worst of 80 was 1.5 ms. Not measured on a phone.
 
 ## Limits
 The page says the shape is an anonymous volunteer's, for drawing only, and that the simulation uses one value per region and group data. The volunteer's age and sex are not shown. Cerebellum, brainstem and deep structures are neither simulated nor drawn.
