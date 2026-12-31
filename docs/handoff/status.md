@@ -157,3 +157,4 @@ Compared PDFs vs notebook (groups 1 and 4 done; 2 and 3 pending). PT-BR notebook
 - 2026-12-31 (chat Claude): audit J group 2 applied to PT-BR notebook and guide 06; group 3 pending; EN mirror pending.
 - 2026-12-31 (chat Claude): audit J group 3 applied to PT-BR. All 4 comparison groups done. Pending: handoff-file fixes and EN mirror.
 - 2026-12-31 (chat Claude): EN notebook and guides 04/05 mirrored for audit J. Still pending: handoff-file fixes (023-q2, 019, 004-result), EN guide 06 equivalents, groups-2 Hansen licence check.
+- 2026-12-31 (chat Claude): read Deiber 2023, Sano 2024, Kubota 2025, Hargrove 2017 PDFs added by user; all claims confirmed, labels updated.
