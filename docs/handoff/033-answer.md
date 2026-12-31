@@ -44,14 +44,9 @@ Read today in the real page text, not summaries: OpenStax A&P 2e 12.1 and 12.2, 
 - EN: The brain is an organ made of billions of interconnected neurons and glia, split into two halves (hemispheres).
 
 ## Request 2: does each chapter answer the words BASIC sends to it?
-I ran every word of the BASIC patterns against the text of chapters 1 to 7 (PT and EN, accents ignored). Plain text match only; I did not test the demo.
-- 1 (neuron): matches neuron, axon, dendrite. Missing: "action potential" and "what is the brain". See the two extra sentences above.
-- 2 (synapse) and 3 (receptors): all words found.
-- 4 (other transmitters): all words found in PT; EN has no "norepinephrine" (it uses noradrenaline; the pattern accepts both).
-- 5 (the fear example) gets BASIC 5, which is hormones and oxytocin. The chapter has adrenaline and cortisol but **no oxytocin and no "hormone" word as a subject**. Either remove oxytocin from pattern 5 or add a sentence; I have not read the source for oxytocin, so I do not write one.
-- 6 (how the brain is measured) gets BASIC 6, which is amygdala, fear, cortisol, adrenaline, hippocampus, hypothalamus. **These words live in chapter 5, not 6.**
-- 7 (what this simulator does) gets BASIC 7, which is EEG, PET, MRI, waves, measuring. **These words live in chapter 6, not 7.**
-- So patterns 6 and 7 look shifted by one chapter: please check `BASIC` against the chapter numbers in `guide.js` (a chapter may have been added or removed after the patterns were written). The brain-wave words in particular would send a lay person to the simulator chapter.
+CORRECTION (31/12, chat Claude): my first version of this section was wrong and is withdrawn. I parsed `guide.js` with a pattern that silently dropped one chapter (the 10-chapter guide has "Hormônios e ocitocina" as chapter 5; my parser saw 9). That made chapters 5 to 9 look shifted by one. With the real order (5 hormones and oxytocin, 6 fear, 7 how the brain is measured), `BASIC` points every word to the right chapter, as Claude Code's own test says. There is no shift, and nothing to fix in `BASIC` on that account.
+Still true, and not a bug: `sono|sleep` is in `BASIC_NOT`, so sleep questions never reach a basic chapter, and the new sleep, myelin, glia, plasticity, memory and lobes sentences have no chapter yet. Adding them needs new chapter text in `guide.js` and new patterns in `BASIC`, which are Code's files.
+Lesson kept: count the chapters with the same pattern the code uses (`{t: "`), not with a stricter one.
 
 ## Not done
 - The licence question for the sentences: they are summaries of CC BY-NC-SA pages, so they stay out of the public AI by your rule.
