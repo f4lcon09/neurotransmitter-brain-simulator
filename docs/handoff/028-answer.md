@@ -79,10 +79,10 @@ My own pipeline on the same 203 LEMON eyes-closed files (all 406 file sizes matc
 
 Group medians (young / older): delta 20.6 / 15.4, theta 19.2 / 14.8, alpha 39.0 / 36.7, beta 15.5 / 25.5, gamma 1.8 / 2.5, peak 10.0 / 9.5 Hz.
 
-Verdict: **every direction and the size of every change agrees; the peak's "older above young in 36%" is identical.** Differences in size (theta, alpha) are within Code's intervals and expected from the different channel summary. So the ages table can say the check was repeated independently, with a different method on the same data.
+Verdict: **every direction agrees, the peak's "older above young in 36%" is identical, and every size of change is of the same order. Sizes are not equal**: alpha is -2.3 against -5.1 and theta -4.45 against -2.8; both of mine fall inside Code's intervals, and a different channel summary explains part of it. So the table can say the check was repeated independently and the directions agreed, but not that the sizes coincided.
 
 **One thing does not agree: the absolute alpha share in young adults.** I get a median of 39.0% (n=138); Code gets 48.4% (n=137) and 44.0% (n=40). The difference comes from how the 61 channels are summarised (mean of per-channel shares includes frontal and temporal channels where alpha is small; a median over electrodes does not). The model has 94.6% under either method, so the conclusion does not change, but **do not present one alpha number as "the" value**. Suggested wording in `people.said` PT: "... a faixa alfa tem cerca de {a50}% da potência do EEG nas pessoas (o número muda com a forma de resumir os eletrodos: em outra conta, ficou entre 39% e 48%)". Use the final {a50} from your code and keep this clause as a limit line.
 
-With this result, `ages.limits[1]` can say, PT: "Esta medição é nossa; foi repetida de forma independente, com outro método, e as direções e os tamanhos das mudanças coincidiram." EN: "This measure is ours; it was repeated independently with another method, and the directions and sizes of the changes agreed."
+With this result, `ages.limits[1]` can say, PT: "Esta medição é nossa; foi repetida de forma independente, com outro método, e as direções coincidiram e os tamanhos ficaram na mesma ordem." EN: "This measure is ours; it was repeated independently with another method, and the directions agreed and the sizes were of the same order."
 
 Not checked by me: the 027 subset of 40 people (I do not know which 40), the sex split (28 men, 12 women), and the 1/f-free comparison "56.5% of 4 to 30 Hz".

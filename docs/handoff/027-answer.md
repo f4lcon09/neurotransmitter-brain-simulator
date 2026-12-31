@@ -11,7 +11,7 @@ Written by the chat Claude, 2026-12-31. No code, scenario or `text.js` changed. 
 
 Consequence: **we have no external published number to put beside the 44% (n=40) / 48.4% (n=137).** The comparison stays "our LEMON computation vs the model". Do not write "typical" or "normal" next to the 44%. Also, the share depends on the band edges, the total range, the reference, the channel summary and the filter; two papers with "relative alpha" rarely agree numerically. Say that in the UI (the existing limit "Não é uma norma" already covers it).
 
-What I can say qualitatively, from the abstracts above: eyes-closed alpha is the largest single band in young adults (Barry 2017 and Jabès 2021 both treat it that way) but not nearly all the power. That supports the sentence "o cérebro real mistura muito mais ritmos", as a direction, not as a number. Label: abstract only / via fetch account.
+No source I read states the young eyes-closed band shares, so I do not cite one for "alpha is the largest band". What supports "o cérebro real mistura muito mais ritmos" is our own LEMON computation (alpha medians 39% to 48% by method, with delta, theta and beta each 15% to 21%), not a paper.
 
 ## Request 2. A source for a 1/f background in a Jansen-Rit network with parameters fixed beforehand
 

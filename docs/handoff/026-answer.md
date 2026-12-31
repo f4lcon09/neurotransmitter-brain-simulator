@@ -14,7 +14,7 @@ Written by the chat Claude, 2026-12-31. No code, `text.js` or `ask.js` changed. 
 
 ## Request 1b. Do our guides answer the 20 suggested questions?
 
-Checked by searching the PT-BR guides 01 to 07 for each key term. A hit means the term appears in the guide; **I did not read each passage again to confirm it answers the question in full**, so treat "yes" as "the material is there".
+Checked by searching the PT-BR guides 01 to 07 for a key term of each question (sinapse, hormônio and dopamina were searched in a second pass). A hit means the term appears in the guide; **I did not read each passage again to confirm it answers the question in full**, so treat "yes" as "the material is there".
 
 | Question (PT) | Where | Note |
 |---|---|---|
@@ -23,7 +23,7 @@ Checked by searching the PT-BR guides 01 to 07 for each key term. A hit means th
 | Como o neurotransmissor sai da sinapse? | guide 01 | yes (reuptake, breakdown) |
 | O que um inibidor de recaptação faz? | guide 01 | yes |
 | Diferença entre receptor ionotrópico e metabotrópico? | guides 01, 02 | yes |
-| Por que a dopamina pode ter efeitos opostos? | guide 01/02 | yes |
+| Por que a dopamina pode ter efeitos opostos? | guide 01 | yes |
 | O que é agonista e antagonista? | guide 01 | yes |
 | O que o manual diz sobre a serotonina? | guide 01 | yes, "manual" = textbook; consider saying "o livro-texto" |
 | Diferença entre hormônio e neurotransmissor? | guides 01, 02 | yes |

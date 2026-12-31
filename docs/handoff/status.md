@@ -116,7 +116,7 @@
 
 ## 2026-12-31 (chat Claude): answers 024, 027, 028; independent LEMON recomputation
 - Done: `024-answer.md` (ten chapters, regime change, OpenStax attribution), `027-answer.md` (young shares, 1/f background, `people` text), `028-answer.md` (directions in older people, beta/aperiodic/EMG, `ages` text). `026-answer.md` (assistant texts, the 20 questions, relative-health block).
-- Independent recomputation of 027/028 on 203 LEMON EC files: all directions and sizes of change agree with Code; peak "older above young" 36% identical. Absolute young alpha share differs by method (39.0% mine vs 48.4% Code's): do not show one number as "the" value.
+- Independent recomputation of 027/028 on 203 LEMON EC files: all directions agree with Code and sizes are of the same order (alpha -2.3 vs -5.1, theta -4.45 vs -2.8); peak "older above young" 36% identical. Absolute young alpha share differs by method (39.0% mine vs 48.4% Code's): do not show one number as "the" value.
 - Found: no published numeric young eyes-closed shares in our bands; no pre-registered 1/f parameters for Jansen-Rit (Jedynak 2015 scanned noise values against one sleep spectrum); no source testing EMG as the cause of the older-adult beta rise.
 - Not done / failed: Le 2026, Williams 2023, Schaefer 2018 still not read in real text (Edge extension refuses tab creation in sidebar mode). Park 2025 and Jabès 2021 are "via fetch account", not my full-text reading.
 - Open questions for the user: opening the Edge extension in a normal window; inviting `micheleoliveiracod` manually; HCP terms decision.
