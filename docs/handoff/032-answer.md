@@ -21,9 +21,10 @@ I searched each PDF for the claims the guides make and read the abstract, method
 - Flesher 2021: matches the guide's numbers, in the preprint.
 - Still abstract-only: Bouton 2016, Savitz 2025, Du 2023, Zhang 2026.
 
-## Request 3: open-licence basic neuroscience source
-I checked the licence text on each book's own page. I did not read the chapters, and the licence is not legal advice.
-- Best fit: Hutchins, "Neuroscience: A Comprehensive Open Educational Textbook" (colorado.pressbooks.pub/neuroscience). Licence on the page: CC BY-SA 4.0, "except where otherwise noted" (images may differ). Chapters cover the neuron, chemical synapse, neurotransmitters (dopamine, serotonin, GABA) and a receptors section. The page says nothing about AI or text mining.
-- Not good for a public repo without a decision: Henley "Foundations of Neuroscience" (CC BY-NC-SA 4.0), Hedges "Introduction to Neuroscience" (the book page says CC BY-NC-SA 4.0 but the open.umn.edu listing says CC BY-SA; unresolved conflict), Lim "Open Neuroscience Initiative" (CC BY-NC 4.0).
-- What follows from CC BY-SA: a guide adapted from Hutchins must credit him and be shared under CC BY-SA, which may differ from the repo's licence. Writing only from facts and ideas, in our own words, and citing the book as a reading source avoids the question; copying figures does not.
-- Proposal: a short guide 0, in our own words, on neuron, synapse, receptors and the transmitters we use, credited to Hutchins, with no images copied. I have not started it. It needs a read of the relevant chapters and a decision on the guide's licence (user).
+## Request 3: open-licence basic neuroscience source (corrected 31/12 after opening the chapters)
+Licences below come from each page's own text. I opened two chapters in the browser; I did not read the book. Not legal advice.
+- Candidate checked: Hutchins, "On Becoming a Neuroscientist" (colorado.pressbooks.pub/neuroscience; my earlier note used the wrong title). The book page says CC BY-SA 4.0 "except where otherwise noted". But the footer of the chapters I opened ("The Canonical Chemical Synapse", "Neurotransmitters: Dopamine") says "Copyright by Jim Hutchins. All Rights Reserved." So the licence of the chapters we would use is contradictory.
+- Quality: both chapters are marked as unedited or in-edit first drafts; the synapse chapter is only a skeleton, and the dopamine chapter has student wording errors. It is not a reliable base for a guide.
+- Decision: no guide 0 written from it. The licence must be clarified with the author (contact on the page) before any use.
+- Other open books: Henley "Foundations of Neuroscience" (CC BY-NC-SA 4.0), Hedges "Introduction to Neuroscience" (book page CC BY-NC-SA 4.0, open.umn.edu listing CC BY-SA: conflict), Lim "Open Neuroscience Initiative" (CC BY-NC 4.0). All three would need a decision on the NC term for a public portfolio repo.
+- Not checked: whether the OpenStax books are the problem because of their licence (they state CC BY 4.0 on their site, to be confirmed) or only because the public AI cannot fetch them; the question in 032 may need the Code side to say which.

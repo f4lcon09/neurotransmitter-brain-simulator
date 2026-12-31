@@ -145,7 +145,7 @@ A revisão de [Oganesian 2024](https://doi.org/10.1038/s44222-024-00177-2) trata
 
 Um decodificador precisa de dados com verdade conhecida para ser testado, e dados humanos invasivos são raros e caros. Um simulador neuroquímico que gera sinais sintéticos com parâmetros controlados (por exemplo, mais ou menos inibição) permitiria testar se um decodificador consegue recuperar esse parâmetro e quanto de ruído ele tolera. Essa é uma hipótese de trabalho, não um resultado; o que precisa ser verificado é se os sinais sintéticos de um modelo de massa neural são realistas o bastante para esse teste, e a literatura abaixo ajuda a delimitar isso.
 
-Lidos só pelo resumo (ver Guia 5): [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (aprendizado profundo para decodificação neural em várias arquiteturas e modalidades) e [Guetschel 2024](https://doi.org/10.1088/1741-2552/ad8962) (aprendizado de representação profunda em BCI). A leitura em texto integral segue como lacuna.
+Lidos por trechos em 31/12 (ver Guia 5): [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (aprendizado profundo para decodificação neural em várias arquiteturas e modalidades) e [Guetschel 2024](https://doi.org/10.1088/1741-2552/ad8962) (aprendizado de representação profunda em BCI). A leitura em texto integral segue como lacuna.
 
 ## Descobertas até agora
 
@@ -250,10 +250,10 @@ Oxitocina, traçador de PET: nas buscas que fiz achei poucos estudos, e os traç
 
 ### Eixo do TCC: leituras novas
 
-- [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (revisão; li a versão arXiv pelo resumo que a ferramenta de leitura devolveu, não o texto): cobre redes feedforward, CNN, RNN (LSTM, GRU) e outras; entradas desde disparos neurais até fMRI; diz que aprendizado profundo tem superado métodos lineares, mas não dá números. Limites declarados: poucos dados, interpretabilidade, mudança do sinal entre dias (por exemplo, pequeno deslocamento do eletrodo) e custo computacional em tempo real.
+- [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (revisão; versão arXiv v1 de maio de 2020, lida por trechos em 31/12): cobre redes feedforward, CNN, RNN (LSTM, GRU) e outras; entradas desde disparos neurais até fMRI; diz que aprendizado profundo tem superado métodos lineares, mas não dá números. Limites declarados: poucos dados, interpretabilidade, mudança do sinal entre dias (por exemplo, pequeno deslocamento do eletrodo) e custo computacional em tempo real.
 - [Guetschel 2024](https://doi.org/10.1088/1741-2552/ad8962) (revisão; mesma forma de leitura): 81 artigos sobre aprendizado de representação profunda em EEG; a maioria usa transfer learning; não há benchmark padrão nem modelo de fundação adotado pela comunidade. O resumo diz 31 artigos com autoencoders, mas o método diz 34; usar o número com cautela.
-- [Pun 2024](https://doi.org/10.1038/s42003-024-06784-4) (só resumo): o desempenho de iBCI se degrada quando a relação entre intenção e atividade neural muda em relação ao treino do decodificador; relevante para a escolha de decodificadores robustos.
-- **Neuralink:** a busca no OpenAlex achou comentarios, visões gerais e ética ([Lavazza 2025](https://doi.org/10.3389/fhumd.2025.1553905), só resumo; [Drew 2024, Nature, notícia](https://doi.org/10.1038/d41586-024-00304-4)), e não um relatório primário revisado por pares dos resultados do ensaio. Os números de desempenho da empresa continuam sendo informação da empresa.
+- [Pun 2024](https://doi.org/10.1038/s42003-024-06784-4) (preprint do bioRxiv, março de 2024; lido por trechos em 31/12): o desempenho de iBCI se degrada quando a relação entre intenção e atividade neural muda; propõe uma medida de instabilidade sem rótulos de intenção, testada com 2 participantes (r = 0,93 e 0,72); serve para decidir quando recalibrar, não propõe decodificador mais robusto.
+- **Neuralink:** a busca no OpenAlex achou comentarios, visões gerais e ética ([Lavazza 2025](https://doi.org/10.3389/fhumd.2025.1553905), análise conceitual lida por trechos (ensaio registrado só em 21/05/2024); [Drew 2024, Nature, notícia](https://doi.org/10.1038/d41586-024-00304-4)), e não um relatório primário revisado por pares dos resultados do ensaio. Os números de desempenho da empresa continuam sendo informação da empresa.
 
 ## Rodada 6 (2026-12-30, parte 2): infância, ciclo hormonal e fundamentos
 
@@ -446,6 +446,8 @@ Origem: `docs/handoff/019-answer.md`. Nível de leitura em cada item; quase tudo
 
 **Lidos em texto real em 31/12 (PDF ou Edge), saem desta lista:** Gao 2017, Deco 2018, Williams 2023, Jabès 2021, Siebenhühner 2024, Østergaard 2024, Monge-Asensio 2026, Chmiel 2025, Giannoulis 2025 (ver audit-J). Vários PDFs são preprints, não a versão final.
 
-**Ainda só em resumo ou não lido (mantêm a marca):** Du 2023, Zhang, Kaasinen, Jovanovic, Zubieta, Livezey (limites), Guetschel (os 34 do método), Le 2026 (texto real: Edge e PDF; a seção de bipolar foi lida: 77 pessoas com bipolar entre 2.298, evidência sobretudo de uma coorte com cetamina; faltam as tabelas suplementares por estudo), Sublette, Herzog 2026 (fechado), Jansen-Rit 1995 (fechado), Gendra 2024 (só resumo; o PDF está atrás de verificação anti-robô), Schaefer 2018 (lido em texto real, ver acima) e as duas páginas do Purves (NBK10795: o livro só pode ser consultado pela busca, por acordo com a editora; não contornei).
+**Lidos por trechos em 31/12 (rodada 032; resumo, métodos e as seções onde cada afirmação foi conferida, sem leitura página por página):** Livezey 2020 (arXiv v1), Guetschel 2024 (31 no resumo, 34 no corpo), Pun 2024 (preprint bioRxiv), Lavazza 2025, Okorokova 2018 (modelo avaliado contra o simulador TouchSim, não em pessoas), Flesher 2021 (preprint bioRxiv, 2019), Thomson 2024 (preprint medRxiv), Davis 2025, Le 2026, Oganesian 2024 e Merk 2022 (manuscritos aceitos do PMC).
+
+**Ainda só em resumo ou não lido (mantêm a marca):** Du 2023, Zhang, Kaasinen, Jovanovic, Zubieta, Le 2026 (texto real: Edge e PDF; a seção de bipolar foi lida: 77 pessoas com bipolar entre 2.298, evidência sobretudo de uma coorte com cetamina; faltam as tabelas suplementares por estudo), Sublette, Herzog 2026 (fechado), Jansen-Rit 1995 (fechado), Gendra 2024 (só resumo; o PDF está atrás de verificação anti-robô), Schaefer 2018 (lido em texto real, ver acima) e as duas páginas do Purves (NBK10795: o livro só pode ser consultado pela busca, por acordo com a editora; não contornei).
 
 **Pedido 023 (fontes e propagação):** ver `docs/handoff/023-answer.md`.
