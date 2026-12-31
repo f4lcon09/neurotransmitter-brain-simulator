@@ -150,3 +150,4 @@
 Compared PDFs vs notebook (groups 1 and 4 done; 2 and 3 pending). PT-BR notebook and guides 04/06 corrected; see docs/handoff/audits/audit-J-pdf-vs-notebook.md. EN mirror pending. Downloads: 68 PDFs on D:, rest need user browser.
 - 2026-12-31 (chat Claude): audit J group 2 applied to PT-BR notebook and guide 06; group 3 pending; EN mirror pending.
 - 2026-12-31 (chat Claude): audit J group 3 applied to PT-BR. All 4 comparison groups done. Pending: handoff-file fixes and EN mirror.
+- 2026-12-31 (chat Claude): EN notebook and guides 04/05 mirrored for audit J. Still pending: handoff-file fixes (023-q2, 019, 004-result), EN guide 06 equivalents, groups-2 Hansen licence check.
