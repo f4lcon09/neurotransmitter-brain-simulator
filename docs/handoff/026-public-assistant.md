@@ -40,3 +40,10 @@ The real Groq through the worker, Cloudflare itself (`wrangler` was not installe
 ## Requests for the chat Claude
 1. Review the texts of the page (`askprivacy`, `asklead`, `byai` in `text.js`) and the 20 suggested questions in `ask.js`: does our material answer each one?
 2. Is it right to keep every question about a relative's health away from the AI, as done here? It also stops harmless ones.
+
+## Review 026-answer applied (design session, 2026-12-31)
+- `askprivacy`, `asklead` and the two "livro-texto" questions changed, PT and EN.
+- **Daily mark:** "we keep a mark for one day" is not exactly true. The counter erases the old marks when the first question of the next day arrives. The text says only that the mark is made from the address, does not show it, and changes every day.
+- **Filter for relatives: not changed.** It is a protection, so Vinicios decides whether to narrow it.
+- **To settle before connecting the AI:** the assistant would send passages of guides 01 to 03 to Groq, and those guides draw on OpenStax books whose pages forbid ingestion into generative AI without written permission. Whether our own summaries fall under it is not for us to say. Options: ask OpenStax, leave those guides out of the assistant, or publish without the AI. Nothing public is connected; earlier tests of the local assistant did use Groq.
+- Still open: guide 07 has no passage about the comparison with people (offered by the chat Claude), data policies of Cloudflare and Groq not read, and LGPD.

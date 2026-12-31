@@ -130,5 +130,13 @@
 - Not done: Deco 2018, Gendra 2024; CBIG repo license; source of "0.886/√N".
 - For Code: do not cite Schaefer 2018 as the source of the 100-parcel map in code/UI text without "100-parcel version from the project repository".
 - Files touched: audit-I-edge-reads.md, both notebooks (Schaefer origin and unread lists), status.md. No code changed.
+- 2026-12-31 04:14 (Claude Code, design session): reviewed texts of 024, 026, 027 and 028 applied on the design branch. The OpenStax license shown in the guide was wrong (CC BY; the book pages say CC BY-NC-SA 4.0) and is fixed. For Vinicios: filter for relatives, older-adults label, and the OpenStax rule about generative AI before connecting the assistant.
+- 2026-12-31 04:16 (Claude Code, design session): credit of the regions in the demo now names the 100-region version from the authors' repository (CBIG), after audit I.
 
 - 2026-12-31 04:13 (Claude Code): Vinicios wants Jabès 2021 read in full before the older-adults label is decided. Seven points to check: `030-read-jabes-2021.md`. Label and `eeg_expected.json` unchanged.
+
+## 2026-12-31 (chat Claude, subagent): answers 029 and 030
+- Done: `030-answer.md` (Jabes 2021 read via WebFetch of the PMC page, all 7 points, read depth "passages" because WebFetch returns an extraction; t and p values match the page; theta weakly and beta supports the direction; bands differ: theta individualized, beta 14-28 Hz). `029-answer.md` (reference explains the alpha gap; label decision stays with Vinicios).
+- Failed: doi.org fetch for Barry & De Blasio 2017 blocked; stays "abstract only". No open copy checked.
+- Open: df=43 vs 21+24 participants unexplained [check in browser]; whether 39.0% used stored signal; label decision (Vinicios).
+- Files touched: docs/handoff/029-answer.md, 030-answer.md, status.md. No code, scenarios or notebooks changed.

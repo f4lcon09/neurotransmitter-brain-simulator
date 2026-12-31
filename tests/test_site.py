@@ -45,7 +45,7 @@ class TestPeople(unittest.TestCase):
     def read(self, saved, alpha=95):
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / s.PEOPLE_FILE).write_text(json.dumps(saved), encoding="utf-8")
-            return s.people_data(Path(folder), {"alpha_pct": alpha})
+            return s.people_data(Path(folder), {"alpha_pct": alpha}, 48.4)
 
     def test_only_group_numbers_reach_the_page(self):
         people = self.read(self.saved())
@@ -64,8 +64,8 @@ class TestPeople(unittest.TestCase):
 
     def test_the_note_about_older_adults_stops_when_a_direction_changes(self):
         row = lambda young, older, low, high: {"young": young, "older": older, "n": [137, 65], "change": older - young, "low": low, "high": high}
-        group = {"alpha_peak_hz": row(10.25, 9.5, -.88, 0), "theta_pct": row(15, 12, -5, -.7), "beta_pct": row(14, 25, 6, 14), "alpha_pct": row(48, 43, -16, 2)}
-        rest, older = {"peak_hz": 9, "theta_pct": 2, "beta_pct": 4, "alpha_pct": 95}, {"peak_hz": 8.2, "theta_pct": 26, "beta_pct": 3, "alpha_pct": 71}
+        group = {"alpha_peak_hz": row(10.25, 9.5, -.88, 0), "theta_pct": row(15, 12, -5, -.7), "beta_pct": row(14, 25, 6, 14), "alpha_pct": row(48, 43, -16, 2), "delta_pct": row(17, 12, -7, -.7), "gamma_pct": row(1.4, 2.2, .2, 1.6)}
+        rest, older = {"peak_hz": 9, "theta_pct": 2, "beta_pct": 4, "alpha_pct": 95, "delta_pct": .2, "gamma_pct": .1}, {"peak_hz": 8.2, "theta_pct": 26, "beta_pct": 3, "alpha_pct": 71, "delta_pct": .2, "gamma_pct": .1}
 
         def read(group, older):
             with tempfile.TemporaryDirectory() as folder:
@@ -75,7 +75,7 @@ class TestPeople(unittest.TestCase):
         ages = read(group, older)
         self.assertEqual((ages["n"], ages["young"], ages["older"]), ([137, 65], [20, 35], [55, 80]))
         self.assertEqual(ages["rows"][1], ["theta_pct", [15, 12], [2, 26]])
-        for changed, model in ((group | {"alpha_pct": row(48, 40, -16, -1)}, older), (group, older | {"theta_pct": 1}), (group, older | {"beta_pct": 9})):
+        for changed, model in ((group | {"alpha_pct": row(48, 40, -16, -1)}, older), (group, older | {"theta_pct": 1}), (group, older | {"beta_pct": 9}), (group, older | {"delta_pct": 3})):
             with self.assertRaises(ValueError):
                 read(changed, model)
 
@@ -84,9 +84,9 @@ class TestPeople(unittest.TestCase):
         blocks = re.findall(r"people: \{title:.*?\]\},", text, re.S)
         self.assertEqual(len(blocks), 2)
         for block in blocks:
-            self.assertEqual(re.findall(r"\b\d+", block), ["1", "45"])
+            self.assertEqual(re.findall(r"\b\d+", block), ["1", "45", "1", "45", "4", "30"])  # limits of the bands and of the filter
         notes = re.findall(r"ages: \{said:.*?\]\},", text, re.S)
-        self.assertEqual([re.findall(r"\b\d+", note) for note in notes], [[], []])
+        self.assertEqual([re.findall(r"\b\d+", note) for note in notes], [["1", "45"]] * 2)
 
 
 if __name__ == "__main__":
