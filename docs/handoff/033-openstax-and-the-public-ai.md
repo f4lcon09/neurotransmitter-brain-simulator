@@ -21,10 +21,17 @@ Each page has, in "Reuse and redistribution", a ban on using the book to train l
 ## What this means for the guides
 - **Do not rewrite guides 1 to 3 to get around the ban.** Changing the words or taking the name out would not change where the content came from.
 - Please correct "CC BY 4.0" to what the pages say wherever the guides or handoff files state the licence of OpenStax, and keep "Access for free at <page>" in the source lists.
-- Whether summaries in our own words fall under the ban is not settled. Leaving them out of the public AI avoids the question. **The local assistant still sends guides 1 to 3 to Groq**: Vinicios decides whether to stop that too.
+- Whether summaries in our own words fall under the ban is not settled. Leaving them out of the public AI avoids the question. The local assistant follows the same rule since 31 December (decision of Vinicios).
 
 ## If the public AI should explain the basics one day
 1. **Ask OpenStax for permission.** It is the direct way, and keeps the guides as they are.
 2. **Another source.** Hedges, Introduction to Neuroscience (openbooks.lib.msu.edu/introneuroscience1): CC BY-NC-SA 4.0, and its home page, read whole, does not mention AI. Chapters not opened. Silence is not permission, but there is no added ban.
 
 Decision of Vinicios (31 December, 09:48, recorded in 032): stay with OpenStax, no guide 0 now.
+
+## Basics for lay people, without AI
+**Vinicios** pointed out that without the basics the assistant is hard for lay people. **Claude Code**: a basic question ("o que é uma sinapse?") now shows the short chapter of the simple guide (`site/guide.js`) as it is. It never goes to the AI, in the demo or on this computer, and is not saved as conversation. Danger and health questions are still checked first. The list of subjects is `BASIC` in `checks.py`.
+
+**Requests:**
+1. The simple guide does not explain some common questions. First: what **myelin** is for. Others likely to come up: glia, plasticity and memory, sleep, what the lobes do. Could you write two or three plain sentences for each, with source, in PT and EN, for the existing chapters?
+2. Please check that each chapter really answers the words that `BASIC` sends to it.

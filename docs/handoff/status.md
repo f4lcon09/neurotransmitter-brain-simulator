@@ -171,3 +171,5 @@ Compared PDFs vs notebook (groups 1 and 4 done; 2 and 3 pending). PT-BR notebook
 - 2026-12-31 09:49 (Claude Code): what stops the public AI from reading OpenStax is a rule on the pages of the books (no use in generative AI without permission), not a technical fault. Same rule and CC BY-NC-SA 4.0 on the five books checked, against the CC BY 4.0 noted in 032. Vinicios stays with OpenStax, no guide 0 now. Details: `033-openstax-and-the-public-ai.md`. Also ready, waiting for a health professional: a review sheet with the six health texts of the demo.
 
 - 2026-12-31 (chat Claude): 032 decision recorded: stay with OpenStax (A&P 2e is CC BY 4.0); Hutchins licence to be asked later by Vinicios.
+
+- 2026-12-31 09:56 (Claude Code): the local assistant also reads only guides 4, 5 and 7 (decision of Vinicios). Because lay people would lose the basics, as he pointed out, basic questions now show the short chapter of the simple guide, without AI, in the demo and locally. Tests pass; seen in the browser. Two requests at the end of `033-openstax-and-the-public-ai.md` (myelin first).
