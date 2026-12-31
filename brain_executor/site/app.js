@@ -285,9 +285,25 @@ function showGuide() {
   figure.innerHTML = drawing(k); const page = el("div", "", "chapter"); page.append(text, figure);
   go.append(link(chapter > 1 ? `#guia/${chapter - 1}` : "#guia", s.back, "back"), link(chapter < g.chapters.length ? `#guia/${chapter + 1}` : "#laboratorio", chapter < g.chapters.length ? s.nextchapter : s.tolab, "btn"), link("#guia", s.allchapters)); box.replaceChildren(page, go);
 }
+// People and model on one scale. The words of each row carry the numbers, so the drawing is hidden from screen readers.
+function peopleChart() {
+  const s = t(), P = D.people, mean = D.scenarios[D.base].mean, pct = v => num(v, v < 10 ? 1 : 0), [a25, a50, a75] = P.bands.alpha_pct.map(v => num(v, 0));
+  const put = x => x.replace(/\{(\w+)\}/g, (_, k) => ({n: P.n, men: P.men, women: P.women, from: P.from, to: P.to, a25, a50, a75, model: num(mean.alpha_pct, 0), peak: num(P.peak), peakn: P.peak_n, modelpeak: num(mean.peak_hz)})[k]);
+  const box = el("figure", "", "people"), h = el("h3", s.people.title), rows = el("ul", "", "rows"), limits = el("ul", "", "limits"), at = (cls, left, width) => { const i = el("i", "", cls); i.style.left = left + "%"; if (width) i.style.width = width + "%"; return i };
+  h.id = "pessoas"; box.setAttribute("aria-labelledby", h.id);
+  for (const b of BANDS) {
+    const [low, mid, high] = P.bands[b], li = el("li"), draw = el("span", "", "draw"), people = el("span", put(s.people.row), "who1"), model = el("span", s.people.model, "who2"); draw.setAttribute("aria-hidden", "true");
+    people.append(" ", el("b", pct(mid) + "%"), " ", el("span", s.people.range.replace("{a}", pct(low)).replace("{b}", pct(high)), "range")); model.append(" ", el("b", pct(mean[b]) + "%"));
+    draw.append(at("half", low, high - low), at("mid", mid), at("model", mean[b])); li.append(el("span", s.band[b], "name"), people, model, draw); rows.append(li);
+  }
+  const axis = el("div", "", "axis"); axis.setAttribute("aria-hidden", "true"); axis.append(...[0, 50, 100].map(v => el("span", v + "%")));
+  limits.append(...s.people.limits.map(x => el("li", put(x))));
+  const cap = el("figcaption"); cap.append(h, el("p", put(s.people.said)), el("p", put(s.people.peak)), el("p", put(s.people.how), "quiet")); box.append(cap, rows, axis, el("h4", s.people.limitstitle), limits); return box;
+}
+
 function showMethod() {
   const s = t(), base = D.scenarios[D.base], values = {seeds: D.seeds, seconds: D.seconds, size: D.size_percent, hz: num(D.smallest.peak_hz), mv: num(D.smallest.sd_mv), pct: D.smallest.alpha_pct, alpha: num(base.mean.alpha_pct, 0)}, put = x => x.replace(/\{(\w+)\}/g, (_, k) => values[k]);
-  const h = el("h1", s.methodtitle), out = [h]; for (const [a, ps] of s.m) out.push(heading("h2", a), ...ps.map(p => el("p", put(p))));
+  const h = el("h1", s.methodtitle), out = [h]; for (const [a, ps] of s.m) { out.push(heading("h2", a), ...ps.map(p => el("p", put(p)))); if (a === s.wrong) out.splice(-2, 0, peopleChart()) }
   const u = el("ul"); for (const [text, url] of s.credits) { const li = el("li"), a = el("a", text); a.href = url; li.append(a, "."); u.append(li) } out.push(heading("h2", s.credit), u);
   const code = el("a", s.code); code.href = "https://github.com/f4lcon09/neurotransmitter-brain-simulator"; const p = el("p"); p.append(code); out.push(heading("h2", s.who), el("p", s.whotext), p);
   const d = el("details"); d.append(el("summary", s.allsources)); for (const [n, x] of Object.entries(D.scenarios)) if (x.sources?.length) d.append(el("p", `${title(n)} (${s.read[x.read]})`), links(x.sources)); out.push(d); $("metodo").replaceChildren(...out);
@@ -306,7 +322,7 @@ function go(focus = true) {
   const [r, n, k] = location.hash.slice(1).split("/"); if (r === "conteudo") return; route = ROUTES.includes(r) ? r : "inicio"; if (route === "guia" || route === "perguntar") chapter = Math.min(SOURCES.length, Math.max(0, Math.floor(+n) || 0)); if (route === "percurso") step = Math.min(5, Math.max(1, Math.floor(+n) || 1)); over = part = told = shots.length = 0; if (r === "percurso") scope = "region";
   place = 0; if (D && r === "laboratorio" && n === "mudar" && +k >= 1 && +k <= 7) { place = Math.floor(+k); if (D.more.includes(chosen)) chosen = null; bring(place) }
   if (D && (r === "partes" || r === "laboratorio") && COUNT[n] && +k >= 1 && +k <= COUNT[n]) { scope = n; part = Math.floor(+k) } apart = true; if (D) aim();
-  render(); if (focus) { scrollTo(0, 0); const h = document.querySelector("main>section:not([hidden]) h1"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}) } }
+  render(); if (focus) { scrollTo(0, 0); const h = document.querySelector("main>section:not([hidden]) h1"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}) } } if (D && r === "metodo" && n === "pessoas") { const p = $("pessoas"); p.tabIndex = -1; p.focus({preventScroll: true}); p.scrollIntoView() }
 }
 function theme(value) { root.dataset.theme = value === "auto" ? (system.matches ? "light" : "dark") : value; Object.values(VIEWS).forEach(v => { v.set = null; v.reset() }); if (D) { aim(); render(); wake() } }
 function toggle() { playing = !playing; run() }

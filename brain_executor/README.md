@@ -33,7 +33,7 @@ Concordar não valida um cenário, e nada disso serve para avaliar uma pessoa.
 Rode `fetch`, depois `run` com os cenários desejados e `python -m brain_executor serve`. Abra `http://127.0.0.1:8000/brain`. As 100 regiões são coloridas pelo sinal ao longo do tempo, pelo tamanho da oscilação, pela ligação com as outras regiões ou pelo mapa do receptor A4B2. A forma é um cérebro médio, não o de uma pessoa.
 
 ### Demo pública (em construção)
-`python -m brain_executor lemon --data PASTA` baixa (2,2 GB) e mede o EEG aberto de 40 adultos jovens (LEMON) com as mesmas faixas do modelo. Guarda só números do grupo, em `output/people.json`. Não é uma norma.
+`python -m brain_executor lemon --data PASTA` baixa (2,2 GB) e mede o EEG aberto de 40 adultos jovens (LEMON) com as mesmas faixas do modelo. Guarda só números do grupo, em `output/people.json`, que a demo usa. Não é uma norma.
 
 `compare`, `python -m brain_executor local` (muda um mecanismo em uma rede só), `python -m brain_executor sizes` (10, 20 e 30%) e depois `python -m brain_executor site` montam as páginas em `output/site`, sem IA e com os resultados já calculados. Para ver: `python -m http.server 8140 -d output/site` e abra `http://127.0.0.1:8140`. Nada foi publicado. No cérebro dá para tocar numa região, ver as cinco conexões mais fortes dela, destacar uma rede, abrir ao meio, girar e aproximar.
 
@@ -77,7 +77,7 @@ EEG check: `compare` also measures the share of power in each band and says whet
 
 3D brain: after `fetch` and `run`, start `python -m brain_executor serve` and open `http://127.0.0.1:8000/brain`. The shape is an average template, not a person's brain.
 
-`python -m brain_executor lemon --data FOLDER` downloads (2.2 GB) and measures the open EEG of 40 young adults (LEMON) with the bands of the model. It saves group numbers only, in `output/people.json`. Not a norm.
+`python -m brain_executor lemon --data FOLDER` downloads (2.2 GB) and measures the open EEG of 40 young adults (LEMON) with the bands of the model. It saves group numbers only, in `output/people.json`, which the demo uses. Not a norm.
 
 Public demo (in progress, not published): run `compare` and `python -m brain_executor local` (one mechanism changed in one network only) and `python -m brain_executor sizes` (10, 20 and 30%), then `python -m brain_executor site`, which writes static pages to `output/site`; view them with `python -m http.server 8140 -d output/site`.
 

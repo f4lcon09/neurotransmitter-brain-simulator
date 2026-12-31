@@ -12,6 +12,7 @@ from pathlib import Path
 import numpy as np
 
 from . import atlas, cortex, eeg_check, local, sizes, surface
+from .measures import BANDS
 from .params import load_scenario
 
 SOURCE = Path(__file__).parent / "site"
@@ -25,6 +26,9 @@ CONDITIONS = (("autism", ("autism-gaba-lower", "autism-glutamate-higher")),
               ("older", ("older-adults",)), ("childhood", ("childhood-frontal", "childhood-parietal")))
 SMALLEST = eeg_check.SMALLEST | {"sd_mv": 0.5}  # smaller changes are described as none; our choice
 WAVE_REGION = 20  # shown until the visitor picks one
+PEOPLE_FILE = "people.json"  # group numbers of `lemon`; no single person is ever read here
+# Counts and the ranking against each person are not in people.json: docs/handoff/027 (measured 2026-12-31).
+PEOPLE = {"men": 28, "women": 12, "p50": 44.04}
 LINKS = 5  # strongest connections shown per region
 
 
@@ -84,6 +88,21 @@ def site_data(folder):
             "smallest": SMALLEST, "scenarios": {n: entry(n) for n in dict.fromkeys([*shown, *listed])}}
 
 
+def people_data(folder, model):
+    """Eyes closed, middle half of the group per band, for the chart next to the model at rest."""
+    path = folder / PEOPLE_FILE
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing; run: python -m brain_executor lemon --data FOLDER")
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    group = saved["groups"]["EC"]
+    # The page says "above all of them" and gives the two counts, which come from the record of this very measure.
+    if saved["people"] != PEOPLE["men"] + PEOPLE["women"] or group["alpha_pct"]["p50"] != PEOPLE["p50"] or model["alpha_pct"] <= group["alpha_pct"]["p95"]:
+        raise ValueError(f"{path} is not the measure of docs/handoff/027; review the sentences about people in the site")
+    young, old = saved["ages"].split("-")
+    return {"n": saved["people"], "men": PEOPLE["men"], "women": PEOPLE["women"], "from": int(young), "to": int(old), "peak": group["alpha_peak_hz"]["p50"], "peak_n": group["alpha_peak_hz"]["n"],
+            "bands": {b: [group[b][q] for q in ("p25", "p50", "p75")] for b in BANDS}}
+
+
 def local_data(folder):
     """(summary for the page, {network number: its results}): one mechanism changed in one network."""
     path = folder / local.FILE
@@ -137,7 +156,9 @@ def build(folder):
     """Writes the pages to folder/site and returns that path."""
     summary, files = local_data(folder)
     by_size, size_files = size_data(folder)
-    data = json.dumps(site_data(folder) | {"local": summary, "sizes": by_size}, ensure_ascii=False)
+    base = site_data(folder)
+    people = people_data(folder, base["scenarios"][BASE]["mean"])
+    data = json.dumps(base | {"local": summary, "sizes": by_size, "people": people}, ensure_ascii=False)
     out = folder / "site"
     shutil.copytree(SOURCE, out, dirs_exist_ok=True)
     (out / "data.json").write_text(data, encoding="utf-8")

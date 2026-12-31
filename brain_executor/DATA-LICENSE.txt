@@ -21,10 +21,15 @@ The map comes from diffusion scans of the Human Connectome Project (HCP). Its te
 derived data be passed on under the same terms, that nobody try to identify participants, and that
 this sentence be shown:
 "Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University."
+The HCP-derived data in these files are passed on under the HCP Open Access Data Use Terms.
 Terms: https://humanconnectome.org/study/hcp-young-adult/document/wu-minn-hcp-consortium-open-access-data-use-terms
 
 You may share and adapt these files for non-commercial purposes if you give credit, link to the
 license, say what you changed, and share the result under the same license.
+
+The numbers under "people" in data.json do not come from that map. They are group numbers computed from
+the LEMON dataset (Babayan 2019, https://doi.org/10.1038/sdata.2018.308), whose data are under PDDL
+according to the INDI page. No attempt was made to identify participants.
 
 This license covers only these files. The code, the texts, the shape of the brain, the fonts and
 the FreeSurfer mesh have their own terms.
@@ -39,10 +44,15 @@ participaram deste trabalho nem o endossam.
 
 O mapa vem de exames do Human Connectome Project (HCP). Os termos dele pedem que dados e dados derivados
 sejam repassados sob os mesmos termos, que ninguem tente identificar participantes e que a frase de
-agradecimento acima apareca.
+agradecimento acima apareca. Os dados derivados do HCP nestes arquivos seguem os termos de acesso aberto
+do HCP (HCP Open Access Data Use Terms).
 
 Voce pode compartilhar e adaptar estes arquivos para fins nao comerciais se der credito, incluir o
 link da licenca, disser o que mudou e compartilhar o resultado com a mesma licenca.
+
+Os numeros em "people", no data.json, nao vem desse mapa. Sao numeros de grupo calculados com o conjunto
+LEMON (Babayan 2019), cujos dados estao em PDDL segundo a pagina do INDI. Nao houve nenhuma tentativa de
+identificar participantes.
 
 Esta licenca vale so para estes arquivos. O codigo, os textos, a forma do cerebro, as letras e a
 malha do FreeSurfer tem termos proprios.

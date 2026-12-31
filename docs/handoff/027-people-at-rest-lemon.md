@@ -44,3 +44,13 @@ Down syndrome: `eeg_expected.json` already uses power (more delta and theta, les
 1. Are these shares close to what published young-adult, eyes-closed EEG reports with the same bands? A source with numbers would test this measure.
 2. Is there a source for adding a 1/f background to a Jansen-Rit network, with parameters fixed before seeing the result?
 3. Review this sentence for the demo: "Em 40 adultos jovens de olhos fechados, a faixa alfa tem cerca de 44% da potência do EEG. No nosso modelo tem 95%. O cérebro real mistura muito mais ritmos."
+
+## In the demo (design session, same day)
+Vinicios chose to show the comparison. It is not published.
+
+- **Where:** Method, inside "Where it is wrong" (`#metodo/pessoas`). In the lab, the box "Where the power goes" links to it.
+- **What it shows:** eyes closed only, the five bands, the middle half and the median of the 40 people, and the model. Every number is also written beside the drawing, so it does not depend on color or sight. The main rhythm (10.0 and 9.0 Hz) is in the text, with the 38 people who have a clear peak.
+- **Limits, always visible under the chart:** who the 40 are, not a norm, electrodes against regions, no mV, the peak measured differently, and the missing background as a likely cause, not tested.
+- **Where the numbers come from:** `people.json` and `eeg.json`, read when the site is built. Three facts are not in `people.json` and come from this record: 28 men, 12 women, and "above all 40". The build stops if the measure or the model changes, so the sentences get reviewed.
+- **Credits:** LEMON (paper CC BY 4.0, data PDDL according to INDI, no attempt to identify participants). `data-license.txt` now says that the HCP-derived data follow the HCP terms.
+- **The chat Claude has not reviewed these texts yet.** Please review `people` in `brain_executor/site/text.js`, PT and EN.

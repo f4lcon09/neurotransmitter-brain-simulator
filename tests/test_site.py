@@ -1,5 +1,8 @@
+import json
 import re
+import tempfile
 import unittest
+from pathlib import Path
 
 import numpy as np
 
@@ -29,6 +32,42 @@ class TestDrawing(unittest.TestCase):
     def test_links_are_the_strongest_and_never_the_region_itself(self):
         w = np.array([[9, 1, 3, 0], [1, 9, 2, 0], [3, 2, 9, 0], [0, 0, 0, 9.0]])
         self.assertEqual(s.strongest_links(w, 2), [[2, 1], [2, 0], [0, 1], []])
+
+
+class TestPeople(unittest.TestCase):
+    """The chart of people next to the model: numbers come from the files, never from the text."""
+
+    def saved(self, **change):
+        band = lambda *v: dict(zip(("n", "p5", "p25", "p50", "p75", "p95"), v))
+        group = {b: band(40, 1, 2, 3, 4, 5) for b in s.BANDS} | {"alpha_pct": band(40, 20, 32, 44.04, 58, 73), "alpha_peak_hz": band(38, 9, 9.7, 10, 10.5, 11)}
+        return {"people": 40, "ages": "20-35", "groups": {"EC": group}} | change
+
+    def read(self, saved, alpha=95):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / s.PEOPLE_FILE).write_text(json.dumps(saved), encoding="utf-8")
+            return s.people_data(Path(folder), {"alpha_pct": alpha})
+
+    def test_only_group_numbers_reach_the_page(self):
+        people = self.read(self.saved())
+        self.assertEqual(people["bands"]["alpha_pct"], [32, 44.04, 58])
+        self.assertEqual((people["n"], people["from"], people["to"], people["peak"], people["peak_n"]), (40, 20, 35, 10, 38))
+        self.assertEqual(set(people["bands"]), set(s.BANDS))
+
+    def test_another_measure_or_model_asks_for_a_new_review(self):
+        for saved, alpha in ((self.saved(people=203), 95), (self.saved(), 70)):
+            with self.assertRaises(ValueError):
+                self.read(saved, alpha)
+        other = self.saved()
+        other["groups"]["EC"]["alpha_pct"]["p50"] = 50
+        with self.assertRaises(ValueError):
+            self.read(other)
+
+    def test_the_text_about_people_has_no_typed_numbers_but_the_band_limits(self):
+        text = (s.SOURCE / "text.js").read_text(encoding="utf-8")
+        blocks = re.findall(r"people: \{title:.*?\]\},", text, re.S)
+        self.assertEqual(len(blocks), 2)
+        for block in blocks:
+            self.assertEqual(re.findall(r"\b\d+", block), ["1", "45"])
 
 
 if __name__ == "__main__":
