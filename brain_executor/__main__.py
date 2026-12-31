@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import atlas, cortex, eeg_check, local, report, surface
+from . import atlas, cortex, eeg_check, local, report, sizes, surface
 from .params import GROUPS, load_scenario, scenario_names
 from .run import METRICS, regional_results, run_scenarios, run_sweeps
 
@@ -29,7 +29,8 @@ def main():
     w = sub.add_parser("sweep", help="compara com o artigo-base / compares with the reference paper")
     c = sub.add_parser("compare", help="roda todos os cenários e compara / runs and compares every scenario")
     o = sub.add_parser("local", help="muda um mecanismo em uma rede só / changes a mechanism in one network only")
-    for p in (r, w, c, o):
+    z = sub.add_parser("sizes", help="muda cada mecanismo em 10, 20 e 30%% / changes each mechanism by 10, 20 and 30%%")
+    for p in (r, w, c, o, z):
         p.add_argument("--seconds", type=float, default=60, help="sinal guardado / signal kept (>= 20)")
         p.add_argument("--seeds", type=int, default=3)
         p.add_argument("--out", type=Path, default=Path("output"))
@@ -88,10 +89,11 @@ def main():
             (args.out / eeg_check.FILE).write_text(json.dumps(eeg_check.record(rebased, args.seeds, args.seconds)), encoding="utf-8")
             (args.out / "rest_regions.json").write_text(json.dumps(regional_results(rebased)), encoding="utf-8")
             html = report.compare_report([load_scenario(n) for n in names], results, rebased)
-        elif args.command == "local":
+        elif args.command in ("local", "sizes"):
+            part = {"local": local, "sizes": sizes}[args.command]
             args.out.mkdir(parents=True, exist_ok=True)
-            (args.out / local.FILE).write_text(json.dumps(local.run(args.seconds, args.seeds)), encoding="utf-8")
-            print(f"Pronto / done: {args.out / local.FILE}")
+            (args.out / part.FILE).write_text(json.dumps(part.run(args.seconds, args.seeds)), encoding="utf-8")
+            print(f"Pronto / done: {args.out / part.FILE}")
             return
         else:
             html = report.sweep_report(run_sweeps(duration=args.seconds, seeds=args.seeds))

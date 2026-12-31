@@ -18,7 +18,7 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
 <header>
   <a class="brand" href="#inicio" data-t="name"></a>
   <nav id="nav">
-    <a href="#percurso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a2 2 0 1 0 0-.1M19 5a2 2 0 1 0 0-.1M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7"/></svg><span data-t="path"></span></a><a href="#partes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 3 4 7 4 11s2 8 8 9zM15 4c4 0 6 4 6 8s-2 7-6 8z"/></svg><span data-t="parts"></span></a><a href="#laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg><span data-t="lab"></span></a><a href="#condicoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v12H4zM14 6h6M14 12h6M14 18h6"/></svg><span data-t="conditions"></span></a><a href="#metodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/></svg><span data-t="method"></span></a>
+    <a href="#percurso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19a2 2 0 1 0 0-.1M19 5a2 2 0 1 0 0-.1M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7"/></svg><span data-t="path"></span></a><a href="#guia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></svg><span data-t="guide"></span></a><a href="#partes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C7 3 4 7 4 11s2 8 8 9zM15 4c4 0 6 4 6 8s-2 7-6 8z"/></svg><span data-t="parts"></span></a><a href="#laboratorio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg><span data-t="lab"></span></a><a href="#condicoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h7v12H4zM14 6h6M14 12h6M14 18h6"/></svg><span data-t="conditions"></span></a><a href="#metodo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM9 9h6M9 13h6"/></svg><span data-t="method"></span></a>
   </nav>
   <div class="prefs">
     <label class="themes"><span data-t="theme"></span> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg><select id="theme"><option value="auto" data-t="auto"></option><option value="light" data-t="light"></option><option value="dark" data-t="dark"></option></select></label>
@@ -42,6 +42,8 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
   <p class="go"><button id="back" data-t="back"></button><button id="next" class="btn"></button><a href="#laboratorio" data-t="skiplab" id="skiplab"></a></p>
 </section>
 
+<section id="guia" hidden></section>
+
 <section id="partes" class="parts" hidden>
   <figure><div class="brain" data-brain="parts"><div class="map" hidden></div><span class="where" data-t="where" hidden></span></div></figure>
   <div class="who"><p class="quiet" id="partover"></p><h1 id="parttitle" aria-live="polite"></h1><div id="partfacts"></div><div id="partwave" class="wave"></div><p class="quiet" id="partwavecap"></p><p id="partlab"><a data-t="tolabpart"></a></p><p id="partplace"><a data-t="toplace"></a></p></div>
@@ -54,7 +56,7 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
 <section id="laboratorio" hidden>
   <h1 data-t="labtitle"></h1>
   <div class="bench">
-    <div class="controls"><p class="place"><label for="place" data-t="place"></label> <select id="place"></select></p><div id="mechanisms"></div>
+    <div class="controls"><p class="place"><label for="place" data-t="place"></label> <select id="place"></select></p><div id="sizerow" class="mech"><b id="sizename" data-t="howmuch"></b><div id="size" class="seg" role="group" aria-labelledby="sizename"></div></div><div id="mechanisms"></div>
       <details id="more"><summary data-t="more"></summary><div id="others"></div></details></div>
     <figure class="now"><figcaption id="nowname"></figcaption><div id="peek" class="seg" role="group"></div><div class="brain" data-brain="now"><div class="map" hidden></div></div><div class="walk"></div><div id="tools"></div><p id="labpick"></p></figure>
     <figure class="rest"><figcaption data-t="rest"></figcaption><div class="brain" data-brain="rest"></div></figure>
@@ -71,6 +73,8 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
   </div>
   <p id="caveat"></p>
   <div id="labcheck"></div>
+  <div id="sizebox"><h2 data-t="sizetitle"></h2><p id="sizesaid"></p><div id="sizes"></div></div>
+  <p><a href="#guia/8" data-t="toguide"></a></p>
   <div id="bandbox"><h2 data-t="bands"></h2><p class="quiet" data-t="bandsabout"></p><div id="bands"></div></div>
   <p class="quiet" data-t="ready"></p>
 </section>
@@ -82,7 +86,7 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
 
 <section id="metodo" hidden></section>
 </main>
-<footer><p data-t="warn"></p></footer>
-<script src="text.js"></script><script src="brain.js"></script><script src="app.js"></script>
+<footer><p><span data-t="warn"></span> <a href="#metodo" data-t="method"></a></p></footer>
+<script src="text.js"></script><script src="guide.js"></script><script src="brain.js"></script><script src="app.js"></script>
 </body>
 </html>

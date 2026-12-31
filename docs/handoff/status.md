@@ -87,3 +87,4 @@
 - 2026-12-31 01:34 (Claude Code, design session): Vinicios on the new phone layout: "um pouco melhor". Open for later: another round on the phone. Ask him first what still bothers him.
 
 - 2026-12-31 (chat Claude): confirmed for 021/022. `data/schaefer` in the Hansen repo is a 100x100 symmetric 0-1 weighted network (22.7% density) consistent with the paper's consensus network; source people only by the paper's statement. FreeSurfer Part B read from LICENSE.txt: the prefaced sentence is required in every copy. Code untouched.
+- 2026-12-31 01:49 (Claude Code, design session): the lab lets the visitor choose 10, 20 or 30%; less glutamate changes regime at 30% (3.9 Hz). The demo has a simple guide of ten chapters from our guides; review asked. Next: the Groq assistant in the public demo. Details and requests: `024-sizes-and-simple-guide.md`.

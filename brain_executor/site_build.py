@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import atlas, cortex, eeg_check, local, surface
+from . import atlas, cortex, eeg_check, local, sizes, surface
 from .params import load_scenario
 
 SOURCE = Path(__file__).parent / "site"
@@ -80,7 +80,7 @@ def site_data(folder):
         return out
 
     return {"base": BASE, "mechanisms": MECHANISMS, "more": MORE, "conditions": CONDITIONS, "movie_fs": regions["movie_fs"], "seeds": saved["seeds"],
-            "seconds": saved["seconds"], "wave_region": WAVE_REGION, "size_percent": 20, "names": surface.region_names(), "points": cortex.region_points().round(3).tolist(), "links": strongest_links(atlas.connectome()),
+            "seconds": saved["seconds"], "wave_region": WAVE_REGION, "size_percent": sizes.SCENARIO_SIZE, "names": surface.region_names(), "points": cortex.region_points().round(3).tolist(), "links": strongest_links(atlas.connectome()),
             "smallest": SMALLEST, "scenarios": {n: entry(n) for n in dict.fromkeys([*shown, *listed])}}
 
 
@@ -106,15 +106,45 @@ def local_data(folder):
     return {"seeds": saved["seeds"], "seconds": saved["seconds"], "chance": max(chance)}, files
 
 
+def size_data(folder):
+    """(summary for the page, {size: results}): each mechanism smaller and larger than in its scenario."""
+    path = folder / sizes.FILE
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing; run: python -m brain_executor sizes")
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    rest = json.loads((folder / eeg_check.FILE).read_text(encoding="utf-8"))["scenarios"]
+    if saved["values"] != {n: [float(x) for x in sizes.changed(n)[1]] for n in sizes.MECHANISMS}:
+        raise ValueError(f"{path} is old; run: python -m brain_executor sizes")
+    summary, files = {}, {s: {} for s in sizes.SIZES if s != sizes.SCENARIO_SIZE}
+    for name, by_size in saved["runs"].items():
+        # Same change, same noise: 20% must repeat `compare` (saved with 4 decimals), or the sizes cannot be read together.
+        again = by_size[str(sizes.SCENARIO_SIZE)]["runs"]
+        if any(not np.allclose(again[m], rest[name]["runs"][m], rtol=0, atol=1e-4) for m in ("peak_hz", "sd_mv")):
+            raise ValueError(f"{path}: {name} at {sizes.SCENARIO_SIZE}% differs from compare; run both again")
+        summary[name] = {}
+        for size in sizes.SIZES:
+            r = by_size[str(size)]
+            mean = {m: round(float(np.mean(v)), 3) for m, v in r["runs"].items()}
+            change = differences(r["runs"], rest[BASE]["runs"])
+            summary[name][size] = {"peak_hz": mean["peak_hz"], "sd_mv": mean["sd_mv"], "change": change}
+            if size in files:
+                files[size][name] = {"mean": mean, "change": change, "region_hz": np.round(r["region_hz"], 1).tolist(), "region_mv": np.round(r["region_mv"], 1).tolist(),
+                                     "top_mv": r["top_mv"], "movie": r["movie"]}
+    return summary, files
+
+
 def build(folder):
     """Writes the pages to folder/site and returns that path."""
     summary, files = local_data(folder)
-    data = json.dumps(site_data(folder) | {"local": summary}, ensure_ascii=False)
+    by_size, size_files = size_data(folder)
+    data = json.dumps(site_data(folder) | {"local": summary, "sizes": by_size}, ensure_ascii=False)
     out = folder / "site"
     shutil.copytree(SOURCE, out, dirs_exist_ok=True)
     (out / "data.json").write_text(data, encoding="utf-8")
     for number, results in files.items():
         (out / f"local-{number}.json").write_text(json.dumps(results), encoding="utf-8")
+    for size, results in size_files.items():
+        (out / f"size-{size}.json").write_text(json.dumps(results), encoding="utf-8")
     (out / "brain.bin").unlink(missing_ok=True)  # name used until docs/handoff/022
     (out / "brain.bin.gz").write_bytes(cortex.brain_bytes())
     shutil.copy(cortex.DATA_DIR / cortex.LICENSE, out / cortex.LICENSE)  # must travel with the shape
