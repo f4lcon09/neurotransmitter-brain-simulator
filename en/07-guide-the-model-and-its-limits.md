@@ -76,3 +76,10 @@ A "disagreement" between model and literature is information: it says that the c
 
 - **Before:** Guides 1 and 2 (neurotransmitter, receptor, acetylcholine and nicotine), Guide 3 (EEG, BPND, E/I, Kuramoto), Guide 4 (what the literature says per condition).
 - **After:** Guide 5 (how the simulator enters the thesis) and Guide 6 (map of all guides; Portuguese only).
+
+## Reading-audit update (31 Dec 2026)
+- The Coronel-Oliveros 2021 paper **has no conduction delays or velocity**: the 8 m/s and the delays are our choices. Its matrix is AAL-90; ours is Schaefer-100 cortical only. The Jansen-Rit parameters match `typical.json`.
+- In the 2026 sleep paper, **K is a fitted** global coupling parameter (not measured connectivity); functional connectivity falls in N3 (a separate statement). The fit grid is 41 × 41 with K 0 to 3 and ρ 2 to 3 Hz. C4,min has no value in the paper; 3.375 is our hypothesis.
+- Executor values that are **our choices, not the paper's** (label as hypothesis): nicotine α 0.4; acetylcholine α 0.6 and β 0.3; ISP with ρ 3.5 and τ 0.5 (the paper's defaults are 2.5 and 2 s). The homeodynamic paper (PMC11637364) describes a **related** mechanism (dFIC), not "the first ISP paper".
+- **Weak spreading (request 023):** no paper changes one region in a Jansen-Rit network with ISP and delays at rest and measures the reach. The literature says that at low coupling each node follows mainly its own input. The 023 result is what one expects for a weakly synchronised state, but it does not show the coupling is right; ISP may also cancel spreading by design. Verdict: undetermined; see `docs/handoff/023-answer.md`.
+- **One network only (request 023):** there are sources for a change in **one area** (tDCS lowers GABA by 9–11% in motor cortex, Stagg 2009, 11 people; local infusion in monkeys changes power band by band), none for a **whole network** with a rhythm measure. It stays a model experiment, marked as hypothesis.

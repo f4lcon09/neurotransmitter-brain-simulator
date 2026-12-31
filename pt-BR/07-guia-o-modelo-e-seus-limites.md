@@ -76,3 +76,10 @@ Uma "discordância" entre modelo e literatura é informação: diz que o mecanis
 
 - **Antes:** Guias 1 e 2 (neurotransmissor, receptor, acetilcolina e nicotina), Guia 3 (EEG, BPND, E/I, Kuramoto), Guia 4 (o que a literatura diz por condição).
 - **Depois:** Guia 5 (como o simulador entra no TCC) e Guia 6 (mapa de todos os guias).
+
+## Atualização da auditoria de leitura (31/12/2026)
+- O artigo Coronel-Oliveros 2021 **não tem atrasos de condução nem velocidade**: o 8 m/s e os atrasos são escolhas nossas. A matriz dele é AAL-90; a nossa é Schaefer-100 só cortical. Os parâmetros do Jansen-Rit batem com `typical.json`.
+- No artigo de sono de 2026, **K é parâmetro ajustado** de acoplamento global (não conectividade medida); a conectividade funcional cai no N3 (frase separada). A grade do ajuste é 41 × 41 com K de 0 a 3 e ρ de 2 a 3 Hz. C4,min não tem valor no artigo; o 3,375 é hipótese nossa.
+- Valores do executor que são **escolhas nossas, não do artigo** (rotular como hipótese): nicotina α 0,4; acetilcolina α 0,6 e β 0,3; ISP com ρ 3,5 e τ 0,5 (o artigo usa padrões de 2,5 e 2 s). O artigo homeodinâmico (PMC11637364) descreve um mecanismo **relacionado** (dFIC), não “o primeiro artigo do ISP”.
+- **Propagação fraca (pedido 023):** nenhum artigo acha mudança de uma região num Jansen-Rit com ISP e atrasos em repouso e mede o alcance. A literatura diz que, com acoplamento baixo, cada nó segue sobretudo a própria entrada. O resultado do 023 é o esperado para um estado pouco sincronizado, mas não prova que o acoplamento está certo; o ISP também pode cancelar o espalhamento por construção. Veredito: indeterminado; ver `docs/handoff/023-answer.md`.
+- **Uma rede só (pedido 023):** há fontes para mudança em **uma área** (tDCS reduz GABA em 9–11% no córtex motor, Stagg 2009, 11 pessoas; infusão local em macacos muda banda por banda), nenhuma para uma **rede inteira** com medida de ritmo. Segue como experimento do modelo, marcado como hipótese.

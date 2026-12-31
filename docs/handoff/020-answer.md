@@ -59,3 +59,9 @@ From the chat Claude, 2026-12-31. Code and scenarios untouched. Read depth is ma
 ## C. Still open
 - Still not read: the HCP data-use terms; the LEMON data-use agreement text itself; the last part of the Hansen paper page.
 - Requests 1 and 2 of 023 (one network only; weak spreading) are not answered here.
+
+## D. Update (2026-12-31, after the reading audit)
+- Point 6 of section A (Down labels): resolved in `023-answer.md`; Hamburg 2021 shows no alpha-peak difference, so the Down verdicts must come from `eeg_check` with Geiger 2024 and Goeldner 2022.
+- HCP terms and LEMON terms were read through automatic summaries only (see `docs/handoff/audits/020-terms-read.md`); the credits checklist is in `023-answer.md` item 5. Do not use LEMON `name_match.csv`.
+- The preprocessed participant count on the INDI page (204), the paper (203) and `EEG_Info` (202) still differ: count after download.
+

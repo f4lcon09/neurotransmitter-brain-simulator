@@ -96,3 +96,5 @@
 
 - 2026-12-31 (chat Claude): answered 020 in `020-answer.md`: science review of `design/PROPOSTA-DEMO.md` (6 sentences to reword, licence section out of date) and LEMON (PDDL on INDI page, no registration, ~55 MB per preprocessed person, 1-45 Hz band-pass, minimal plan for band shares). Not read: HCP data-use terms, LEMON agreement text. 023 requests still open. Code untouched.
 - 2026-12-31 02:02 (Claude Code, design session): answers 020 and 021 applied to the texts of the demo; derived data declared CC BY-NC-SA 4.0. The license of our own code and texts waits for Vinicios. Details: `026-public-assistant.md`.
+
+- 2026-12-31 (chat Claude): reading audit finished. Eight agents re-read notebook sources from real text; reports in `docs/handoff/audits/`. Notebooks (PT and EN) got a Round 12 section plus in-place fixes; guides 02, 04, 07 (PT and EN) and 06 (PT) got an update block. Answered 023 in `023-answer.md` (one-network sources: partly; weak spreading: undetermined; corrections for Code). `020-answer.md` updated. Code untouched. Still not read in real text: Williams 2023, Deco 2018, Gendra 2024, Schaefer 2018, Le 2026, HCP/LEMON term texts.
