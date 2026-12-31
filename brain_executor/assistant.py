@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = {"pt": "pt-BR", "en": "en"}
 MAX_QUESTION, CHUNK, INTRO, CONTEXT, MAX_ANSWER = 1000, 1400, 500, 7000, 1500
 TURNS, NOTES = 3, 1500  # earlier questions sent again; characters of saved notes sent
-STOP = set("isso isto ela ele elas eles dela dele essa esse esta este a o as os um uma de do da dos das e em no na nos nas que qual quais como por para com se sao ser foi mais "
+STOP = set("serve servem isso isto ela ele elas eles dela dele essa esse esta este a o as os um uma de do da dos das e em no na nos nas que qual quais como por para com se sao ser foi mais "
            "the of and it its they them these those  in on to is are was what which how for with an by it that this from does do".split())
 
 END = "\n\nNOTES SAVED BY THE PERSON (not a source)\n"  # what comes before it may be cited
