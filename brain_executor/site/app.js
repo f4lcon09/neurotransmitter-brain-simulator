@@ -211,7 +211,7 @@ function showLab() {
     const row = el("div", "", "mech"), seg = el("div", "", "seg"), title = el("b", s.mech[k]); title.id = "m-" + k; seg.setAttribute("role", "group"); seg.setAttribute("aria-labelledby", title.id);
     const mid = choice(s.restlow, chosen !== low && chosen !== high, () => pick(null)); mid.dataset.pick = "rest-" + k; seg.append(button(s.low, low), mid, button(s.high, high)); row.append(title, seg); return row }));
   $("others").replaceChildren(...D.more.map(n => button(title(n), n))); if (D.more.includes(chosen)) $("more").open = true; if (focus) document.querySelector(`[data-pick="${focus}"]`)?.focus();
-  if (where.dataset.lang !== lang) { where.dataset.lang = lang; where.replaceChildren(...[s.allbrain, ...NETS.map(n => s.nets[n])].map((text, i) => { const o = el("option", text); o.value = i; return o })) } where.value = place;
+  if (where.dataset.lang !== lang) { where.dataset.lang = lang; where.replaceChildren(...[s.allbrain, ...NETS.map(n => s.nets[n])].map((text, i) => { const o = el("option", text); o.value = i; return o })) } where.value = place; const bench = document.querySelector(".bench"); bench.classList.toggle("single", !chosen); bench.querySelector(".rest").hidden = !chosen; // two equal brains side by side only confuse
   if (place) return showPlace(local);
   for (const [id, k] of [["rhythm", "rhythm"], ["strength", "strength"]]) $(id).previousElementSibling.textContent = s[k]; $("bandbox").hidden = false;
   $("nowname").textContent = chosen ? label(chosen) : s.rest; $("rhythm").textContent = hz(name); $("strength").textContent = mv(name); $("rhythm0").textContent = chosen ? fill(s.was, hz(D.base)) : ""; $("strength0").textContent = chosen ? fill(s.was, mv(D.base)) : "";

@@ -84,14 +84,17 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(404, {"error": "Não encontrado. / Not found."})
 
     def do_POST(self):
+        # Read the body before any refusal: closing with it unread makes Windows cut the connection.
+        length = self.headers.get("Content-Length", "")
+        size = int(length) if length.isascii() and length.isdigit() else 0
+        body = self.rfile.read(min(size, MAX_BODY))
         if not self.local():
             return
         actions = {"/ask": self.ask, "/notes": self.add_note, "/notes/delete": self.delete_note}
         try:
-            size = int(self.headers.get("Content-Length", 0))
             if self.path not in actions or not 0 < size <= MAX_BODY or self.headers.get_content_type() != "application/json":
                 raise ValueError
-            data = json.loads(self.rfile.read(size))
+            data = json.loads(body)
             answer = actions[self.path](data)
         except (AssistantError, notes.NotesError) as error:
             return self.reply(502, {"error": str(error)})

@@ -31,6 +31,11 @@ From Claude Code (design session), 2026-12-31.
 - `Limbic` holds only orbitofrontal and temporal pole regions here; the page says so and that it does not point to emotion.
 - Credits now give the 326 young adults and diffusion MRI "as the paper describes", and say the list of connections is adapted and keeps its license. Whether the file is that exact network stays unverified, as you noted.
 
+## Later the same day
+- **Lab at rest shows one brain.** Vinicios asked why there were two "Repouso": the reference and the brain to change are the same until a mechanism is chosen. The second one now appears with the choice.
+- **FreeSurfer statement (your 022, detailed reading):** the file shipped with the site already opens with the required sentence ("All or portions of this licensed product..."), and the credits say the mesh was modified. Nothing to add.
+- **Local AI page:** the server refused a request before its body arrived, and Windows cut the connection. It now reads the body first (up to the same limit). A test fails on the old server with that error and passes on the new one.
+
 ## Requests for the chat Claude
 1. Is there a source for a mechanism changed in one network or area only, with direction or size (drug microinfusion, TMS with MRS, regional receptor findings), that would make this more than a model experiment?
 2. Is weak spreading at rest a known property of Jansen-Rit networks near this working point, or a sign that our coupling is too weak?

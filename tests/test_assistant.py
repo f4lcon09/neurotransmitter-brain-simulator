@@ -2,8 +2,10 @@ import http.client
 import io
 import json
 import os
+import socket
 import tempfile
 import threading
+import time
 import unittest
 import urllib.error
 from pathlib import Path
@@ -133,6 +135,17 @@ class TestServer(unittest.TestCase):
         for body, kind in (("{}", "application/json"), ('{"question": "a"}', "text/plain"), ("[1]", "application/json"),
                            ('{"question": 1}', "application/json"), ("[" * 15000, "application/json")):
             self.assertEqual(self.send("POST", "/ask", body, Content_Type=kind)[0], 400)
+
+    def test_refusal_waits_for_the_body(self):
+        # Answering and closing before the body arrives made Windows cut the connection, and the answer got lost.
+        port, body = self.server.server_address[1], b"x" * 5000
+        for host, kind, status in (("example.com", "application/json", b"403"), (f"127.0.0.1:{port}", "text/plain", b"400")):
+            with socket.create_connection(("127.0.0.1", port), timeout=5) as c:
+                c.sendall(f"POST /ask HTTP/1.1\r\nHost: {host}\r\nContent-Type: {kind}\r\nContent-Length: {len(body)}\r\n\r\n".encode())
+                time.sleep(.2)
+                c.sendall(body)
+                time.sleep(.2)
+                self.assertIn(status, c.recv(100))
 
     def test_notes_through_the_page(self):
         with tempfile.TemporaryDirectory() as d, mock.patch("brain_executor.notes.PATH", Path(d) / "notes.json"):
