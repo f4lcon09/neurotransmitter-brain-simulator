@@ -85,3 +85,5 @@
 - 2026-12-31 01:14 (Claude Code, design session): lab shows one brain until a mechanism is chosen; the shipped FreeSurfer license already has the required statement; local server no longer loses refusals on Windows. Details: end of `023-one-network-only.md`.
 - 2026-12-31 01:26 (Claude Code, design session): Vinicios tried the site on a real phone over home Wi-Fi: smooth. Phone layout reworked (bar at the thumb, lab result next to its control, one brain at a time). Computer layout unchanged. Details: `023-one-network-only.md`.
 - 2026-12-31 01:34 (Claude Code, design session): Vinicios on the new phone layout: "um pouco melhor". Open for later: another round on the phone. Ask him first what still bothers him.
+
+- 2026-12-31 (chat Claude): confirmed for 021/022. `data/schaefer` in the Hansen repo is a 100x100 symmetric 0-1 weighted network (22.7% density) consistent with the paper's consensus network; source people only by the paper's statement. FreeSurfer Part B read from LICENSE.txt: the prefaced sentence is required in every copy. Code untouched.
