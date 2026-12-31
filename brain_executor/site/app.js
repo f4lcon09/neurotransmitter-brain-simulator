@@ -259,7 +259,7 @@ function showPlace(x) {
 
 // Our own measure next to the verdict, which rests on published studies and does not change here.
 function agesNote() {
-  const s = t(), A = D.ages, box = el("div", "", "note ages"), dl = el("dl"), put = x => x.replace(/\{(\w+)\}/g, (_, k) => ({young: A.n[0], older: A.n[1], y1: A.young[0], y2: A.young[1], o1: A.older[0], o2: A.older[1], py: A.peak_n[0], po: A.peak_n[1], size: D.size_percent})[k]);
+  const s = t(), A = D.ages, box = el("div", "", "note ages"), dl = el("dl"), put = x => x.replace(/\{(\w+)\}/g, (_, k) => ({young: A.n[0], older: A.n[1], y1: A.young[0], y2: A.young[1], o1: A.older[0], o2: A.older[1], py: A.peak_n[0], po: A.peak_n[1], size: D.size_percent, delta: num(-A.edges[0]), gamma: num(A.edges[1])})[k]);
   const value = (m, v) => m === "peak_hz" ? num(v, Math.round(v * 100) % 10 ? 2 : 1) + " Hz" : num(v, 0) + "%", pair = (m, [a, b]) => `${value(m, a)} → ${value(m, b)}`;
   for (const [m, people, model] of A.rows) { const row = el("div"), dd = el("dd"); dd.append(el("span", `${s.ages.people} ${pair(m, people)}`), el("span", `${s.ages.model} ${pair(m, model.map(v => Math.round(v * 10) / 10))}`)); row.append(el("dt", s.ages.rows[m]), dd); dl.append(row) }
   box.append(el("p", s.ages.said, "strong"), el("p", put(s.ages.who)), dl, ...s.ages.limits.map(x => el("p", put(x), "quiet"))); return box;
@@ -290,14 +290,15 @@ function showGuide() {
   text.append(el("p", fill(s.chapterof, chapter, g.chapters.length), "quiet"), el("h1", c.t), rich("p", c.d, "lead"), ...c.p.map(p => rich("p", p)));
   if (c.list) { const dl = el("dl", "", "known"); c.list.forEach(([a, b]) => { const d = el("div"); d.append(el("dt", a), el("dd", b)); dl.append(d) }); text.append(dl, el("p", c.after)) }
   note.append(el("b", s.cannot), el("p", c.n)); text.append(note); if (ASK_URL) { const p = el("p"); p.append(link(`#perguntar/${chapter}`, s.askmore, "askmore")); text.append(p) } if (SEE[k]) { const p = el("p"); p.append(link("#" + SEE[k], s.seedemo)); text.append(p) }
-  more.append(el("summary", s.sourcesof), el("p", k < 7 ? s.fromtextbook : s.frompapers, "quiet")); SOURCES[k].forEach(([name, url]) => { const li = el("li"), a = link(url, name); a.rel = "noopener"; li.append(a); u.append(li) }); more.append(u); const deep = el("p"); deep.append(link(`${REPO}${lang === "pt" ? "pt-BR" : "en"}/${DEEP[lang][k]}.md`, s.deeper)); more.append(deep); text.append(more);
+  more.append(el("summary", s.sourcesof), el("p", k < 7 ? s.fromtextbook : s.frompapers, "quiet")); if (k < 7) { const p = el("p", s.booksfrom + " ", "quiet"), slugs = Object.keys(BOOKS).filter(b => SOURCES[k].some(([, url]) => url.includes("/" + b + "/"))); slugs.forEach(b => p.append(`${BOOKS[b][0]} (${BOOKS[b][1]}). ${s.free} `, link(`${OPENSTAX}${b}/pages/1-introduction`, `${OPENSTAX}${b}/pages/1-introduction`, "url"), ". ")); p.append(link(BOOK_LICENSE, s.booklicense), ". " + s.bookchanged); text.append(p) }
+  SOURCES[k].forEach(([name, url]) => { const li = el("li"), a = link(url, name); a.rel = "noopener"; li.append(a); u.append(li) }); more.append(u); const deep = el("p"); deep.append(link(`${REPO}${lang === "pt" ? "pt-BR" : "en"}/${DEEP[lang][k]}.md`, s.deeper)); more.append(deep); text.append(more);
   figure.innerHTML = drawing(k); const page = el("div", "", "chapter"); page.append(text, figure);
   go.append(link(chapter > 1 ? `#guia/${chapter - 1}` : "#guia", s.back, "back"), link(chapter < g.chapters.length ? `#guia/${chapter + 1}` : "#laboratorio", chapter < g.chapters.length ? s.nextchapter : s.tolab, "btn"), link("#guia", s.allchapters)); box.replaceChildren(page, go);
 }
 // People and model on one scale. The words of each row carry the numbers, so the drawing is hidden from screen readers.
 function peopleChart() {
   const s = t(), P = D.people, mean = D.scenarios[D.base].mean, pct = v => num(v, v < 10 ? 1 : 0), [a25, a50, a75] = P.bands.alpha_pct.map(v => num(v, 0));
-  const put = x => x.replace(/\{(\w+)\}/g, (_, k) => ({n: P.n, men: P.men, women: P.women, from: P.from, to: P.to, a25, a50, a75, model: num(mean.alpha_pct, 0), peak: num(P.peak), peakn: P.peak_n, modelpeak: num(mean.peak_hz)})[k]);
+  const put = x => x.replace(/\{(\w+)\}/g, (_, k) => ({n: P.n, men: P.men, women: P.women, from: P.from, to: P.to, a25, a50, a75, model: num(mean.alpha_pct, 0), peak: num(P.peak), peakn: P.peak_n, modelpeak: num(mean.peak_hz), low: num(P.alpha_low, 0), high: num(P.alpha_high, 0), mid: num(P.alpha_mid), modelmid: num(100 * mean.alpha_pct / (mean.theta_pct + mean.alpha_pct + mean.beta_pct), 0)})[k]);
   const box = el("figure", "", "people"), h = el("h3", s.people.title), rows = el("ul", "", "rows"), limits = el("ul", "", "limits"), at = (cls, left, width) => { const i = el("i", "", cls); i.style.left = left + "%"; if (width) i.style.width = width + "%"; return i };
   h.id = "pessoas"; box.setAttribute("aria-labelledby", h.id);
   for (const b of BANDS) {

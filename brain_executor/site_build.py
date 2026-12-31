@@ -28,7 +28,8 @@ SMALLEST = eeg_check.SMALLEST | {"sd_mv": 0.5}  # smaller changes are described 
 WAVE_REGION = 20  # shown until the visitor picks one
 PEOPLE_FILE = "people.json"  # group numbers of `lemon`; no single person is ever read here
 # Counts and the ranking against each person are not in people.json: docs/handoff/027 (measured 2026-12-31).
-PEOPLE = {"men": 28, "women": 12, "p50": 44.04}
+# Alpha: lowest share by another way of computing (docs/handoff/029), and share of 4 to 30 Hz (027).
+PEOPLE = {"men": 28, "women": 12, "p50": 44.04, "alpha_low": 35.6, "alpha_mid": 56.5}
 AGES_FILE = "ages.json"  # group numbers of `lemon --ages`, docs/handoff/028
 LINKS = 5  # strongest connections shown per region
 
@@ -89,7 +90,7 @@ def site_data(folder):
             "smallest": SMALLEST, "scenarios": {n: entry(n) for n in dict.fromkeys([*shown, *listed])}}
 
 
-def people_data(folder, model):
+def people_data(folder, model, alpha_high):
     """Eyes closed, middle half of the group per band, for the chart next to the model at rest."""
     path = folder / PEOPLE_FILE
     if not path.exists():
@@ -100,7 +101,7 @@ def people_data(folder, model):
     if saved["people"] != PEOPLE["men"] + PEOPLE["women"] or group["alpha_pct"]["p50"] != PEOPLE["p50"] or model["alpha_pct"] <= group["alpha_pct"]["p95"]:
         raise ValueError(f"{path} is not the measure of docs/handoff/027; review the sentences about people in the site")
     young, old = saved["ages"].split("-")
-    return {"n": saved["people"], "men": PEOPLE["men"], "women": PEOPLE["women"], "from": int(young), "to": int(old), "peak": group["alpha_peak_hz"]["p50"], "peak_n": group["alpha_peak_hz"]["n"],
+    return {"n": saved["people"], "men": PEOPLE["men"], "women": PEOPLE["women"], "from": int(young), "to": int(old), "alpha_low": PEOPLE["alpha_low"], "alpha_high": alpha_high, "alpha_mid": PEOPLE["alpha_mid"], "peak": group["alpha_peak_hz"]["p50"], "peak_n": group["alpha_peak_hz"]["n"],
             "bands": {b: [group[b][q] for q in ("p25", "p50", "p75")] for b in BANDS}}
 
 
@@ -114,10 +115,12 @@ def ages_data(folder, rest, older):
     change = {m: older[m] - rest[m] for m in pairs}
     # What the page says in words. Another measure or model must not keep the same words.
     if not (group["alpha_peak_hz"]["change"] < 0 > change["peak_hz"] and group["theta_pct"]["high"] < 0 < change["theta_pct"]
-            and group["beta_pct"]["low"] > 0 > change["beta_pct"] and group["alpha_pct"]["low"] < 0 < group["alpha_pct"]["high"]):
+            and group["beta_pct"]["low"] > 0 > change["beta_pct"] and group["alpha_pct"]["low"] < 0 < group["alpha_pct"]["high"]
+            and abs(group["alpha_peak_hz"]["high"]) < .05 and group["delta_pct"]["high"] < 0 < group["gamma_pct"]["low"]
+            and max(abs(older[m] - rest[m]) for m in ("delta_pct", "gamma_pct")) < .5):
         raise ValueError(f"{path} or the model changed direction; review the note about older adults in the site (docs/handoff/028)")
     span = lambda ages: [int(ages[0].split("-")[0]), int(ages[-1].split("-")[1])]
-    return {"scenario": "older-adults", "n": group["theta_pct"]["n"], "peak_n": group["alpha_peak_hz"]["n"], "young": span(lemon.YOUNG), "older": span(lemon.OLDER),
+    return {"scenario": "older-adults", "edges": [group["delta_pct"]["change"], group["gamma_pct"]["change"]], "n": group["theta_pct"]["n"], "peak_n": group["alpha_peak_hz"]["n"], "young": span(lemon.YOUNG), "older": span(lemon.OLDER),
             "rows": [[m, [group[p]["young"], group[p]["older"]], [rest[m], older[m]]] for m, p in pairs.items()]}
 
 
@@ -175,8 +178,9 @@ def build(folder):
     summary, files = local_data(folder)
     by_size, size_files = size_data(folder)
     base = site_data(folder)
-    people = people_data(folder, base["scenarios"][BASE]["mean"])
     ages = ages_data(folder, *(base["scenarios"][n]["mean"] for n in (BASE, "older-adults")))
+    alpha_high = next(people[0] for m, people, _ in ages["rows"] if m == "alpha_pct")  # the larger young group
+    people = people_data(folder, base["scenarios"][BASE]["mean"], alpha_high)
     data = json.dumps(base | {"local": summary, "sizes": by_size, "people": people, "ages": ages}, ensure_ascii=False)
     out = folder / "site"
     shutil.copytree(SOURCE, out, dirs_exist_ok=True)

@@ -54,3 +54,6 @@ Vinicios chose to show the comparison. It is not published.
 - **Where the numbers come from:** `people.json` and `eeg.json`, read when the site is built. Three facts are not in `people.json` and come from this record: 28 men, 12 women, and "above all 40". The build stops if the measure or the model changes, so the sentences get reviewed.
 - **Credits:** LEMON (paper CC BY 4.0, data PDDL according to INDI, no attempt to identify participants). `data-license.txt` now says that the HCP-derived data follow the HCP terms.
 - **The chat Claude has not reviewed these texts yet.** Please review `people` in `brain_executor/site/text.js`, PT and EN.
+
+### Review 027-answer applied (2026-12-31)
+`people.said`, `how` and the limit about the background changed as proposed. New limits: the alpha number depends on the calculation (35.6 from `029`, 48.4 from `ages.json`), and the 1 to 45 Hz filter (56.5% from this record; the model's share is computed). The two numbers from records are constants in `site_build.py`, with their source.

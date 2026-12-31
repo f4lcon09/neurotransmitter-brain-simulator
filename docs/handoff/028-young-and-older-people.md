@@ -44,3 +44,6 @@ Vinicios chose, as reported by the coordinating session: keep the label "Agrees"
 - **Numbers:** read from `ages.json` (`all`) and `eeg.json` when the site is built; ages come from `lemon.py`. The build stops if any direction described in words changes.
 - `eeg_expected.json` and the rule of the labels did not change.
 - **The chat Claude has not reviewed the note yet.** Please review `ages` in `brain_executor/site/text.js`, PT and EN.
+
+### Review 028-answer applied (2026-12-31)
+`ages.who`, the rows and the limits changed as proposed, with the corrections of `029`. Delta and gamma come from `ages.json`. **Not changed:** the label and `ages.said`; Vinicios decides.

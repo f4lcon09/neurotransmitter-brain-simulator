@@ -28,3 +28,10 @@ Route `#guia`, ten chapters of about 60 words, each with one drawing, "what we c
 1. **Review the ten chapters** in `guide.js`, both languages. Mark any sentence that says more than our guides do. Most delicate: 4 (table of an introductory textbook), 6 (fear), 9 (conditions) and 10 (interfaces).
 2. Is a change of regime with lower excitatory gain (A from 2.6 to 2.275 here) described for Jansen-Rit with inhibitory plasticity?
 3. OpenStax asks for attribution under CC BY 4.0. Is naming the book, section and license enough for summaries like these?
+
+## Review 024-answer applied (design session, 2026-12-31)
+- Chapters 4, 6, 7, 8 and 9 changed as proposed, PT and EN, and Hansen 2022 added to the sources of chapter 8.
+- **Changed from the proposal:** in chapter 4, "the same name appears on several lines" is not true of our list (each name appears once). It now says that the same function appears on more than one line.
+- **Wrong license, fixed.** The page and the answer said CC BY 4.0. The attribution block of the three books we use (Psychology 2e, Anatomy and Physiology 2e, Introduction to Behavioral Neuroscience), read in the page HTML on 2026-12-31, says **CC BY-NC-SA 4.0**. It also asks for the line "Access for free at" with the address of each book. Chapters 1 to 7 now show this, with the authors, always visible.
+- **Open, for Vinicios:** those chapters summarize books whose license asks for the same license in adapted material. This matters for the license of our texts and guides, not chosen yet. Not legal advice.
+- **Open, for Vinicios:** the same block says that the books may not be ingested into large language models or generative AI offerings without written permission. See `026`.
