@@ -29,3 +29,15 @@ Each cited paper carries a label for how deeply it was read: only the abstract, 
 3. Comparison with signals from a consumer neural reader.
 
 The material was drafted with AI assistance (Claude) and has not been peer reviewed.
+
+## Licenses / Licenças
+
+**Português:** o **código** (`brain_executor/`, `tests/`, `design/`) usa a licença [MIT](LICENSE). Ela não cobre o que vem de outras fontes:
+- os dados derivados do mapa de conexões de Hansen 2022 seguem a CC BY-NC-SA 4.0 e os termos do Human Connectome Project ([detalhes](brain_executor/DATA-LICENSE.txt));
+- a malha do FreeSurfer, a forma do cérebro e as letras do site têm termos próprios, citados na página Método;
+- os **textos** da pesquisa e dos guias (`pt-BR/`, `en/`, `docs/`) ainda não têm licença escolhida.
+
+**English:** the **code** (`brain_executor/`, `tests/`, `design/`) is under the [MIT](LICENSE) license. It does not cover what comes from other sources:
+- data derived from the Hansen 2022 connection map follow CC BY-NC-SA 4.0 and the terms of the Human Connectome Project ([details](brain_executor/DATA-LICENSE.txt));
+- the FreeSurfer mesh, the shape of the brain and the fonts of the site have their own terms, named on the Method page;
+- the research **texts** and guides (`pt-BR/`, `en/`, `docs/`) have no license chosen yet.

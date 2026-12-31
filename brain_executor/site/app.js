@@ -97,7 +97,7 @@ function hover(i, b, x, y) {
   b.tip.style.left = Math.max(0, Math.min(x + 14, b.box.clientWidth - b.tip.offsetWidth)) + "px"; b.tip.style.top = Math.max(0, y - b.tip.offsetHeight - 12) + "px";
 }
 function names(b) {
-  const svg = b.box.querySelector(".names"), w = b.box.clientWidth, h = b.box.clientHeight; svg.replaceChildren(); if (b.theme !== "light" || w < 420 || b.view.goal) return;
+  const svg = b.box.querySelector(".names"), w = b.box.clientWidth, h = b.box.clientHeight; svg.replaceChildren(); if (w < 420 || b.view.goal) return;
   const spots = {SomMot: [.3, -.02, "end"], DorsAttn: [.76, -.02, "start"], Vis: [.93, .97, "middle"], Default: [.17, .95, "end"]}, make = (tag, a) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); return e };
   for (const [n, [fx, fy, anchor]] of Object.entries(spots)) {
     const p = [...inNet(n)].map(i => D.points[i - 1]).reduce((a, q) => q[0] < a[0] ? q : a), [x, y, z] = b.place(p), lx = fx * w, ly = fy * h; if (z < .05) continue; // the outermost region of the left side
