@@ -1,0 +1,22 @@
+# Cloudflare Worker of the public demo. The key is NOT here: `npx wrangler secret put GROQ_API_KEY` asks for it.
+name = "brain-ask"
+main = "index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ORIGINS = "https://f4lcon09.github.io"  # only the page of the demo may ask
+SITE_DAY = "90"      # whole site; Groq allowed 100 a day in the test of docs/handoff/010
+PERSON_DAY = "5"
+SITE_MINUTE = "2"
+
+[observability]
+enabled = false  # no logs of requests
+
+[[durable_objects.bindings]]
+name = "METER"
+class_name = "Meter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Meter"]

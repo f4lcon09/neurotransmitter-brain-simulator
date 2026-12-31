@@ -78,7 +78,7 @@ def passages(lang):
     so the later pieces carry it as `intro` and the evidence level is not lost.
     """
     out = []
-    for path in sorted((ROOT / FOLDERS[lang]).glob("0[0-5]-*.md")):
+    for path in sorted((ROOT / FOLDERS[lang]).glob("0[0-57]-*.md")):
         heading, block, first, intro = "", "", "", ""
         for part in re.split(r"\n\s*\n", path.read_text(encoding="utf-8")):
             title = re.match(r"#+\s*(.+)", part)

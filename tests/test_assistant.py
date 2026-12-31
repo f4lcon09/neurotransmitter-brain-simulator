@@ -33,7 +33,7 @@ class TestAssistant(unittest.TestCase):
     def test_no_text_is_lost_when_splitting(self):
         for lang, folder in a.FOLDERS.items():
             joined = "".join("".join(t.split()) for _, _, _, t in a.passages(lang))
-            original = "".join("".join(p.read_text(encoding="utf-8").split()) for p in sorted((a.ROOT / folder).glob("0[0-5]-*.md")))
+            original = "".join("".join(p.read_text(encoding="utf-8").split()) for p in sorted((a.ROOT / folder).glob("0[0-57]-*.md")))
             self.assertEqual(joined, original)
 
     def test_split_sections_keep_their_reading_note(self):

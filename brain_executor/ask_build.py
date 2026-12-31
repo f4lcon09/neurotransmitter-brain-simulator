@@ -1,0 +1,75 @@
+"""Package of the public assistant: a Cloudflare Worker that holds the Groq key. `python -m brain_executor ask-build`.
+
+The page cannot hold the key, because anyone could copy it. The rules, passages, warnings and
+patterns come from assistant.py and checks.py, so the local and the public assistant agree.
+Writes output/ask (never committed); publishing it is a separate step, done by a person.
+"""
+import json
+import re
+import shutil
+from collections import Counter
+from pathlib import Path
+
+from . import assistant, checks, eeg_check
+from .params import load_scenario, scenario_names
+from .site_build import site_data
+
+SOURCE = Path(__file__).parent / "ask"
+REPO = "https://github.com/f4lcon09/neurotransmitter-brain-simulator/blob/main/"
+PUBLIC = """
+- This is the public demo: the person has no saved notes and each question stands alone. Say in one sentence what matters first, then explain in at most three short paragraphs."""
+
+
+def guard():
+    """Patterns and texts shared by the page and the worker."""
+    return {"crisis": checks.CRISIS.pattern, "own": checks.OWN_HEALTH.pattern, "other": checks.OTHER_HEALTH.pattern, "caution": checks.CAUTION,
+            "weak": f"{checks.ABSTRACT}|{checks.HYPOTHESIS}", "help": checks.HELP, "notices": checks.NOTICES}
+
+
+def index(lang):
+    docs = assistant.passages(lang)
+    counts = [Counter(assistant.words(f"{h} {t}")) for _, h, _, t in docs]
+    words = {}
+    for i, c in enumerate(counts):
+        for w, n in c.items():
+            words.setdefault(w, []).append([i, n])
+    return {"docs": docs, "sizes": [sum(c.values()) for c in counts], "index": words}
+
+
+def simulation(folder):
+    """What the demo shows, in words: the rest state for every question, and one line per scenario."""
+    data = site_data(folder)
+    rest = data["scenarios"][data["base"]]["mean"]
+    told = lambda m: f"main rhythm {m['peak_hz']:.2f} Hz, size {m['sd_mv']:.2f} mV, alpha share {m['alpha_pct']:.1f}%, theta share {m['theta_pct']:.1f}%"
+    common = [f"Starting point of the demo, experimental rest (hypothesis, found by trial): {told(rest)}.",
+              f"Every change is {data['size_percent']}% unless the visitor picks 10 or 30%; the size is an assumption of the project. Mean of {data['seeds']} repetitions of {data['seconds']:g} s. Simulated, not measured in people."]
+    verdicts, generic, lines = eeg_check.saved(folder), set(assistant.words(assistant.GENERIC)), []
+    chemicals = set(assistant.words("gaba glutamato glutamate noradrenalina noradrenaline"))
+    for name in scenario_names():
+        if name not in data["scenarios"] or name == data["base"]:
+            continue
+        s = load_scenario(name)
+        title = set(assistant.words(f"{s.title_pt} {s.title_en}"))
+        check = {lang: " " + eeg_check.describe(name, verdicts[name], lang) if name in verdicts else "" for lang in ("pt", "en")}
+        lines.append({"name": name, "own": sorted(title - generic), "mechanism": sorted(title & chemicals) if s.group == "mechanism" else [],
+                      "line": f"- {s.title_en} ({s.title_pt}; direction read as {s.direction_read}), from experimental rest: {told(data['scenarios'][name]['mean'])}. {s.caveat_en}{check['en']}",
+                      "caveat": {lang: f"{getattr(s, 'title_' + lang)}: {getattr(s, 'caveat_' + lang)}{check[lang]}" for lang in ("pt", "en")}})
+    return common, lines
+
+
+def material(folder):
+    common, scenarios = simulation(folder)
+    titles = {p.name: re.match(r"#\s*(.+)", p.read_text(encoding="utf-8"))[1].strip() for d in assistant.FOLDERS.values() for p in (assistant.ROOT / d).glob("0*.md")}
+    language = {"pt": "Brazilian Portuguese", "en": "English"}
+    return {"model": assistant.MODEL, "url": assistant.URL, "repo": REPO, "stop": sorted(assistant.STOP), "titles": titles, "guard": guard(),
+            "rules": {k: assistant.RULES.format(language=v) + PUBLIC for k, v in language.items()}, "passages": {k: index(k) for k in language},
+            "about": sorted(set(assistant.words("cenário cenários scenario scenarios simulação simulation simulador simulator modelo model demo"))),
+            "simulation": common, "scenarios": scenarios}
+
+
+def build(folder):
+    out = folder / "ask"
+    data = json.dumps(material(folder), ensure_ascii=False)
+    shutil.copytree(SOURCE, out, dirs_exist_ok=True)
+    (out / "material.json").write_text(data, encoding="utf-8")
+    return out

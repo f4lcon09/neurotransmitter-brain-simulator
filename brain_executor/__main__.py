@@ -36,6 +36,8 @@ def main():
         p.add_argument("--out", type=Path, default=Path("output"))
     d = sub.add_parser("site", help="monta a demo pública em output/site / builds the public demo")
     d.add_argument("--out", type=Path, default=Path("output"))
+    k = sub.add_parser("ask-build", help="monta a IA pública em output/ask / builds the public assistant")
+    k.add_argument("--out", type=Path, default=Path("output"))
     q = sub.add_parser("ask", help="pergunta à IA (Groq) / asks the AI (Groq)")
     q.add_argument("question")
     q.add_argument("--lang", choices=("pt", "en"), default="pt")
@@ -56,10 +58,10 @@ def main():
             parser.error(str(error))
         print(r["answer"], *r["notices"], *r["sources"], sep="\n")
         return
-    if args.command == "site":
-        from .site_build import build
+    if args.command in ("site", "ask-build"):
+        from . import ask_build, site_build
         try:
-            print(f"Demo pronta / demo ready: {build(args.out)}")
+            print(f"Pronto / ready: {(site_build if args.command == 'site' else ask_build).build(args.out)}")
         except (FileNotFoundError, ValueError) as error:
             parser.error(str(error))
         return

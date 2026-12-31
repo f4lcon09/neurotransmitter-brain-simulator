@@ -1,0 +1,33 @@
+// Questions to the AI. The key is not here: the page talks to the worker of brain_executor/ask, which holds it.
+// Empty address = the AI is not connected yet, and the page does not offer it.
+const ASK_PUBLIC = "", ASK_URL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8787/" : ASK_PUBLIC;
+const SUGGEST = {pt: [["O que é o potencial de ação?", "Para que serve a mielina?"], ["Como o neurotransmissor sai da sinapse?", "O que um inibidor de recaptação faz?"], ["Qual a diferença entre receptor ionotrópico e metabotrópico?", "Por que a dopamina pode ter efeitos opostos?"], ["O que é agonista e antagonista?", "O que o manual diz sobre a serotonina?"], ["Qual a diferença entre hormônio e neurotransmissor?", "O que o manual afirma sobre a ocitocina?"], ["O que faz a amígdala na resposta ao medo?", "Quais são as teorias da emoção?"], ["O que o BPND do PET mede?", "O que é GABA+ na ressonância?"], ["O que é uma massa neural?", "Onde este modelo erra?"], ["O que os estudos de MRS acharam no autismo?", "Por que a hipótese de inibição na síndrome de Down é incerta?"], ["O que Willett 2023 mostrou?", "Por que um decodificador piora com o tempo?"]],
+  en: [["What is an action potential?", "What is myelin for?"], ["How does a neurotransmitter leave the synapse?", "What does a reuptake inhibitor do?"], ["What is the difference between ionotropic and metabotropic receptors?", "Why can dopamine have opposite effects?"], ["What are agonists and antagonists?", "What does the textbook say about serotonin?"], ["What is the difference between a hormone and a neurotransmitter?", "What does the textbook state about oxytocin?"], ["What does the amygdala do in the fear response?", "What are the theories of emotion?"], ["What does BPND in PET measure?", "What is GABA+ in spectroscopy?"], ["What is a neural mass?", "Where is this model wrong?"], ["What did MRS studies find in autism?", "Why is the inhibition hypothesis in Down syndrome uncertain?"], ["What did Willett 2023 show?", "Why does a decoder get worse over time?"]]};
+let guarding = null, asking = null;
+const guarded = () => guarding ||= Promise.all([import("./checks.js"), fetch("guard.json").then(r => { if (!r.ok) throw Error(r.status); return r.json() })]).then(([m, g]) => ({...m.guard(g), texts: g})).catch(e => { guarding = null; throw e });
+
+function showAsk(chapter) {
+  const s = t(), box = $("perguntar"), k = chapter - 1, form = el("form", "", "ask"), field = el("textarea"), send = el("button", s.send, "btn"), out = el("div"), name = el("label", s.yourquestion), left = el("span", "", "quiet"), ideas = el("div", "", "ideas");
+  field.id = "question"; field.rows = 3; field.maxLength = 500; field.required = true; field.setAttribute("aria-describedby", "askprivacy"); name.htmlFor = "question"; send.type = "submit"; out.id = "answer"; out.setAttribute("aria-live", "polite");
+  const privacy = el("p", s.askprivacy, "quiet"); privacy.id = "askprivacy"; const head = [el("h1", s.asktitle), el("p", s.asklead, "lead")];
+  if (chapter) { const p = el("p", "", "quiet"), a = el("a", `${chapter}. ${GUIDE[lang].chapters[k].t}`); a.href = `#guia/${chapter}`; p.append(s.fromchapter + " ", a); head.unshift(p) }
+  if (!ASK_URL) return box.replaceChildren(...head, el("p", s.asknot));
+  for (const q of chapter ? SUGGEST[lang][k] : [7, 2, 6].map(i => SUGGEST[lang][i][0])) { const b = el("button", q); b.type = "button"; b.onclick = () => { field.value = q; field.focus() }; ideas.append(b) }
+  field.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit() } };
+  form.onsubmit = async e => { e.preventDefault(); const q = field.value.trim(); if (!q || asking) return; asking = {}; const mine = asking; send.disabled = true; out.replaceChildren(el("p", s.thinking, "quiet"));
+    let r; try { const g = await guarded(); r = g.crisis(q) ? {state: "help", answer: g.texts.help[lang]} : g.health(q) ? {state: "health", answer: g.texts.notices[g.health(q)][lang]} : await fetch(ASK_URL, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q, lang}), signal: AbortSignal.timeout(60000)}).then(x => x.json()) } catch (error) { console.error(error); r = {state: "off"} }
+    if (asking === mine) asking = null; send.disabled = false; if (!out.isConnected) return; answered(out, q, r) };
+  const row = el("div", "", "go"); row.append(send, left); form.append(name, field, privacy, row); box.replaceChildren(...head, form, el("p", s.ideas, "quiet"), ideas, out); guarded().catch(() => {});
+}
+// Everything from outside is written as text, never as HTML.
+function answered(out, q, r) {
+  const s = t(), parts = [], list = el("ol", "", "passages");
+  const lines = (text, cls) => { const d = el("div", "", cls); for (const p of text.split(/\n+/).filter(Boolean)) { const e = el("p"); p.split(/(\[\d+\])/).forEach(x => { const m = /^\[(\d+)\]$/.exec(x), at = m && r.sources?.[m[1] - 1]; if (!at) return e.append(x); const b = el("button", x, "cite"); b.type = "button"; b.setAttribute("aria-label", fill(s.openpassage, m[1])); b.onclick = () => { const d = list.children[m[1] - 1].querySelector("details"); d.open = true; d.querySelector("summary").focus(); d.scrollIntoView({block: "center", behavior: still.matches ? "auto" : "smooth"}) }; e.append(b) }); d.append(e) } return d };
+  if (r.state === "ok") { parts.push(el("h2", q), lines(r.answer + (r.cut ? "\n" + s.cut : ""), "reply"), el("p", s.byai, "quiet")); if (r.notices?.length) { const n = el("div", "", "note"); n.append(el("b", s.careful), ...r.notices.map(x => el("p", x))); parts.push(n) } if (r.left !== undefined) parts.push(el("p", r.left ? fill(s.left, r.left) : s.leftnone, "quiet")) }
+  else if (r.state === "help" || r.state === "health") parts.push(lines(r.answer, "reply"));
+  else parts.push(el("p", s.askstate[r.state] || s.askstate.off));
+  if (r.sources?.length && r.state !== "help") {
+    r.sources.forEach(x => { const li = el("li"), d = el("details"), a = el("a", s.readall); a.href = x.url; a.rel = "noopener"; d.append(el("summary", `${x.title}: ${x.section}`), el("p", x.text + "…"), a); li.append(d); list.append(li) }); parts.push(el("h3", r.state === "ok" ? s.passagesused : s.passagesnear), list);
+  }
+  out.replaceChildren(...parts); out.scrollIntoView({block: "nearest", behavior: still.matches ? "auto" : "smooth"});
+}

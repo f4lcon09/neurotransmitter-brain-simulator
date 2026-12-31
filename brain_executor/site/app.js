@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id), all = q => document.querySelectorAl
 const el = (tag, text = "", cls = "") => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e };
 const fill = (text, ...values) => values.reduce((t, v) => t.replace("{}", v), text);
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
-const ROUTES = ["inicio", "percurso", "guia", "partes", "laboratorio", "condicoes", "metodo"], PAGES = [null, "path", "guide", "parts", "lab", "conditions", "method"], BANDS = ["delta_pct", "theta_pct", "alpha_pct", "beta_pct", "gamma_pct"];
+const ROUTES = ["inicio", "percurso", "guia", "perguntar", "partes", "laboratorio", "condicoes", "metodo"], PAGES = [null, "path", "guide", "askpage", "parts", "lab", "conditions", "method"], BANDS = ["delta_pct", "theta_pct", "alpha_pct", "beta_pct", "gamma_pct"];
 const still = matchMedia("(prefers-reduced-motion: reduce)"), system = matchMedia("(prefers-color-scheme: light)");
 let lang = store.get("lang") || ((navigator.language || "pt").startsWith("pt") ? "pt" : "en"), D = null, route = "inicio", step = 1, chapter = 0, chosen = null, freed = false, pushed = 0, playing = !still.matches, time = 0, last = 0;
 const SLOW = 12, brains = {}, movies = {}; // how much slower than real time
@@ -274,12 +274,13 @@ function showGuide() {
   if (!chapter) {
     const out = [el("h1", s.guidetitle), el("p", s.guidelead, "lead")];
     g.parts.forEach((name, i) => { const first = PARTS[i], last = PARTS[i+1] ?? g.chapters.length, ol = el("ol", "", "chapters"); ol.start = first + 1; for (let k = first; k < last; k++) { const li = el("li"), a = link(`#guia/${k+1}`, ""), c = g.chapters[k], w = el("span"); a.innerHTML = drawing(k); w.append(el("b", `${k+1}. ${c.t}`), el("span", c.d)); a.append(w); li.append(a); ol.append(li) } out.push(el("h2", name), ol) });
+    if (ASK_URL) { const p = el("p"); p.append(link("#perguntar", s.askany)); out.splice(2, 0, p) }
     return box.replaceChildren(...out);
   }
   const k = chapter - 1, c = g.chapters[k], text = el("div", "", "words"), figure = el("div"), go = el("p", "", "go"), more = el("details"), u = el("ul", "", "links"), note = el("div", "", "note");
   text.append(el("p", fill(s.chapterof, chapter, g.chapters.length), "quiet"), el("h1", c.t), rich("p", c.d, "lead"), ...c.p.map(p => rich("p", p)));
   if (c.list) { const dl = el("dl", "", "known"); c.list.forEach(([a, b]) => { const d = el("div"); d.append(el("dt", a), el("dd", b)); dl.append(d) }); text.append(dl, el("p", c.after)) }
-  note.append(el("b", s.cannot), el("p", c.n)); text.append(note); if (SEE[k]) { const p = el("p"); p.append(link("#" + SEE[k], s.seedemo)); text.append(p) }
+  note.append(el("b", s.cannot), el("p", c.n)); text.append(note); if (ASK_URL) { const p = el("p"); p.append(link(`#perguntar/${chapter}`, s.askmore, "askmore")); text.append(p) } if (SEE[k]) { const p = el("p"); p.append(link("#" + SEE[k], s.seedemo)); text.append(p) }
   more.append(el("summary", s.sourcesof), el("p", k < 7 ? s.fromtextbook : s.frompapers, "quiet")); SOURCES[k].forEach(([name, url]) => { const li = el("li"), a = link(url, name); a.rel = "noopener"; li.append(a); u.append(li) }); more.append(u); const deep = el("p"); deep.append(link(`${REPO}${lang === "pt" ? "pt-BR" : "en"}/${DEEP[lang][k]}.md`, s.deeper)); more.append(deep); text.append(more);
   figure.innerHTML = drawing(k); const page = el("div", "", "chapter"); page.append(text, figure);
   go.append(link(chapter > 1 ? `#guia/${chapter - 1}` : "#guia", s.back, "back"), link(chapter < g.chapters.length ? `#guia/${chapter + 1}` : "#laboratorio", chapter < g.chapters.length ? s.nextchapter : s.tolab, "btn"), link("#guia", s.allchapters)); box.replaceChildren(page, go);
@@ -297,12 +298,12 @@ function showCover() { $("covertools").replaceChildren(tools(VIEWS.cover, ["left
 let trouble = ""; function problem(key) { trouble = key; $("problem").hidden = !key; $("problem").textContent = key ? t()[key] : "" }
 function render() {
   const s = t(); root.lang = lang === "pt" ? "pt-BR" : "en"; all("[data-t]").forEach(e => e.textContent = s[e.dataset.t]); $("lang").textContent = s.other; $("lang").lang = lang === "pt" ? "en" : "pt-BR"; problem(trouble);
-  ROUTES.forEach((r, i) => { $(r).hidden = r !== route; if (PAGES[i]) { const a = document.querySelector(`nav a[href="#${r}"]`); r === route ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current") } });
+  ROUTES.forEach((r, i) => { $(r).hidden = r !== route; if (PAGES[i]) { const a = document.querySelector(`nav a[href="#${r}"]`); if (a) r === (route === "perguntar" ? "guia" : route) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current") } });
   const page = PAGES[ROUTES.indexOf(route)]; document.title = page ? `${route === "guia" && chapter ? GUIDE[lang].chapters[chapter-1].t : s[page]} · ${s.name}` : s.name; all(".pause").forEach(b => b.textContent = playing ? s.pause : s.play); if (!D) return;
-  ({percurso: showStep, guia: showGuide, partes: () => { showParts(); paint() }, laboratorio: showLab, condicoes: showConditions, metodo: showMethod}[route] || showCover)();
+  ({percurso: showStep, guia: showGuide, perguntar: () => showAsk(chapter), partes: () => { showParts(); paint() }, laboratorio: showLab, condicoes: showConditions, metodo: showMethod}[route] || showCover)();
 }
 function go(focus = true) {
-  const [r, n, k] = location.hash.slice(1).split("/"); if (r === "conteudo") return; route = ROUTES.includes(r) ? r : "inicio"; if (route === "guia") chapter = Math.min(SOURCES.length, Math.max(0, Math.floor(+n) || 0)); if (route === "percurso") step = Math.min(5, Math.max(1, Math.floor(+n) || 1)); over = part = told = shots.length = 0; if (r === "percurso") scope = "region";
+  const [r, n, k] = location.hash.slice(1).split("/"); if (r === "conteudo") return; route = ROUTES.includes(r) ? r : "inicio"; if (route === "guia" || route === "perguntar") chapter = Math.min(SOURCES.length, Math.max(0, Math.floor(+n) || 0)); if (route === "percurso") step = Math.min(5, Math.max(1, Math.floor(+n) || 1)); over = part = told = shots.length = 0; if (r === "percurso") scope = "region";
   place = 0; if (D && r === "laboratorio" && n === "mudar" && +k >= 1 && +k <= 7) { place = Math.floor(+k); if (D.more.includes(chosen)) chosen = null; bring(place) }
   if (D && (r === "partes" || r === "laboratorio") && COUNT[n] && +k >= 1 && +k <= COUNT[n]) { scope = n; part = Math.floor(+k) } apart = true; if (D) aim();
   render(); if (focus) { scrollTo(0, 0); const h = document.querySelector("main>section:not([hidden]) h1"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}) } }

@@ -141,6 +141,9 @@ def build(folder):
     out = folder / "site"
     shutil.copytree(SOURCE, out, dirs_exist_ok=True)
     (out / "data.json").write_text(data, encoding="utf-8")
+    from .ask_build import SOURCE as ask, guard  # the page checks a question before it leaves the browser
+    shutil.copy(ask / "checks.js", out / "checks.js")
+    (out / "guard.json").write_text(json.dumps(guard(), ensure_ascii=False), encoding="utf-8")
     for number, results in files.items():
         (out / f"local-{number}.json").write_text(json.dumps(results), encoding="utf-8")
     for size, results in size_files.items():

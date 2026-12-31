@@ -11,7 +11,7 @@
 (() => { let t = "auto"; try { t = localStorage.getItem("theme") || t } catch {}
 document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : t })();
 </script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="ask.css">
 </head>
 <body>
 <a class="skip" href="#conteudo" data-t="skip"></a>
@@ -43,6 +43,7 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
 </section>
 
 <section id="guia" hidden></section>
+<section id="perguntar" hidden></section>
 
 <section id="partes" class="parts" hidden>
   <figure><div class="brain" data-brain="parts"><div class="map" hidden></div><span class="where" data-t="where" hidden></span></div></figure>
@@ -87,6 +88,6 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
 <section id="metodo" hidden></section>
 </main>
 <footer><p><span data-t="warn"></span> <a href="#metodo" data-t="method"></a></p></footer>
-<script src="text.js"></script><script src="guide.js"></script><script src="brain.js"></script><script src="app.js"></script>
+<script src="text.js"></script><script src="guide.js"></script><script src="ask.js"></script><script src="brain.js"></script><script src="app.js"></script>
 </body>
 </html>
