@@ -46,6 +46,17 @@ class LemonTest(unittest.TestCase):
         g = lemon.group(rows)["EC"]
         self.assertEqual((g["alpha_pct"]["p50"], g["alpha_pct"]["n"], g["alpha_peak_hz"]["n"]), (5.0, 11, 10))
 
+    def test_age_difference_has_the_right_sign_and_finds_nothing_in_equal_groups(self):
+        rng = np.random.default_rng(3)
+        young, older = rng.normal(10, 1, 120), rng.normal(9, 1, 70)
+        d = lemon.difference([*young, None], older)
+        self.assertEqual(d["n"], [120, 70])
+        self.assertLess(d["high"], 0)
+        self.assertLess(d["older_above_pct"], 40)
+        same = lemon.difference(young, young)
+        self.assertEqual((same["change"], same["older_above_pct"]), (0, 50))
+        self.assertTrue(same["low"] < 0 < same["high"])
+
 
 if __name__ == "__main__":
     unittest.main()

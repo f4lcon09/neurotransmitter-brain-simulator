@@ -6,7 +6,7 @@ regions: compare the shape of the numbers, never millivolts.
 import json
 import re
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from pathlib import Path
 
 import numpy as np
@@ -134,3 +134,40 @@ def measure(folder, out):
     Path(out).mkdir(parents=True, exist_ok=True)
     (Path(out) / "people.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
     return result, rows
+
+
+OLDER = ("55-60", "60-65", "65-70", "70-75", "75-80")
+
+
+def eyes_closed(path):
+    f, p, _ = joined_spectrum(*load(path))
+    return band_shares(f, p) | {"alpha_peak_hz": alpha_peak(f, p)}
+
+
+def difference(young, older, draws=2000):
+    """Older minus young: difference of medians, 95% interval by resampling people, and how often
+    a random older person is above a random young one (50% = no difference)."""
+    y, o = (np.array([v for v in g if v is not None], float) for g in (young, older))
+    rng = np.random.default_rng(SEED)
+    d = np.median(rng.choice(o, (draws, len(o))), axis=1) - np.median(rng.choice(y, (draws, len(y))), axis=1)
+    above = (o[:, None] > y).mean() + (o[:, None] == y).mean() / 2
+    return {"young": round(float(np.median(y)), 2), "older": round(float(np.median(o)), 2), "n": [len(y), len(o)],
+            "change": round(float(np.median(o) - np.median(y)), 2), "low": round(float(np.percentile(d, 2.5)), 2),
+            "high": round(float(np.percentile(d, 97.5)), 2), "older_above_pct": round(100 * float(above), 1)}
+
+
+def compare_ages(folder, table, out):
+    """Everyone with an eyes-closed recording under `folder`, 20 to 35 against 55 to 80. Writes group numbers only."""
+    info = {c[0]: c[1:] for c in (line.split(",") for line in Path(table).read_text(encoding="utf-8-sig").splitlines()[1:]) if len(c) == 3}
+    paths = {p.name[:10]: p for p in sorted(Path(folder).rglob("*_EC.set"))}
+    names = [n for n in paths if n in info and info[n][1] in YOUNG + OLDER]
+    with ProcessPoolExecutor(3) as pool:  # more readers only make a hard disk seek
+        rows = dict(zip(names, pool.map(eyes_closed, [paths[n] for n in names], chunksize=4)))
+
+    def table_of(sex=None):
+        young, older = ([rows[n] for n in names if info[n][1] in ages and sex in (None, info[n][0])] for ages in (YOUNG, OLDER))
+        return {m: difference([r[m] for r in young], [r[m] for r in older]) for m in rows[names[0]]}
+
+    result = {"source": "LEMON, Babayan 2019, https://doi.org/10.1038/sdata.2018.308", "eyes": "closed", "all": table_of(), "women": table_of("1"), "men": table_of("2")}
+    (Path(out) / "ages.json").write_text(json.dumps(result, indent=1), encoding="utf-8")
+    return result

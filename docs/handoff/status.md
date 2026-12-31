@@ -109,3 +109,5 @@
 - New `docs/handoff/audits/audit-J-terms-real-text.md`: HCP terms read from the real page (9 items, literal acknowledgement sentence); LEMON: INDI page says PDDL, paper CC BY 4.0, no terms-of-use clause found in the Usage Notes. The earlier claim "users agree to terms of data use" and "CC0 for metadata" is NOT confirmed from real text; treat as unconfirmed.
 - Open for the user: accepting the HCP terms is his decision. Reading of Le 2026, Williams 2023 and Schaefer 2018 in real text is in progress (audit-I).
 - 2026-12-31 03:48 (Claude Code, design session): chart of 40 people next to the model at rest added to the Method page of the demo, with its limits; texts not reviewed by the chat Claude yet. Details: end of `027-people-at-rest-lemon.md`.
+
+- 2026-12-31 03:51 (Claude Code): older against young people in LEMON (202 people). The slower peak appears in people (-0.75 Hz) and in the model (-0.83 Hz), but theta falls in people and rises in the model, and beta rises only in people. Verdicts, model and demo unchanged. 95 tests pass (1 skipped). Two requests: `028-young-and-older-people.md`.
