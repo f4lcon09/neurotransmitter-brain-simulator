@@ -121,3 +121,5 @@
 - Not done / failed: Le 2026, Williams 2023, Schaefer 2018 still not read in real text (Edge extension refuses tab creation in sidebar mode). Park 2025 and Jabès 2021 are "via fetch account", not my full-text reading.
 - Open questions for the user: opening the Edge extension in a normal window; inviting `micheleoliveiracod` manually; HCP terms decision.
 - Files touched: docs/handoff/024-answer.md, 026-answer.md, 027-answer.md, 028-answer.md, status.md. No code, scenarios or text.js changed.
+
+- 2026-12-31 04:11 (Claude Code): the gap between the two alpha shares (39% and 44 to 48%) comes from subtracting the electrode average again in `lemon.py`, not from the electrode summary; 027 did not say so. Published theta and beta directions would turn the older-adults label into "disagrees"; Vinicios decides. See `029-alpha-share-and-reference.md`.
