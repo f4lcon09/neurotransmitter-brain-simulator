@@ -37,3 +37,9 @@ He closed the round with "Está bom".
 - **Guide lines in the dark theme need one line of `app.js`**, already in the other branch (commit `35d7cc1`). They show only after the two branches are joined. Here they were seen with that line changed in the built copy.
 - The `newsreader*.woff2` files are still in `fonts/` but no longer used.
 - After joining, look again at 390 px at the texts that grew in the other branch: lab at rest, step 3 of the guided path, and conditions; and at the new `#perguntar` page in the light theme.
+
+## After joining (main design session, same day)
+Vinicios approved the join. Seen again: 14 screens at 390 px in both themes and both languages, and the cover, guide, questions page and lab at 1280 px. Nothing passes the edge, no button is under 44 px, no page is empty. The texts that grew fit, and the questions page takes the new colors and letter without changes.
+
+- **Fixed, older than the join:** the Method page went blank after someone used "Where to change" or another size.
+- The Newsreader font files were removed, since nothing uses them.

@@ -290,7 +290,7 @@ function showMethod() {
   const h = el("h1", s.methodtitle), out = [h]; for (const [a, ps] of s.m) out.push(heading("h2", a), ...ps.map(p => el("p", put(p))));
   const u = el("ul"); for (const [text, url] of s.credits) { const li = el("li"), a = el("a", text); a.href = url; li.append(a, "."); u.append(li) } out.push(heading("h2", s.credit), u);
   const code = el("a", s.code); code.href = "https://github.com/f4lcon09/neurotransmitter-brain-simulator"; const p = el("p"); p.append(code); out.push(heading("h2", s.who), el("p", s.whotext), p);
-  const d = el("details"); d.append(el("summary", s.allsources)); for (const [n, x] of Object.entries(D.scenarios)) if (x.sources.length) d.append(el("p", `${title(n)} (${s.read[x.read]})`), links(x.sources)); out.push(d); $("metodo").replaceChildren(...out);
+  const d = el("details"); d.append(el("summary", s.allsources)); for (const [n, x] of Object.entries(D.scenarios)) if (x.sources?.length) d.append(el("p", `${title(n)} (${s.read[x.read]})`), links(x.sources)); out.push(d); $("metodo").replaceChildren(...out);
 }
 
 function showCover() { $("covertools").replaceChildren(tools(VIEWS.cover, ["left", "top", "inside"])); showRegion(); paint() }
