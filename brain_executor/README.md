@@ -102,3 +102,5 @@ Connectome and receptor map: [Hansen 2022](https://doi.org/10.1038/s41593-022-01
 Region centers: [Schaefer 2018](https://doi.org/10.1093/cercor/bhx179), [ThomasYeoLab/CBIG](https://github.com/ThomasYeoLab/CBIG), MIT. Also downloaded on demand.
 
 Brain surface: fsaverage5, made with [FreeSurfer](https://surfer.nmr.mgh.harvard.edu/), from the copy in [nilearn](https://nilearn.github.io/dev/modules/description/fsaverage.html), which lists its license as unknown. Downloaded on demand and never stored here.
+
+Shape of the public site: one anonymous volunteer of [ds000114](https://doi.org/10.18112/openneuro.ds000114.v1.0.2) (CC0), drawn on FreeSurfer's fsaverage6 mesh (FreeSurfer license, whose text goes with the site). Drawing only; the simulation uses group data. Also downloaded on demand.

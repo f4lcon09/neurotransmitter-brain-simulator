@@ -5,7 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import atlas, eeg_check, report, surface
+from . import atlas, cortex, eeg_check, report, surface
 from .params import GROUPS, load_scenario, scenario_names
 from .run import METRICS, regional_results, run_scenarios, run_sweeps
 
@@ -62,7 +62,7 @@ def main():
             parser.error(str(error))
         return
     if args.command == "fetch":
-        new = atlas.fetch() + (['centroids.csv'] if atlas.fetch_centroids() else []) + surface.fetch()
+        new = atlas.fetch() + (['centroids.csv'] if atlas.fetch_centroids() else []) + surface.fetch() + cortex.fetch()
         print(f"Baixados / downloaded: {', '.join(new) or 'nada novo / nothing new'} ({atlas.DATA_DIR})")
         return
     if args.seconds < 20 or args.seeds < 1:

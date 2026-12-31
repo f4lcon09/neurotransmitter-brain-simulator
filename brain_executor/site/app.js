@@ -2,7 +2,7 @@ const $ = id => document.getElementById(id), all = q => document.querySelectorAl
 const el = (tag, text = "", cls = "") => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e };
 const fill = (text, ...values) => values.reduce((t, v) => t.replace("{}", v), text);
 const store = { get: k => { try { return localStorage.getItem(k) } catch { return null } }, set: (k, v) => { try { localStorage.setItem(k, v) } catch {} } };
-const ROUTES = ["inicio", "percurso", "laboratorio", "condicoes", "metodo"], PAGES = [null, "path", "lab", "conditions", "method"], BANDS = ["delta_pct", "theta_pct", "alpha_pct", "beta_pct", "gamma_pct"];
+const ROUTES = ["inicio", "percurso", "partes", "laboratorio", "condicoes", "metodo"], PAGES = [null, "path", "parts", "lab", "conditions", "method"], BANDS = ["delta_pct", "theta_pct", "alpha_pct", "beta_pct", "gamma_pct"];
 const still = matchMedia("(prefers-reduced-motion: reduce)"), system = matchMedia("(prefers-color-scheme: light)");
 let lang = store.get("lang") || ((navigator.language || "pt").startsWith("pt") ? "pt" : "en"), D = null, route = "inicio", step = 1, chosen = null, freed = false, pushed = 0, playing = !still.matches, time = 0, last = 0;
 const brains = {}, movies = {};
@@ -20,40 +20,62 @@ function frame(name) {
   const m = movie(name), f = time * D.movie_fs % (m.frames - 1), i = Math.floor(f), q = f - i, top = D.color_mv;
   return Array.from({length: 100}, (_, r) => (m.at[i*100+r] * (1 - q) + m.at[(i+1)*100+r] * q) * m.k / top);
 }
-function wave(box, name) {
-  const m = movie(name), n = 2 * D.movie_fs, y = i => 30 - m.at[Math.min(Math.max(i, 0), m.frames - 1) * 100 + (picked && route === "laboratorio" ? picked - 1 : D.wave_region)] * m.k / D.wave_mv * 27, x = i => i / n * 500;
-  let d = `M0 ${y(0).toFixed(1)}`; for (let i = 0; i < n; i++) d += `C${(x(i) + 5/3).toFixed(1)} ${(y(i) + (y(i+1) - y(i-1)) / 6).toFixed(1)} ${(x(i+1) - 5/3).toFixed(1)} ${(y(i+1) - (y(i+2) - y(i)) / 6).toFixed(1)} ${x(i+1).toFixed(1)} ${y(i+1).toFixed(1)}`;
-  box.innerHTML = `<svg viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
+function wave(box, name, set = [D.wave_region + 1]) {
+  const m = movie(name), n = 2 * D.movie_fs, x = i => i / n * 500;
+  const line = r => { const y = i => 30 - m.at[Math.min(Math.max(i, 0), m.frames - 1) * 100 + r - 1] * m.k / D.wave_mv * 27; let d = `M0 ${y(0).toFixed(1)}`; for (let i = 0; i < n; i++) d += `C${(x(i) + 5/3).toFixed(1)} ${(y(i) + (y(i+1) - y(i-1)) / 6).toFixed(1)} ${(x(i+1) - 5/3).toFixed(1)} ${(y(i+1) - (y(i+2) - y(i)) / 6).toFixed(1)} ${x(i+1).toFixed(1)} ${y(i+1).toFixed(1)}`; return `<path d="${d}"/>` };
+  box.classList.toggle("many", set.length > 1); box.innerHTML = `<svg viewBox="0 0 500 60" preserveAspectRatio="none" aria-hidden="true">${set.map(line).join("")}</svg>`;
 }
 
-const SHOWN = {cover: () => D.base, now: () => chosen || D.base, rest: () => D.base, step: () => step === 4 && freed ? "gaba-lower" : D.base};
-const VIEWS = {cover: new View(), step: new View(), lab: new View()}, viewOf = key => VIEWS[key] || VIEWS.lab; // the two brains of the lab turn together
-let picked = 0, over = 0, net = null, moving = false; // regions go from 1 to 100, 0 = none
+const SHOWN = {cover: () => D.base, parts: () => D.base, now: () => chosen || D.base, rest: () => D.base, step: () => step === 4 && freed ? "gaba-lower" : D.base};
+const VIEWS = {cover: new View(), step: new View(), parts: new View(), lab: new View()}, viewOf = key => VIEWS[key] || VIEWS.lab; // the two brains of the lab turn together
+const pageView = () => VIEWS[{inicio: "cover", percurso: "step", partes: "parts"}[route] || "lab"];
+// The chosen part: scope says what a tap takes out, part is its number (0 = whole brain), apart = seen alone or lit in the whole brain.
+let scope = "region", part = 0, apart = true, over = 0, moving = false;
+const COUNT = {region: 100, net: 7, side: 2}, ALL = Array.from({length: 100}, (_, i) => i + 1);
 
 const parts = i => { const [, side, n, ...rest] = D.names[i - 1].split("_"), number = rest.pop(); return {side, net: n, area: rest.join("_"), number} };
 function regionName(i, short) { const s = t(), p = parts(i), area = p.area ? `, ${s.areas[p.area]}` : ""; return `${s.nets[p.net]}${area} ${p.number}` + (short ? "" : ` (${s.sides[p.side]})`) }
-const inNet = n => new Set(D.names.flatMap((_, i) => parts(i + 1).net === n ? [i + 1] : []));
+const NETS = ["Vis", "SomMot", "DorsAttn", "SalVentAttn", "Limbic", "Cont", "Default"], HALVES = ["LH", "RH"], inNet = n => new Set(ALL.filter(i => parts(i).net === n));
+const regionsOf = (k = part, sc = scope) => !k ? [] : sc === "region" ? [k] : ALL.filter(i => sc === "net" ? parts(i).net === NETS[k-1] : parts(i).side === HALVES[k-1]);
+const partWith = (r, sc = scope) => !r ? 0 : sc === "region" ? r : sc === "net" ? NETS.indexOf(parts(r).net) + 1 : HALVES.indexOf(parts(r).side) + 1;
+const partName = (k = part, sc = scope, short) => sc === "region" ? regionName(k, short) : sc === "net" ? t().nets[NETS[k-1]] : t().halves[HALVES[k-1]];
+const key = () => `${scope}/${part}`, one = () => scope === "region" ? part : 0;
 
 function paint() {
   if (!D || !MESH) return;
-  const near = picked ? D.links[picked - 1].map(i => i + 1) : [], state = {sel: picked, over, full: picked ? new Set([picked, ...near]) : net ? inNet(net) : null, links: near.map(i => [D.points[picked - 1], D.points[i - 1]])};
+  const lit = part && !(apart && route !== "percurso"), near = lit && one() ? D.links[part - 1].map(i => i + 1) : [], set = regionsOf(), state = {sel: one(), over, full: lit ? new Set([...set, ...near]) : null, links: near.map(i => [D.points[part - 1], D.points[i - 1]])};
   for (const box of all(".brain")) {
     if (!box.offsetParent) continue;
     const key = box.dataset.brain; let b = brains[key];
     if (!b || b.box !== box) { b = brains[key] = new Brain(box, viewOf(key), {pick, hover, wake}); if (!b.gl) { problem("nogl"); continue } b.tip = el("div", "", "tip"); b.tip.hidden = true; box.append(b.tip) }
-    const name = SHOWN[key](); b.canvas.setAttribute("aria-label", fill(t().brainlabel, name === D.base ? t().rest : label(name))); b.state = state; b.draw(frame(name)); if (key === "cover") names(b);
+    const name = SHOWN[key](); const says = fill(t().brainlabel, name === D.base ? t().rest : label(name)) + (part ? ` ${partName()}.` : ""); if (b.says !== says) b.canvas.setAttribute("aria-label", b.says = says); b.state = state; b.draw(frame(name)); if (key === "cover") names(b);
   }
 }
-function pick(i) { picked = i === picked ? 0 : i; net = null; showRegion(); paint() }
-function visit(i) { picked = 0; pick(i); if (i) { VIEWS.lab.face(D.points[i - 1]); openText(); wake() } } // from the list or a connection: the spot may be on the far side
-function openText() { all("[data-open]").forEach(b => { const v = viewOf(route === "inicio" ? "cover" : route === "percurso" ? "step" : "lab"); b.textContent = (v.goal || v).open > .5 ? t().close : t().views.inside }) }
+// Points the brain of this page at the chosen part. The inner wall (0 or 101) goes with its hemisphere.
+function aim(face) {
+  if (!MESH || route === "percurso" || route === "inicio") return; const v = pageView();
+  if (part && apart) v.look([...(scope === "side" ? [part === 1 ? LEFT_WALL : RIGHT_WALL] : []), ...regionsOf()]); else { v.look(null); if (face && one()) v.face(D.points[part - 1]) }
+}
+function select(k, sc = scope, face = false) {
+  scope = sc; part = k; over = 0; for (const b of Object.values(brains)) if (b.tip) b.tip.hidden = true;
+  if (route === "partes" || route === "laboratorio") history.replaceState(null, "", `#${route}${part ? "/" + key() : ""}`);
+  aim(face); showRegion(); openText(); wake();
+}
+function pick(r) {
+  if (route === "inicio") { if (r) { VIEWS.parts.set = null; VIEWS.parts.copy(VIEWS.cover); VIEWS.parts.goal = null; location.hash = `partes/region/${r}` } return }
+  if (route === "percurso") return select(r === part ? 0 : r, "region");
+  if (pageView().set) return; // a part alone is only turned; the buttons leave it
+  select(partWith(r));
+}
+const step1 = d => select((part - 1 + d + (part ? 0 : d > 0 ? 0 : 1) + COUNT[scope]) % COUNT[scope] + 1, scope, true);
+function openText() { all("[data-open]").forEach(b => { const v = pageView(); b.textContent = (v.goal || v).open > .5 ? t().close : t().views.inside }) }
 function hover(i, b, x, y) {
   if (i !== over) { over = i; paint() } if (!b.tip) return; b.canvas.style.cursor = i ? "pointer" : "grab"; b.tip.hidden = !i; if (!i) return;
-  const key = b.box.dataset.brain, text = `${regionName(i)}: ${num(D.scenarios[SHOWN[key]()].region_hz[i - 1])} Hz`; if (b.tip.textContent !== text) b.tip.textContent = text;
+  const key = b.box.dataset.brain, text = scope === "region" || route === "inicio" ? `${regionName(i)}: ${num(D.scenarios[SHOWN[key]()].region_hz[i - 1])} Hz` : partName(partWith(i)); if (b.tip.textContent !== text) b.tip.textContent = text;
   b.tip.style.left = Math.max(0, Math.min(x + 14, b.box.clientWidth - b.tip.offsetWidth)) + "px"; b.tip.style.top = Math.max(0, y - b.tip.offsetHeight - 12) + "px";
 }
 function names(b) {
-  const svg = b.box.querySelector(".names"), w = b.box.clientWidth, h = b.box.clientHeight; svg.replaceChildren(); if (b.theme !== "light" || w < 420 || picked) return;
+  const svg = b.box.querySelector(".names"), w = b.box.clientWidth, h = b.box.clientHeight; svg.replaceChildren(); if (b.theme !== "light" || w < 420 || b.view.goal) return;
   const spots = {SomMot: [.3, -.02, "end"], DorsAttn: [.76, -.02, "start"], Vis: [.93, .97, "middle"], Default: [.17, .95, "end"]}, make = (tag, a) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in a) e.setAttribute(k, a[k]); svg.append(e); return e };
   for (const [n, [fx, fy, anchor]] of Object.entries(spots)) {
     const p = [...inNet(n)].map(i => D.points[i - 1]).reduce((a, q) => q[0] < a[0] ? q : a), [x, y, z] = b.place(p), lx = fx * w, ly = fy * h; if (z < .05) continue; // the outermost region of the left side
@@ -64,7 +86,7 @@ function names(b) {
 function tick(now) {
   const dt = Math.min(Math.max(now - last, 0), 100) / 1000; last = now; if (document.hidden) { moving = false; return } // the first frame can be older than `last`
   let busy = playing; for (const v of Object.values(VIEWS)) busy = v.move(dt, still.matches) || busy; if (playing) time += dt / 10;
-  const c = VIEWS.cover; if (playing && route === "inicio" && !c.turned && !c.goal && !picked && root.dataset.theme === "dark") c.yaw = HOME.dark[0] + Math.sin(time * 10 / 9) * .45;
+  const c = VIEWS.cover; if (playing && route === "inicio" && !c.turned && !c.goal && root.dataset.theme === "dark") c.yaw = HOME.dark[0] + Math.sin(time * 10 / 9) * .45;
   paint(); if (busy) requestAnimationFrame(tick); else moving = false;
 }
 function wake() { if (moving) return; moving = true; last = performance.now(); requestAnimationFrame(tick) }
@@ -81,27 +103,48 @@ function tools(view, names) {
   } return box;
 }
 
-// The chosen region: its own numbers, its signal and the regions it is most connected to.
+// Previous, whole brain, next, and what a tap takes out. Same row in Parts and in the lab.
+function walk() {
+  const s = t(), box = $(route).querySelector(".walk"), focus = document.activeElement?.dataset?.walk, button = (text, name, act, cls = "") => { const b = el("button", text, cls); b.type = "button"; b.dataset.walk = name; b.onclick = act; return b };
+  const group = el("div", "", "scopes"); group.setAttribute("role", "group"); group.setAttribute("aria-label", s.scopelabel);
+  for (const sc in COUNT) { const b = button(s.scopes[sc], sc, () => select(part ? partWith(regionsOf()[0], sc) : 0, sc)); b.setAttribute("aria-pressed", scope === sc); group.append(b) }
+  const row = el("div", "", "turns"); if (part) { const back = button("‹ " + s.prev, "prev", () => step1(-1)), on = button(s.following + " ›", "next", () => step1(1)); back.setAttribute("aria-label", s.prevpart); on.setAttribute("aria-label", s.nextpart); row.append(back, button(s.whole, "whole", () => { select(0); $(route).querySelector("canvas")?.focus({preventScroll: true}) }, "btn"), on) }
+  box.replaceChildren(...(part ? [row] : []), group); if (part) group.append(button(apart ? s.inplace : s.apart, "apart", () => { apart = !apart; select(part, scope, true) }, "swap")); if (focus) box.querySelector(`[data-walk="${focus}"]`)?.focus();
+}
+function list(e) {
+  const s = t(); if (e.dataset.lang !== lang) {
+    const option = (v, text) => { const o = el("option", text); o.value = v; return o }, group = (text, items) => { const g = document.createElement("optgroup"); g.label = text; g.append(...items); return g }; e.dataset.lang = lang;
+    e.replaceChildren(option("", s.none1), group(s.scopes.side, HALVES.map((_, i) => option(`side/${i+1}`, partName(i+1, "side")))), group(s.scopes.net, NETS.map((_, i) => option(`net/${i+1}`, partName(i+1, "net")))), ...NETS.map(n => group(s.nets[n], [...inNet(n)].map(i => option(`region/${i}`, regionName(i))))));
+  } e.value = part ? key() : "";
+}
+const span = (name, k, unit) => { const v = regionsOf().map(r => D.scenarios[name][k][r-1]), a = num(Math.min(...v)), b = num(Math.max(...v)); return (a === b ? a : fill(t().between, a, b)) + unit };
+const upper = x => x[0].toUpperCase() + x.slice(1);
+const overline = () => { const s = t(), n = regionsOf().length; return !part ? s.allregions : scope === "region" ? fill(s.ofregion, upper(s.sides[parts(part).side]), part) : scope === "net" ? fill(s.ofnet, part, n) : fill(s.ofside, n) };
+function linkList() {
+  const box = el("div", "", "chips"); D.links[part - 1].forEach(j => { const b = el("button", regionName(j + 1)); b.type = "button"; b.onclick = () => { select(j + 1, "region", true); const h = $(route === "partes" ? "parttitle" : "regionname"); h.tabIndex = -1; h.focus({preventScroll: true}) }; b.onpointerenter = () => { over = j + 1; wake() }; b.onpointerleave = () => { over = 0; wake() }; box.append(b) }); return box;
+}
+const maps = () => all(".map").forEach(m => { m.hidden = !(part && apart); if (m.nextElementSibling?.classList.contains("where")) m.nextElementSibling.hidden = m.hidden });
+function showParts() {
+  const s = t(), facts = $("partfacts"); walk(); maps(); list($("partlist")); $("partover").textContent = overline(); $("parttitle").textContent = part ? partName(part, scope, true) : s.choosepart; $("partlab").hidden = !part; $("partlab").firstChild.href = `#laboratorio/${key()}`;
+  if (!part) { facts.replaceChildren(el("p", s.choosetext[scope])); $("partwave").replaceChildren(); $("partwavecap").textContent = ""; return }
+  const dl = el("dl", "", "pairs"); for (const [text, k, unit] of [[s.rhythmrest, "region_hz", " Hz"], [s.strength, "region_mv", " mV"]]) { const d = el("div"); d.append(el("dt", text), el("dd", span(D.base, k, unit))); dl.append(d) }
+  facts.replaceChildren(dl); wave($("partwave"), D.base, regionsOf()); $("partwavecap").textContent = scope === "region" ? s.oneof : s.eachof;
+  if (one() && !apart) facts.append(el("h2", s.strongest), linkList(), el("p", s.linksabout, "quiet"));
+}
 function showRegion() {
-  if (route === "inicio") { const p = $("coverpick"); p.textContent = picked ? regionName(picked) : t().hint; return }
-  if (route === "percurso") { const p = $("steppick"); if (p) p.textContent = picked ? fill(t().linked, regionName(picked), D.links[picked - 1].map(i => regionName(i + 1)).join("; ")) : t().hint; return }
+  const s = t(); if (route === "inicio") { $("coverpick").textContent = s.hint; return } if (route === "partes") return showParts();
+  if (route === "percurso") { const p = $("steppick"); if (p) p.textContent = part ? fill(s.linked, regionName(part), D.links[part - 1].map(i => regionName(i + 1)).join("; ")) : s.hint; return }
   if (route !== "laboratorio") return;
-  const s = t(), name = chosen || D.base, x = D.scenarios[name], base = D.scenarios[D.base], list = $("regionlist"), focus = document.activeElement?.dataset?.link;
-  if (list.dataset.lang !== lang) {
-    const first = el("option", s.none1); first.value = 0; list.replaceChildren(first); list.dataset.lang = lang;
-    for (const n of Object.keys(s.nets)) { const g = document.createElement("optgroup"); g.label = s.nets[n]; for (const i of inNet(n)) { const o = el("option", regionName(i)); o.value = i; g.append(o) } list.append(g) }
-  }
-  const here = $("labpick"); here.textContent = picked ? regionName(picked) + " " : s.hint;
-  if (picked) { const b = el("button", s.details); b.type = "button"; b.onclick = () => { $("regionname").focus({preventScroll: true}); document.querySelector(".region").scrollIntoView({behavior: still.matches ? "auto" : "smooth"}) }; here.append(b) }
-  list.value = picked; $("nets").replaceChildren(...Object.keys(s.nets).map(n => choice(s.nets[n], net === n, () => { net = net === n ? null : n; picked = 0; showRegion(); paint() })));
-  const out = $("regioninfo"), i = picked - 1; $("regionname").textContent = picked ? regionName(picked) : net ? s.nets[net] : s.explore;
-  if (!picked) out.replaceChildren(el("p", net ? fill(s.netsize, inNet(net).size) : s.hintlab));
+  const name = chosen || D.base, here = $("labpick"), out = $("regioninfo"), set = part ? regionsOf() : undefined; walk(); maps(); list($("regionlist"));
+  $("tools").replaceChildren(tools(VIEWS.lab, part && apart ? ["in", "out"] : ["left", "right", "top", "back", "inside", "in", "out"])); here.textContent = part ? partName() + " " : s.hintlab;
+  if (part) { const b = el("button", s.details); b.type = "button"; b.onclick = () => { $("regionname").focus({preventScroll: true}); document.querySelector(".region").scrollIntoView({behavior: still.matches ? "auto" : "smooth"}) }; here.append(b) }
+  $("regionname").textContent = part ? partName() : s.explore;
+  if (!part) out.replaceChildren(el("p", s.choosetext[scope]));
   else {
-    const rows = [[s.rhythm, "region_hz", " Hz"], [s.strength, "region_mv", " mV"]].map(([text, k, unit]) => [text, num(base[k][i]) + unit, ...(chosen ? [num(x[k][i]) + unit] : [])]), links = el("div", "", "chips");
-    D.links[i].forEach(j => { const b = el("button", regionName(j + 1)); b.type = "button"; b.dataset.link = j; b.onclick = () => { visit(j + 1); $("regionname").focus({preventScroll: true}) }; b.onpointerenter = () => { over = j + 1; paint() }; b.onpointerleave = () => { over = 0; paint() }; links.append(b) });
-    const off = el("button", s.clear); off.type = "button"; off.onclick = () => pick(picked); out.replaceChildren(tableOf([s.inregion, s.rest, ...(chosen ? [label(chosen)] : [])], rows), el("h3", s.strongest), links, el("p", s.linksabout, "quiet"), off);
+    const rows = [[s.rhythm, "region_hz", " Hz"], [s.strength, "region_mv", " mV"]].map(([text, k, unit]) => [text, span(D.base, k, unit), ...(chosen ? [span(name, k, unit)] : [])]);
+    out.replaceChildren(el("p", overline(), "quiet"), tableOf([s.inthis, s.rest, ...(chosen ? [label(chosen)] : [])], rows), ...(one() ? [el("h3", s.strongest), linkList(), el("p", s.linksabout, "quiet")] : []));
   }
-  const region = picked ? i : D.wave_region; $("wavecap").textContent = fill(s.signalof, regionName(region + 1)); wave($("nowwave"), name); wave($("restwave"), D.base);
+  $("wavecap").textContent = part ? (one() ? fill(s.signalof, partName()) : s.eachof) : fill(s.signalof, regionName(D.wave_region + 1)); wave($("nowwave"), name, set); wave($("restwave"), D.base, set);
 }
 
 function label(name) {
@@ -112,7 +155,7 @@ function choice(text, on, act) { const b = el("button", text); b.type = "button"
 
 function showStep() {
   const s = t(), v = $("stepview"); $("count").textContent = fill(s.count, step); [$("steptitle").textContent, $("steptext").textContent] = s.steps[step - 1];
-  $("back").hidden = step === 1; $("next").textContent = step === 5 ? s.last : s.next; $("skiplab").hidden = step === 5; v.replaceChildren(); delete brains.step;
+  $("back").hidden = step === 1; $("next").textContent = step === 5 ? s.last : s.next; $("skiplab").hidden = step === 5; v.replaceChildren(); brains.step?.gl?.getExtension("WEBGL_lose_context")?.loseContext(); delete brains.step; // each step draws in a new box
   const brain = () => { const b = el("div", "", "brain"); b.dataset.brain = "step"; return b }, pause = () => { const p = el("p", "", "quiet"), b = el("button", playing ? s.pause : s.play, "pause"); b.onclick = toggle; p.append(b); return p };
   if (step === 1) {
     v.innerHTML = `<svg class="syn" viewBox="0 0 520 380" role="img"><path class="cell" d="M210 0V70C120 76 92 132 118 158C150 186 370 186 402 158C428 132 400 76 310 70V0"/><path class="cell" d="M60 380C60 300 130 268 260 268S460 300 460 380"/>${[170,230,290,350].map(x => `<rect class="rec" x="${x-9}" y="${258 + Math.abs(x-260)/16}" width="18" height="22" rx="4"/>`).join("")}${[170,230,290,350,200,320].map((x, i) => `<circle class="mol" cx="${x}" cy="172" r="8" style="animation-delay:-${(i * .55).toFixed(2)}s"/>`).join("")}<text x="260" y="128" text-anchor="middle"></text><text x="260" y="340" text-anchor="middle"></text></svg>`;
@@ -158,7 +201,7 @@ function showLab() {
   const c = x.change, rhythm = {up: s.faster, down: s.slower}[c.peak_hz] || s.same, size = {up: s.larger, down: s.smaller}[c.sd_mv] || s.samesize;
   $("said").textContent = !chosen ? s.restsaid : !c.peak_hz && !c.sd_mv ? s.nothing : `${rhythm} ${lang === "pt" ? "e" : "and"} ${size}.`;
   $("origin").textContent = chosen ? fill(s.origin, D.size_percent) : s.originrest; $("caveat").textContent = x["caveat_" + lang]; $("labcheck").replaceChildren(chosen ? check(chosen) : "");
-  $("tools").replaceChildren(tools(VIEWS.lab, ["left", "right", "top", "back", "inside", "in", "out"])); showRegion();
+  showRegion();
   $("bands").replaceChildren(tableOf([s.bandcol, s.compare, s.rest, ...(chosen ? [label(chosen)] : [])], BANDS.map(b => {
     const td = el("td", "", "bars"), bar = (v, old) => { const i = el("span", "", "bar" + (old ? " old" : "")); i.style.width = v + "%"; return i }; td.append(bar(base.mean[b], true)); if (chosen) td.append(bar(x.mean[b])); return [s.band[b], td, num(base.mean[b]) + "%", ...(chosen ? [num(x.mean[b]) + "%"] : [])] })));
   paint();
@@ -189,25 +232,27 @@ function render() {
   const s = t(); root.lang = lang === "pt" ? "pt-BR" : "en"; all("[data-t]").forEach(e => e.textContent = s[e.dataset.t]); $("lang").textContent = s.other; $("lang").lang = lang === "pt" ? "en" : "pt-BR"; problem(trouble);
   ROUTES.forEach((r, i) => { $(r).hidden = r !== route; if (PAGES[i]) { const a = document.querySelector(`nav a[href="#${r}"]`); r === route ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current") } });
   const page = PAGES[ROUTES.indexOf(route)]; document.title = page ? `${s[page]} · ${s.name}` : s.name; all(".pause").forEach(b => b.textContent = playing ? s.pause : s.play); if (!D) return;
-  ({percurso: showStep, laboratorio: showLab, condicoes: showConditions, metodo: showMethod}[route] || showCover)();
+  ({percurso: showStep, partes: () => { showParts(); paint() }, laboratorio: showLab, condicoes: showConditions, metodo: showMethod}[route] || showCover)();
 }
 function go(focus = true) {
-  const [r, n] = location.hash.slice(1).split("/"); if (r === "conteudo") return; route = ROUTES.includes(r) ? r : "inicio"; if (route === "percurso") step = Math.min(5, Math.max(1, Math.floor(+n) || 1)); picked = over = 0; net = null;
+  const [r, n, k] = location.hash.slice(1).split("/"); if (r === "conteudo") return; route = ROUTES.includes(r) ? r : "inicio"; if (route === "percurso") step = Math.min(5, Math.max(1, Math.floor(+n) || 1)); over = part = 0; if (r === "percurso") scope = "region";
+  if (D && (r === "partes" || r === "laboratorio") && COUNT[n] && +k >= 1 && +k <= COUNT[n]) { scope = n; part = Math.floor(+k) } apart = true; if (D) aim();
   $("nav").classList.remove("open"); $("menu").setAttribute("aria-expanded", false); render(); if (focus) { scrollTo(0, 0); const h = document.querySelector("main>section:not([hidden]) h1"); if (h) { h.tabIndex = -1; h.focus({preventScroll: true}) } }
 }
-function theme(value) { root.dataset.theme = value === "auto" ? (system.matches ? "light" : "dark") : value; Object.values(VIEWS).forEach(v => v.reset()); if (D) render() }
+function theme(value) { root.dataset.theme = value === "auto" ? (system.matches ? "light" : "dark") : value; Object.values(VIEWS).forEach(v => { v.set = null; v.reset() }); if (D) { aim(); render(); wake() } }
 function toggle() { playing = !playing; run() }
 
 $("theme").value = store.get("theme") || "auto"; $("theme").onchange = e => { store.set("theme", e.target.value); theme(e.target.value) }; system.onchange = () => { if ($("theme").value === "auto") theme("auto") };
 $("lang").onclick = () => { lang = lang === "pt" ? "en" : "pt"; store.set("lang", lang); render() };
-$("regionlist").onchange = e => visit(+e.target.value);
+all(".partlist").forEach(e => e.onchange = () => { const [sc, k] = e.value.split("/"); k ? select(+k, sc, true) : select(0) });
+addEventListener("keydown", e => { if (!D || (route !== "partes" && route !== "laboratorio") || e.target.closest?.("select,input")) return; if (e.key === "Escape" && part) select(0); else if ((e.key === "PageDown" || e.key === "PageUp") && (route === "partes" || part && document.activeElement?.tagName === "CANVAS")) { e.preventDefault(); step1(e.key === "PageDown" ? 1 : -1) } });
 $("menu").onclick = () => $("menu").setAttribute("aria-expanded", $("nav").classList.toggle("open"));
 $("back").onclick = () => location.hash = `percurso/${step - 1}`; $("next").onclick = () => location.hash = step === 5 ? "laboratorio" : `percurso/${step + 1}`;
 all(".pause").forEach(b => b.onclick = toggle); addEventListener("hashchange", () => go()); document.addEventListener("visibilitychange", () => { if (!document.hidden) wake() });
 go(false);
 (async () => {
   try {
-    const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(`${u}: ${r.status}`); return r }, [d, b] = await Promise.all([get("data.json").then(r => r.json()), get("brain.bin").then(r => r.arrayBuffer())]);
-    D = d; readMesh(b, innerWidth > 860); const tops = Object.values(d.scenarios).filter(s => s.movie).map(s => s.top_mv); D.color_mv = d.scenarios[d.base].top_mv * .75; D.wave_mv = Math.max(...tops) * .8; render(); run();
+    const get = async u => { const r = await fetch(u); if (!r.ok) throw Error(`${u}: ${r.status}`); return r }, [d, b] = await Promise.all([get("data.json").then(r => r.json()), get("brain.bin.gz").then(unpack)]);
+    D = d; readMesh(b); const tops = Object.values(d.scenarios).filter(s => s.movie).map(s => s.top_mv); D.color_mv = d.scenarios[d.base].top_mv * .75; D.wave_mv = Math.max(...tops) * .8; go(false); run();
   } catch (e) { console.error(e); problem("failed") }
 })();

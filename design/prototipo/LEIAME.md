@@ -1,6 +1,6 @@
 # Protótipo: forma do cérebro e modo "parte individual"
 
-Rodada visual para o Vinicios escolher. Não é a demo final e nada foi publicado.
+Rodada visual em que o Vinicios escolheu **uma pessoa, tecido, solta** (30/12/2026). Fica como registro; a versão final está em `brain_executor/site` e no `docs/handoff/022`.
 
 **Ver:** `python -m brain_executor site`, copiar estes arquivos para `output/prototipo` e servir a pasta `output`. As malhas (`media.bin.gz`, `pessoa.bin.gz`) saem de `montar.py` e não vão para o git.
 
@@ -16,7 +16,7 @@ A média não ganha dobras com mais resolução. Dobras novas só aparecem na su
 
 ## Fontes
 - **fsaverage** (média): TemplateFlow, licença da FreeSurfer. Permite redistribuir e adaptar, desde que o texto da licença acompanhe os arquivos e a modificação seja declarada.
-- **Uma pessoa:** ds000114, sub-04, do [OpenNeuro](https://doi.org/10.18112/openneuro.ds000114.v1.0.2). Os dados originais são CC0. **A confirmar:** as superfícies prontas (OpenNeuroDerivatives) estão com o campo de licença vazio.
+- **Uma pessoa:** ds000114, sub-04, do [OpenNeuro](https://doi.org/10.18112/openneuro.ds000114.v1.0.2). Os dados originais são CC0. As superfícies prontas têm o campo de licença vazio, mas o repositório que as reúne declara CC0 "salvo indicação contrária".
 - **Regiões:** Schaefer 100, 7 redes, nos arquivos fsaverage6 do CBIG, no mesmo commit que o projeto já usa. Na pessoa, passam pelo alinhamento `sphere.reg` da FreeSurfer; não foram desenhadas à mão. A borda suave muda cerca de 0,5% dos pontos.
 
 ## Limites

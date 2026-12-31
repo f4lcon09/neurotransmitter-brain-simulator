@@ -19,7 +19,7 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
   <a class="brand" href="#inicio" data-t="name"></a>
   <button id="menu" aria-expanded="false" aria-controls="nav" data-t="menu"></button>
   <nav id="nav">
-    <a href="#percurso" data-t="path"></a><a href="#laboratorio" data-t="lab"></a><a href="#condicoes" data-t="conditions"></a><a href="#metodo" data-t="method"></a>
+    <a href="#percurso" data-t="path"></a><a href="#partes" data-t="parts"></a><a href="#laboratorio" data-t="lab"></a><a href="#condicoes" data-t="conditions"></a><a href="#metodo" data-t="method"></a>
     <label><span data-t="theme"></span> <select id="theme"><option value="auto" data-t="auto"></option><option value="light" data-t="light"></option><option value="dark" data-t="dark"></option></select></label>
     <button id="lang"></button>
   </nav>
@@ -41,12 +41,20 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
   <p class="go"><button id="back" data-t="back"></button><button id="next" class="btn"></button><a href="#laboratorio" data-t="skiplab" id="skiplab"></a></p>
 </section>
 
+<section id="partes" class="parts" hidden>
+  <figure><div class="brain" data-brain="parts"><div class="map" hidden></div><span class="where" data-t="where" hidden></span></div></figure>
+  <div class="who"><p class="quiet" id="partover"></p><h1 id="parttitle" aria-live="polite"></h1><div id="partfacts"></div><div id="partwave" class="wave"></div><p class="quiet" id="partwavecap"></p><p id="partlab"><a data-t="tolabpart"></a></p></div>
+  <div class="walk"></div>
+  <p class="pickone"><label for="partlist" data-t="chooselist"></label> <select id="partlist" class="partlist"></select> <button class="pause"></button></p>
+  <p class="quiet" data-t="shapenote"></p>
+</section>
+
 <section id="laboratorio" hidden>
   <h1 data-t="labtitle"></h1>
   <div class="bench">
     <div class="controls"><div id="mechanisms"></div>
       <details id="more"><summary data-t="more"></summary><div id="others"></div></details></div>
-    <figure class="now"><figcaption id="nowname"></figcaption><div class="brain" data-brain="now"></div><div id="tools"></div><p id="labpick"></p></figure>
+    <figure class="now"><figcaption id="nowname"></figcaption><div class="brain" data-brain="now"><div class="map" hidden></div></div><div class="walk"></div><div id="tools"></div><p id="labpick"></p></figure>
     <figure class="rest"><figcaption data-t="rest"></figcaption><div class="brain" data-brain="rest"></div></figure>
     <dl class="facts"><div><dt data-t="rhythm"></dt><dd id="rhythm"></dd><dd class="quiet" id="rhythm0"></dd></div>
       <div><dt data-t="strength"></dt><dd id="strength"></dd><dd class="quiet" id="strength0"></dd></div></dl>
@@ -56,8 +64,7 @@ document.documentElement.dataset.theme = t === "auto" ? (matchMedia("(prefers-co
   <div class="region">
     <div><h2 id="regionname" tabindex="-1" aria-live="polite"></h2><div id="regioninfo"></div></div>
     <div><p id="wavecap" class="quiet"></p><div id="restwave" class="wave old"></div><div id="nowwave" class="wave"></div>
-      <p><label for="regionlist" data-t="chooselist"></label> <select id="regionlist"></select></p>
-      <p class="quiet" id="netlabel" data-t="chooseNet"></p><div id="nets" class="chips" role="group" aria-labelledby="netlabel"></div></div>
+      <p><label for="regionlist" data-t="chooselist"></label> <select id="regionlist" class="partlist"></select></p></div>
   </div>
   <p id="caveat"></p>
   <div id="labcheck"></div>

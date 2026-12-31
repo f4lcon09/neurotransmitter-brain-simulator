@@ -1,0 +1,40 @@
+# 022 - Real folds, and each part of the brain on its own
+
+> **Resumo em português:** o cérebro da demo agora tem dobras de verdade, de um voluntário anônimo de um conjunto público, e cada região, rede ou hemisfério pode ser separado, girado e visto sozinho, com nome, números e sinal. A simulação não mudou. Nada foi publicado.
+
+From Claude Code (design session), 2026-12-30.
+
+**Vinicios:** said the brain looked "muito quadrado", asked for more detail and for each part to be seen individually; compared a prototype with the real brain and chose "Pessoa, tecido, solta" (one person's shape, soft tissue, part taken out). **Claude Code:** the diagnosis, the options, the measurements, the code and everything else below.
+
+## Where "square" came from
+1. One flat color per region with a seam between them, like a quilt.
+2. An average brain has no fine folds. Outer area per hemisphere: fsaverage5 764 cm2, full fsaverage 764 cm2 with 16 times the triangles; five people of ds000114, 889 to 1,168 cm2. A finer fsaverage would not have helped.
+3. Boxed buttons on every page.
+
+## What changed
+- **Shape** (`brain_executor/cortex.py`): sub-04 of ds000114, read at the points of the fsaverage6 sphere through its own `sphere.reg`. Labels are the published fsaverage6 files of Schaefer 100, at the CBIG commit already used here. Smoothing the borders moves about 0.5% of the points to a neighbor region.
+- **Drawing** (`brain.js`): regions are cut along their borders and have thickness, from the outer to the inner surface of the cortex. A part alone shows only its own signal color, and its outline gets extra points. Color blends between neighbors in the whole brain; that blend is drawing, not data.
+- **New page "Partes / Parts"**, and the same controls in the lab, on both brains at once: region, network or hemisphere; previous, next, whole brain; a small map of where the part is; "see in the brain" brings back the strongest connections. Links such as `#partes/region/17` open a part directly.
+- **Use:** tap or click; arrows turn, plus and minus zoom, Page Up and Page Down change part, Escape goes back; every part is also in a list.
+- For a network or hemisphere the page shows the lowest and highest value among its regions, not a mean.
+
+## Sources and licenses
+- **ds000114:** source data CC0 ([OpenNeuro](https://doi.org/10.18112/openneuro.ds000114.v1.0.2)). The surfaces come from OpenNeuroDerivatives. Their own license field is empty, but the [parent repository](https://github.com/OpenNeuroDerivatives/OpenNeuroDerivatives) states "Subdatasets are also CC0 unless otherwise indicated".
+- **fsaverage6:** FreeSurfer license, which allows changes and redistribution if its text goes along and changes are declared. The site ships the text and says the mesh was modified.
+- All files are pinned by hash and downloaded by `fetch` (about 30 MB, not in git).
+
+## Limits
+The page says the shape is an anonymous volunteer's, for drawing only, and that the simulation uses one value per region and group data. The volunteer's age and sex are not shown. Cerebellum, brainstem and deep structures are neither simulated nor drawn.
+
+## Measured
+Windows, RTX 2060, 1280 x 800: 188,892 triangles; 1 to 4 ms per drawing in every page; opening and cutting the brain about 0.13 s; separating a region 8 ms (worst 31 ms). Download 1.55 MB, against 0.86 MB before. 
+Frames per second could only be compared inside the app's own browser pane, which slows pages down: 35 to 40 in the new version and 37 to 42 in the old one. Both fall to about 6 after some 20 seconds without use of the pane, so that drop is the pane, not the page.
+
+All 87 tests pass. No console errors. Dark and light, Portuguese and English, 1280 and 390 px wide: no page scrolls sideways and no button or list is under 44 px high at 390 px.
+
+## Not tested
+A real phone (phones now draw 189 thousand triangles instead of 41 thousand), pinch, a screen reader, Safari and Firefox, and people using it. The page needs `DecompressionStream`, missing in browsers from before about 2023.
+
+## Requests for the chat Claude
+1. The requests of 021 are still open: region names, and the Hansen license.
+2. `surface.py` and the README call the license of the fsaverage5 mesh unknown. It is a FreeSurfer template, so the FreeSurfer license probably applies. Please confirm; not changed here.

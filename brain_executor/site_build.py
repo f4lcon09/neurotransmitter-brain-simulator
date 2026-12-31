@@ -7,12 +7,11 @@ credit, non-commercial use and the same license.
 import base64
 import json
 import shutil
-import struct
 from pathlib import Path
 
 import numpy as np
 
-from . import atlas, eeg_check, surface
+from . import atlas, cortex, eeg_check, surface
 from .params import load_scenario
 
 SOURCE = Path(__file__).parent / "site"
@@ -27,59 +26,6 @@ CONDITIONS = (("autism", ("autism-gaba-lower", "autism-glutamate-higher")),
 SMALLEST = eeg_check.SMALLEST | {"sd_mv": 0.5}  # smaller changes are described as none; our choice
 WAVE_REGION = 20  # shown until the visitor picks one
 LINKS = 5  # strongest connections shown per region
-
-
-def corner_labels(folder=surface.DATA_DIR):
-    """Region of each vertex, 0 = no cortex."""
-    index = {name: i for i, name in enumerate(surface.region_names(folder), 1)}
-    out = []
-    for hemi in ("lh", "rh"):
-        names = surface.read_annot(surface._read(f"{hemi}.Schaefer2018_100Parcels_7Networks_order.annot", folder))
-        out.append(np.array([index.get(x, 0) for x in names]))
-    return np.concatenate(out)
-
-
-def smooth_borders(faces, label, rounds=4):
-    """(labels, weights), both (faces, 3 candidates[, 3 corners]).
-
-    Region borders follow triangle edges, which looks like a saw. Averaging "how much of each
-    region is here" over neighbors gives a soft border for the page to draw inside triangles.
-    Drawing only: the simulation has one value per region.
-    """
-    n = len(label)
-    w = np.zeros((n, label.max() + 1), np.float32)
-    w[np.arange(n), label] = 1
-    pairs = np.unique(np.sort(np.concatenate([faces[:, [0, 1]], faces[:, [1, 2]], faces[:, [2, 0]]]), axis=1), axis=0)
-    both = np.concatenate([pairs, pairs[:, ::-1]])
-    both = both[np.argsort(both[:, 0], kind="stable")]
-    first = np.flatnonzero(np.r_[True, np.diff(both[:, 0]) > 0])
-    count = np.diff(np.r_[first, len(both)])[:, None]
-    for _ in range(rounds):
-        w[both[first, 0]] = 0.5 * w[both[first, 0]] + 0.5 * np.add.reduceat(w[both[:, 1]], first, axis=0) / count
-    corners = w[faces]  # (faces, 3 corners, regions)
-    candidates = np.argsort(-corners.sum(1), axis=1, kind="stable")[:, :3]
-    return candidates, np.take_along_axis(corners, candidates[:, None, :], 2).transpose(0, 2, 1)
-
-
-def brain_bytes():
-    """Little-endian: counts (2 uint32), vertices (int16, longest side = 32767), triangles (uint16), candidates and weights (uint8)."""
-    points, faces, _ = surface.mesh()
-    points = points - (points.min(0) + points.max(0)) / 2
-    candidates, weights = smooth_borders(faces, corner_labels())
-    return b"".join((struct.pack("<2I", len(points), len(faces)), np.round(points / np.abs(points).max() * 32767).astype("<i2").tobytes(),
-                     faces.astype("<u2").tobytes(), candidates.astype("u1").tobytes(), np.round(weights * 255).astype("u1").tobytes()))
-
-
-def region_points():
-    """A spot on the surface of each region, near its middle: (100, 3), in brain.bin units."""
-    points, faces, region = surface.mesh()
-    center = (points.min(0) + points.max(0)) / 2
-    middle = ((points - center) / np.abs(points - center).max())[faces].mean(1)
-    out = []
-    for i in range(1, 101):
-        own = middle[region == i]
-        out.append(own[np.linalg.norm(own - own.mean(0), axis=1).argmin()])
-    return np.array(out)
 
 
 def strongest_links(weights, count=LINKS):
@@ -134,7 +80,7 @@ def site_data(folder):
         return out
 
     return {"base": BASE, "mechanisms": MECHANISMS, "more": MORE, "conditions": CONDITIONS, "movie_fs": regions["movie_fs"], "seeds": saved["seeds"],
-            "seconds": saved["seconds"], "wave_region": WAVE_REGION, "size_percent": 20, "names": surface.region_names(), "points": region_points().round(3).tolist(), "links": strongest_links(atlas.connectome()),
+            "seconds": saved["seconds"], "wave_region": WAVE_REGION, "size_percent": 20, "names": surface.region_names(), "points": cortex.region_points().round(3).tolist(), "links": strongest_links(atlas.connectome()),
             "smallest": SMALLEST, "scenarios": {n: entry(n) for n in dict.fromkeys([*shown, *listed])}}
 
 
@@ -144,5 +90,7 @@ def build(folder):
     out = folder / "site"
     shutil.copytree(SOURCE, out, dirs_exist_ok=True)
     (out / "data.json").write_text(data, encoding="utf-8")
-    (out / "brain.bin").write_bytes(brain_bytes())
+    (out / "brain.bin").unlink(missing_ok=True)  # name used until docs/handoff/022
+    (out / "brain.bin.gz").write_bytes(cortex.brain_bytes())
+    shutil.copy(cortex.DATA_DIR / cortex.LICENSE, out / cortex.LICENSE)  # must travel with the shape
     return out
