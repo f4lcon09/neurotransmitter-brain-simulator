@@ -1,7 +1,7 @@
 @font-face{font-family:Bricolage;src:url(fonts/bricolage.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:Newsreader;src:url(fonts/newsreader.woff2) format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:Newsreader;src:url(fonts/newsreader-italic.woff2) format("woff2");font-style:italic;font-display:swap}
-/* Dark: the page takes its colors from the glass brain. Light: a scientific engraving, set as a book; its own rules are at the end.
+/* Dark: the page takes its colors from the glass brain. Light: an atlas; engraving on a phone, a stage on a computer; its own rules are near the end.
    --new is the color of the signal and is used for nothing else; what is chosen uses the text color. */
 :root{color-scheme:dark;--bg:#070d14;--glow:#0f2030;--panel:#0d1722;--ink:#e6f0f6;--ink2:#9fb6c5;--line:#2a4052;--old:#7e9db2;--new:#ff9a4a;
 --font:Bricolage,system-ui,sans-serif;--size:17px;--h1:clamp(2rem,1.3rem + 2.7vw,3.2rem);--track:-.025em;--btn:99px}
@@ -46,14 +46,22 @@ figcaption{font-size:.95rem}
 .parts{grid-template:"f" "n" "w" "p" "b" "s"/minmax(0,1fr)}.parts .brain{height:42vh;min-height:270px}.parts .map{width:104px;top:0;bottom:auto}.where{display:none}.parts h1{font-size:1.5rem}.pairs{margin:.5rem 0}.pairs dd{font-size:1.3rem}#partwave{min-height:0}.wave svg{height:46px}.walk .btn{padding:6px 13px}.walk .turns{flex-wrap:nowrap;white-space:nowrap}.walk button{padding:6px 8px;font-size:.94rem}.now .map{width:84px;top:0;bottom:auto}}
 #coverpick{text-align:center}#coverpick small{display:block;color:var(--ink2);font-size:.85rem}
 @media(min-width:861px) and (max-width:1120px){.bench{grid-template:"c n" auto "f n" auto "s n" auto "r n" 1fr/230px minmax(0,1fr)}.rest .brain{max-width:200px}}
-/* Light theme: engraving */
+/* Light theme on a phone: engraving */
+@media(max-width:860px){
 :root[data-theme=light] header{border-bottom:1.5px solid var(--line)}:root[data-theme=light] h1{font-style:italic}:root[data-theme=light] .btn,:root[data-theme=light] .btn:hover{background:none;color:var(--ink);border:1.5px solid var(--ink)}:root[data-theme=light] .btn:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
 :root[data-theme=light] :is(.seg,#others) button[aria-pressed=true]{background:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+}
+/* Light theme on a computer: "Palco Atlas". Words on top, the brain as the stage below, names pointing at the regions. */
 @media(min-width:861px){
-:root[data-theme=light] .cover{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}:root[data-theme=light] .cover .brain{width:100%;margin:0}:root[data-theme=light] .cover figcaption{padding:0}:root[data-theme=light] main{max-width:1240px}
-.names{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.names text{fill:var(--ink);font-size:18px}.names line{stroke:var(--ink)}.names circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}:root[data-theme=light] .names{display:block}
-:root[data-theme=light] .bench{grid-template:"c c" auto "r n" auto "f s" auto/1fr 1fr;gap:18px 56px}:root[data-theme=light] .controls{border-bottom:1.5px solid var(--line);padding:4px 0 6px}:root[data-theme=light] #mechanisms{flex-flow:wrap;gap:6px 30px}:root[data-theme=light] .mech{display:flex;align-items:center;gap:6px}:root[data-theme=light] .seg{margin:0}
-:root[data-theme=light] .bench.single{grid-template:"c c" auto "n n" auto "f s" auto/1fr 1fr}:root[data-theme=light] .bench .brain{max-width:470px;margin:0 auto}:root[data-theme=light] .bench.single .brain{max-width:620px}:root[data-theme=light] .bench.single figcaption{text-align:center}:root[data-theme=light] .bench figcaption{font-size:1.25rem;text-align:left}:root[data-theme=light] .facts{display:flex;gap:40px;border-top:1.5px solid var(--line)}:root[data-theme=light] .facts>div{margin:.6rem 0}:root[data-theme=light] .facts dd:nth-of-type(1){font-size:1.9rem}:root[data-theme=light] .said{border-top:1.5px solid var(--line);padding-top:.5rem;align-self:stretch}
+:root[data-theme=light]{--font:Bricolage,system-ui,sans-serif;--size:17px;--bg:#dfe5e9;--glow:#dfe5e9;--panel:#dfe5e9;--ink:#0f1b2a;--ink2:#3f4f5f;--line:#9aabb8;--old:#486581;--track:-.035em;--btn:99px}
+:root[data-theme=light] h1{font-weight:400}:root[data-theme=light] main{max-width:1440px;padding-top:.4rem}
+:root[data-theme=light] .cover{display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:0}
+:root[data-theme=light] .cover .words{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 40px}:root[data-theme=light] .cover h1{font-size:clamp(2.1rem,1.2rem + 2.4vw,3.2rem);max-width:17em}:root[data-theme=light] .cover .lead{margin:.5rem 0 0;grid-row:2}:root[data-theme=light] .cover .go{grid-area:1/2/3/3;margin:0;flex-direction:column;align-items:stretch;gap:12px;text-align:center}
+:root[data-theme=light] .cover .brain{height:clamp(340px,calc(100vh - 342px),760px);aspect-ratio:1.95;width:auto;max-width:100%;margin:36px auto 0}:root[data-theme=light] .cover figcaption{padding:0;margin-top:18px}:root[data-theme=light] #coverpick{flex-basis:auto}
+.names{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}.names text{fill:var(--ink);font-size:17px}.names line{stroke:var(--ink)}.names circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}:root[data-theme=light] .names{display:block}
+:root[data-theme=light] #laboratorio>h1{text-align:center;font-size:2.1rem;margin:.4rem 0}:root[data-theme=light] .bench,:root[data-theme=light] .bench.single{grid-template:"c c c" auto "f n s" auto "f n r" 1fr/200px minmax(0,1fr) 200px;gap:6px 0;margin-top:.4rem}
+:root[data-theme=light] .controls{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 34px}:root[data-theme=light] .place{margin:0}:root[data-theme=light] #mechanisms{flex-flow:wrap;justify-content:center;gap:2px 34px;flex-basis:100%}:root[data-theme=light] .mech{display:flex;align-items:center;gap:6px}:root[data-theme=light] .seg{margin:0}:root[data-theme=light] #more{flex-basis:100%;text-align:center}:root[data-theme=light] #others{justify-content:center}
+:root[data-theme=light] .now .brain{max-width:none;height:clamp(320px,calc(100vh - 400px),700px);aspect-ratio:auto}:root[data-theme=light] .rest .brain{max-width:200px}
 }
 /* Guide */
 .drawn{display:block;width:100%;height:auto;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.drawn .t{stroke:var(--ink2)}.drawn .s{fill:var(--new);stroke:none}.drawn .s0{stroke:var(--new)}.drawn .n{fill:var(--bg)}
