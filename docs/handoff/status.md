@@ -112,3 +112,4 @@
 
 - 2026-12-31 03:51 (Claude Code): older against young people in LEMON (202 people). The slower peak appears in people (-0.75 Hz) and in the model (-0.83 Hz), but theta falls in people and rises in the model, and beta rises only in people. Verdicts, model and demo unchanged. 95 tests pass (1 skipped). Two requests: `028-young-and-older-people.md`.
 - 2026-12-31 03:54 (Claude Code, design session): design branch joined to local `main` with the approval of Vinicios (2577b78). After that, on the branch only: note under the older-adults label in Conditions, "only the main rhythm matches". Label and rule unchanged; texts not reviewed by the chat Claude yet. Details: end of `028-young-and-older-people.md`.
+- 2026-12-31 04:04 (Claude Code, design session): after the check by the visual touches session, on the design branch: pages opened from the menu no longer start 68 px down on a phone, and the older-adults note says that the label covers only the main rhythm.
