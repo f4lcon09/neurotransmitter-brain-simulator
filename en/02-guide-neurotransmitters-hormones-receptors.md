@@ -106,6 +106,23 @@ The research notebook has the reading of other studies of the same type, among t
 
 **Test yourself:** a friend reads "men have 17% more mGlu5" in an article and concludes "that is why men are more anxious". Write two objections, one about the number and one about the conclusion.
 
+## 6. Acetylcholine and nicotine: directions the sources do not settle
+
+Acetylcholine appeared in Guide 1 as a neurotransmitter linked to memory and alertness (table in step 7). **Nicotine** is a substance that acts on one of acetylcholine's receptors, the nicotinic one, which is ionotropic (Guide 1, step 4). The project uses both, and the sources point in different directions:
+
+- **Model, acetylcholine in general.** The 2021 paper by [Coronel-Oliveros](https://doi.org/10.1371/journal.pcbi.1008737) (read in passages) treats more acetylcholine as more local inhibition and, therefore, more integration between regions. It is a modelling hypothesis.
+- **Model, nicotine.** [Coronel-Oliveros 2022/23](https://doi.org/10.1016/j.neuroimage.2022.119782) (version 4 of the preprint, read through an automatic summary of the page; the DOI came from OpenAlex) fitted 18 healthy smokers, with a 4 mg nicotine gum against placebo, and found that nicotine **reduces** global coupling and feedback inhibition, giving more segregation. The authors say nicotine is not a full pro-cholinergic drug, so the two directions are not a direct contradiction: they are scenarios with different substances and parameters. Adding the α4β2 receptor map to the model **did not improve the fit** (p = 0.4291 against uniform surrogates).
+- **EEG in people, nicotine.** Acute effect: less delta and theta, more beta and a higher dominant alpha frequency ([PMC2788071](https://pmc.ncbi.nlm.nih.gov/articles/PMC2788071); abstract). Withdrawal studies disagree about which bands change ([Foulds 2015](https://pubmed.ncbi.nlm.nih.gov/25491928/); abstract).
+- **EEG in people, acetylcholine.** Blocking the muscarinic receptor with scopolamine increases delta and theta and reduces alpha and beta ([Sci Rep 2017](https://doi.org/10.1038/s41598-017-06165-4); introduction, which cites earlier work). Donepezil, which raises acetylcholine by stopping it from being broken down, lowered alpha and beta in healthy older adults and, in a second experiment, raised delta ([PMC3169575](https://pmc.ncbi.nlm.nih.gov/articles/PMC3169575); abstract only). So the effect of **more** acetylcholine on the EEG is not the symmetric opposite of the effect of less: no clear direction.
+
+**What this says for the simulator:** for nicotine, the model today **lowers** the alpha peak (from 9.03 to 8.67 Hz from experimental rest) and the EEG of people points the other way (higher peak). The project records this as "disagrees" and does not hide it. Guide 7 shows how.
+
+**Analogy (not from the source):** it is like a sound equalizer where turning one knob up is not the same as turning another down. The analogy fails because here the knobs are different molecules, with different receptors.
+
+**What the sources do not say:** the size of the nicotine effect in each region, and whether the 4 mg gum resembles a cigarette. The EEG sources are from different populations and doses.
+
+**Test yourself:** why does "scopolamine slows the EEG" not allow the conclusion that "donepezil speeds the EEG"?
+
 ## Comprehension test and answer key
 
 Answer without looking at the text. If you get stuck, the point where you got stuck is the part to rewrite, and it is worth telling me which one it was.
@@ -114,6 +131,8 @@ Answer without looking at the text. If you get stuck, the point where you got st
   - **Step 1:** the two are differentiated by the path: the neurotransmitter acts locally, across the cleft, in milliseconds; the hormone travels through the blood and responds in seconds or more, up to about 48 hours in the case of some reproductive ones.
   - **Step 2:** the textbook states that oxytocin is made in the hypothalamus and released by the posterior pituitary, that it stimulates contractions in labor and is necessary for milk ejection; about bonding and love, it only says it "is thought to" contribute. The difference matters in the thesis because a hypothesis cannot be written as fact.
   - **Step 3:** the loud noise favors James-Lange or Cannon-Bard, depending on how you interpret the order; it does not prove either, because the textbook says the order is not clear and that the case depends on how you measure what came first.
+- Answer key for step 6
+  - **Step 6:** scopolamine blocks one receptor and donepezil raises the amount of acetylcholine by another route; they act on different parts of the system, and donepezil in healthy older adults lowered alpha and beta instead of speeding up the EEG.
 - Answer key for steps 4 and 5
   - **Step 4:** the ionotropic glutamate receptor is a channel that opens directly; mGlu5 activates a G protein (Gq) and the cell is adjusted from the inside. Whoever reads "more mGlu5" should not conclude "more excitation" without knowing what this adjustment does.
   - **Step 5:** one objection to the number: the 17% is of BPND, which mixes receptor, affinity and free fraction, measured in 74 young people. One objection to the conclusion: the study did not measure anxiety or feeling, and the abstract only points out that the difference may be relevant.
@@ -140,3 +159,9 @@ Limits:
 - For step 4, the description of mGlu5 does not come from an undergraduate textbook. If the thesis needs it, it is worth finding a textbook page to anchor it.
 - The analogies are mine and have their failure noted; do not cite them.
 - I am not a lay reader: mark where you get stuck.
+
+## Connections with the other guides
+
+- **Comes from:** Guide 1 (neurotransmitter, receptor, ionotropic and metabotropic).
+- **Continues in:** Guide 3 (what BPND, MRS and EEG are behind each number), Guide 4 (mGlu5 in borderline and GABA/glutamate in the four conditions) and Guide 7 (how a receptor density becomes a model parameter, and how nicotine and acetylcholine are checked against the EEG).
+- **New sources in step 6:** Coronel-Oliveros 2022/23, PMC2788071, Foulds 2015, Sci Rep 2017 and PMC3169575, all at abstract or passage level; check before citing.

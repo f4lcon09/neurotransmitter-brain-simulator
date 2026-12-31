@@ -8,7 +8,7 @@ Os Guias 1 a 3 deram as ferramentas: o que é um neurônio, uma sinapse, um rece
 
 Uma ressalva que vale para as quatro: os estudos abaixo comparam **grupos** em **uma medida indireta** (passo 1 do Guia 3). Nenhum deles diz como uma pessoa com a condição se sente, e nenhum permite apontar um neurotransmissor como “a causa” da condição. Quando um achado for explicado por um mecanismo, o guia diz se o mecanismo foi testado em humanos ou é hipótese.
 
-Todo o conteúdo vem do caderno de pesquisa, onde cada artigo está com DOI e nível de leitura. Eu não li artigos novos para este guia, e portanto o guia não tem mais certeza que o caderno. Os manuais abertos não têm página sobre essas condições que eu tenha lido; as definições de termos técnicos estão nos Guias 1 a 3.
+Todo o conteúdo vem do caderno de pesquisa, onde cada artigo está com DOI e nível de leitura. O corpo deste guia (passos 1 a 4) não traz leitura nova além do caderno; as atualizações das Rodadas 10 e 11, no fim, trazem leituras novas, com o nível de cada uma. O guia nunca tem mais certeza que o caderno. Os manuais abertos não têm página sobre essas condições que eu tenha lido; as definições de termos técnicos estão nos Guias 1 a 3.
 
 No caderno, a tabela de condições mais antiga ainda traz sínteses que as rodadas seguintes refinaram (por exemplo, para a bipolaridade). Neste guia vale o refinamento, e a tabela antiga é que precisa ser reconciliada.
 
@@ -107,7 +107,7 @@ Três regras valem para as quatro e são decisões de projeto minhas, para você
 2. Quando as fontes divergem (Down, bipolar), o simulador oferece os cenários lado a lado e nenhum é apresentado como o cérebro “real”.
 3. O simulador mostra como um parâmetro muda a atividade de um grupo de neurônios, e não afirma o que a pessoa sente (Guia 1, passo 8).
 
-Ainda faltam, segundo o caderno, o texto integral de vários resumos (Du 2023, Sublette 2026, Tseng 2024), uma checagem se há versão nova de artigos já citados e uma busca mais ampla de PET por sexo e fase do ciclo.
+Situação em 30/12/2026: Du 2023 é de acesso fechado e fica só no resumo (a fonte regional aberta é Thomson 2024, lida por inteiro). Sublette 2026 e Tseng 2024 seguem só no resumo. Continuam abertas uma checagem de versões novas de artigos já citados e uma busca mais ampla de PET por sexo e fase do ciclo.
 
 ## Teste de compreensão e gabarito
 
@@ -120,7 +120,7 @@ Ainda faltam, segundo o caderno, o texto integral de vários resumos (Du 2023, S
 
 ## Fontes e limites
 
-Todos os artigos abaixo vêm do caderno de pesquisa, com o nível de leitura marcado. Conferi no Crossref os 19 DOIs linkados (todos resolvem para o artigo citado, sem retratação registrada); os anos seguem o registro, que para alguns artigos é o da publicação online (Zhang consta como 2027 no número da revista, e aqui está como 2026). Não abri artigos novos para este guia.
+Todos os artigos abaixo vêm do caderno de pesquisa, com o nível de leitura marcado. Conferi no Crossref os 19 DOIs linkados (todos resolvem para o artigo citado, sem retratação registrada); os anos seguem o registro, que para alguns artigos é o da publicação online (Zhang consta como 2027 no número da revista, e aqui está como 2026). As atualizações das Rodadas 10 e 11, no fim, citam artigos abertos depois, cada um com o nível de leitura.
 
 - Autismo: [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728), [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) (só resumo), [Kubota 2025](https://doi.org/10.1038/s41380-025-03440-z) (trechos).
 - Down: [Lin 2016](https://doi.org/10.1016/j.nicl.2016.06.001), [Dekker 2017](https://doi.org/10.1016/j.dadm.2017.11.001), [Belbin 2020](https://doi.org/10.1186/s13024-020-00398-0) (nível de leitura não registrado); [Tan 2014](https://doi.org/10.1186/1866-1955-6-42), [Geiger 2024](https://doi.org/10.1016/j.nbd.2024.106643), [Goeldner 2022](https://doi.org/10.1186/s11689-022-09418-0), [Zorrilla de San Martín 2018](https://doi.org/10.1016/j.freeradbiomed.2017.10.002) (não lidos na íntegra).
@@ -140,3 +140,11 @@ Limites:
 - **Borderline:** o aumento de mGlu5 (18 %) de [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) é a **média** de várias regiões frontais e límbicas (pré-frontal, amígdala, ínsula, cingulado). O artigo não dá um valor por região, então não dá para colocar o efeito numa região só.
 - **Ondas cerebrais esperadas (EEG), por condição:** no autismo, menos alfa relativo e mais gama ([Neo 2023](https://doi.org/10.1038/s41398-023-02681-2)); no bipolar, mais potência em várias bandas e alfa que varia entre estudos; na síndrome de Down, um espectro mais lento ([Hamburg 2021](https://doi.org/10.1186/s11689-021-09392-z)); no borderline, menos alfa e mais ondas lentas. Todos são médias de grupo com muita variação entre estudos, não regras para uma pessoa, e nenhum é diagnóstico.
 - **Do químico ao modelo:** ainda não há fórmula publicada que converta a quantidade de GABA ou glutamato medida por MRS em um parâmetro do nosso modelo. Os 20 % usados nos cenários são hipótese nossa.
+
+## Atualização da Rodada 11 (2026-12-30): idade, bipolar em números absolutos, sono, nicotina e acetilcolina
+
+- **O que isso muda em cada condição:** nada muda nos achados de cada condição acima; o que muda é **como comparar com o modelo**. O EEG de cada condição só pode ser comparado com o simulador se a medida for a mesma. O simulador calcula a **fatia relativa** de cada banda (delta 1 a 4 Hz, teta 4 a 8, alfa 8 a 13, beta 13 a 30, gama 30 a 45), e muitos estudos publicam potência **absoluta** (ver o Guia 3, fim).
+- **Bipolar:** em [Su 2024](https://doi.org/10.3389/fnins.2024.1424666) (tabela 4 lida no texto completo), 10 estudos, qualidade média 5,6 de 9, a potência é na maior parte **absoluta**. O alfa cai em 4 estudos, sobe em 4 e não muda em 2; delta, beta e gama sobem na maioria. Para fatias relativas, não há direção clara.
+- **Infância e adolescência (para a ponte com o Guia 7):** o pico alfa sobe com a idade e a potência relativa vai para frequências mais altas, com queda de delta e teta ([Miskovic 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4554821), resumo; [Cellier 2021](https://doi.org/10.1016/j.dcn.2021.100969), resumo, 96 pessoas de 3 a 24 anos: depois de separar o sinal aperiódico, o que sobe é a frequência do pico, não a potência). Em MEG de 9 a 17 anos, nos meninos, delta e teta caem e beta e gama sobem ([Cerebral Cortex 2022](https://doi.org/10.1093/cercor/bhac023), resumo).
+- **Sono profundo, nicotina e acetilcolina:** são estados e substâncias, e não condições; estão no Guia 2, passo 6, e no Guia 7.
+- **Adultos saudáveis:** não achei fonte com tabela numérica das fatias de banda. A solução proposta é calcular nós mesmos num conjunto aberto (LEMON, [Babayan 2019](https://doi.org/10.1038/sdata.2018.308)); ainda não foi feito.

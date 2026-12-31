@@ -75,7 +75,7 @@ A mensagem não fica na fenda. Pela mesma página, o neurotransmissor sai de lá
 
 É aqui que entram os medicamentos que o seu caderno de pesquisa menciona. O [OpenStax Psicologia 3.2](https://openstax.org/books/psychology-2e/pages/3-2-cells-of-the-nervous-system) diz que os inibidores de recaptação não ligam em receptores: eles impedem o neurotransmissor de ser recolhido, e ele fica ativo na sinapse por mais tempo. Os exemplos que a página dá são os ISRS (inibidores seletivos da recaptação de serotonina), como Prozac, Paxil e Zoloft, usados na depressão.
 
-**O que os manuais não dizem:** o A&P não dá o tempo da transmissão em milissegundos, e nenhum dos dois detalha o que cada neurotransmissor faz no comportamento além de uma tabela resumida (passo 7). A palavra **ocitocina** não aparece em nenhuma das duas páginas, e por isso a ocitocina fica fora deste guia até eu ter uma fonte de manual para ela.
+**O que os manuais não dizem:** o A&P não dá o tempo da transmissão em milissegundos, e nenhum dos dois detalha o que cada neurotransmissor faz no comportamento além de uma tabela resumida (passo 7). A palavra **ocitocina** não aparece em nenhuma das duas páginas, e por isso a ocitocina fica fora deste guia; ela é tratada no Guia 2, passo 2, com o manual de Anatomia 17.3.
 
 **Teste a si mesmo:** se uma droga bloqueia a recaptação da serotonina, o que acontece com a quantidade de serotonina na fenda, e por que isso não é o mesmo que a droga “fabricar” serotonina?
 
@@ -96,9 +96,9 @@ O efeito de cada ligante na voltagem da célula é descrito assim na página:
 
 **Analogia (não é da fonte):** o neurotransmissor é a mesma chave e o receptor é a porta em que ela entra: numa porta ela acende a luz (excita), noutra liga o ar condicionado (inibe). A analogia falha porque a chave não muda a forma, enquanto uma mesma molécula realmente se liga a receptores de famílias diferentes.
 
-**Isto é a base da pergunta que você fez sobre “mGlu5 17% maior em homens”.** mGlu5 é um receptor metabotrópico de glutamato, o que quer dizer: ele não é o canal rápido do glutamato, é um receptor que ajusta a célula por dentro. Uma diferença de 17% diz que há mais desse receptor disponível (ou que ele se liga diferente ao traçador usado na medida), e não diz sozinha o que a pessoa sente. O guia 2 desmonta essa leitura passo a passo.
+**Isto é a base da pergunta que você fez sobre “mGlu5 17% maior em homens”.** mGlu5 é um receptor metabotrópico de glutamato, o que quer dizer: ele não é o canal rápido do glutamato, é um receptor que ajusta a célula por dentro. Uma diferença de 17% diz que há mais desse receptor disponível (ou que ele se liga diferente ao traçador usado na medida), e não diz sozinha o que a pessoa sente. O Guia 2, passos 4 e 5, desmonta essa leitura passo a passo.
 
-**O que o manual não diz:** o A&P não explica como cada tipo de receptor é escolhido para cada neurotransmissor além da imagem de chave e fechadura, e não amarra os íons do PEPS e do PIPS a nomes específicos. A caracterização do mGlu5 como metabotrópico é conhecimento meu e ainda não tem página de manual aqui; vou ancorá-la no guia 2.
+**O que o manual não diz:** o A&P não explica como cada tipo de receptor é escolhido para cada neurotransmissor além da imagem de chave e fechadura, e não amarra os íons do PEPS e do PIPS a nomes específicos. A caracterização do mGlu5 como metabotrópico não vem de manual de graduação; o Guia 2, passo 4, a ancora em duas revisões de farmacologia (que não são manuais).
 
 **Teste a si mesmo:** por que dizer “GABA é o neurotransmissor que acalma” é incompleto? E, usando a dopamina, explique como a mesma molécula pode ter efeitos opostos.
 
@@ -129,11 +129,11 @@ Três avisos importantes, todos vindos do caderno de pesquisa e não de manual:
 - **A inclinação 1/f do EEG** (a forma como a potência cai com a frequência) é usada como indicador de E/I, mas o caderno registra uma revisão que não a considera previsor confiável, e o estado de vigília confunde a medida.
 - **O PET** mede receptores disponíveis e como o traçador se liga, e não a quantidade de neurotransmissor nem o que a pessoa sente.
 
-Nenhuma dessas três frases é fato de manual; as fontes e as condições de cada uma estão no [caderno de pesquisa](00-caderno-de-pesquisa.md), nas seções de MRS/E-I e de fundamentos, e o guia 3 as reescreve com mais calma.
+Nenhuma dessas três frases é fato de manual; as fontes e as condições de cada uma estão no [caderno de pesquisa](00-caderno-de-pesquisa.md), nas seções de MRS/E-I e de fundamentos, e os Guias 3 (como medir) e 7 (o modelo e seus limites) as reescrevem com mais calma.
 
 **Analogia (não é da fonte):** pense num cruzamento com vários semáforos: se quase todos ficam verdes o trânsito dispara, se quase todos ficam vermelhos ele pára, e o que importa é a proporção. A analogia falha porque os semáforos do cérebro não são dois grupos fixos: o efeito depende do receptor (passo 4) e da soma (passo 5).
 
-**O que ainda não tem fonte de manual aqui:** a definição de E/I, o que são massas neurais e o porquê de o simulador usar equações para grupos e não para neurônios isolados. Vou ancorar isso no guia 3.
+**Onde isso continua:** o Guia 3, passo 5, define E/I e mostra por que ele é medido de forma indireta; o Guia 7 explica o que é uma massa neural e por que o simulador usa equações para grupos de neurônios e não para neurônios isolados. Nenhum dos dois é fato de manual: vêm de artigos, com o nível de leitura marcado.
 
 **Teste a si mesmo:** se duas pessoas têm o mesmo nível medido de glutamato, por que isso não garante o mesmo E/I? (Dica: releia os passos 4 e 5.)
 
@@ -155,7 +155,7 @@ A mesma página define **agonista** (imita um neurotransmissor no receptor) e **
 
 **Leia a tabela com cuidado.** A coluna da direita é o resumo de um manual introdutório e não um mapa de causa e efeito: um sentimento não vem de uma só molécula, e o caderno de pesquisa mostra que mesmo as medidas mais usadas (PET, MRS, EEG) são indiretas.
 
-**O que o manual não diz:** a página não cobre ocitocina nem qualquer neurotransmissor fora destes sete, e não explica como a beta-endorfina ou os outros agem no nível molecular. Também não liga regiões do cérebro a emoções. O exemplo completo de uma emoção (por exemplo, medo, das regiões ao corpo) ainda não tem fonte de manual aqui, e eu não o escrevi de memória; ele entra no guia 2 depois de eu ler e citar uma página de manual sobre o sistema límbico e as respostas do corpo.
+**O que o manual não diz:** a página não cobre ocitocina nem qualquer neurotransmissor fora destes sete, e não explica como a beta-endorfina ou os outros agem no nível molecular. Também não liga regiões do cérebro a emoções. O exemplo completo de uma emoção, o medo, das regiões ao corpo, está no Guia 2, passo 3, com páginas de manual.
 
 **Teste a si mesmo:** a tabela diz que dopamina e serotonina estão ambas ligadas a humor e a menos apetite. O que isso permite concluir sobre a sensação de prazer de uma pessoa, e o que não permite?
 
@@ -168,7 +168,7 @@ O que os passos 1 a 7 deixam de pé, por ordem:
 1. Os manuais descrevem **mecanismos** (pulso, sinapse, receptor, soma) e uma tabela de **efeitos possíveis**. Falta o meio do caminho: como milhões de somas viram uma emoção.
 2. As medidas que o projeto usa (PET, MRS, EEG) enxergam **receptores, substâncias e ondas**, e não neurotransmissor liberado nem sentimento. O caderno detalha cada limite.
 3. Os números de condições (autismo, bipolaridade, borderline, síndrome de Down) vêm de poucos estudos, de amostras pequenas e, no caso da síndrome de Down, de medidas indiretas e de camundongos. O caderno marca a profundidade de leitura de cada um.
-4. A ocitocina, que a sua pergunta inicial citou, ainda não tem fonte de manual neste guia, e o caderno não achou um traçador de PET validado para ela em humanos (limite da minha busca, e não prova de que não existe).
+4. A ocitocina, que a sua pergunta inicial citou, tem fonte de manual no Guia 2, passo 2 (ligada a parto e leite; sobre vínculo o manual só diz que ela "é tida como" contribuinte). O caderno não achou um traçador de PET validado para ela em humanos (limite da minha busca, e não prova de que não existe).
 
 Para o simulador isso quer dizer: ele vai mostrar como mudanças em parâmetros (por exemplo, a força com que as entradas pesam na soma) mudam a atividade de grupos de neurônios, e não vai afirmar o que alguém sente. Essa é uma decisão de projeto minha, para você aceitar ou mudar.
 
@@ -213,7 +213,7 @@ Responda sem olhar o texto e depois confira. O gabarito resume o que cada passo 
 | Agonista e antagonista | Quem imita um neurotransmissor no receptor, ou o bloqueia | 7 |
 | E/I | Equilíbrio entre excitação e inibição de uma região | 6 |
 
-Termos como ganho, afinidade, BPND, espectro de potência e voxel entram no guia 3, junto com as medidas (PET, MRS, EEG).
+Termos como ganho, afinidade, BPND, espectro de potência e voxel entram no Guia 3, junto com as medidas (PET, MRS, EEG).
 
 ## Fontes e limites
 
@@ -230,5 +230,5 @@ Limites do guia, em uma lista só:
 
 - Cada “o que o manual não diz” lista o que uma página calou; isso não prova que o assunto não está em outro capítulo do mesmo livro.
 - As analogias são minhas e têm a falha anotada; não cite nenhuma no TCC.
-- Os passos 6 e 8 dependem do caderno de pesquisa, e não de manual; o guia 3 vai refazê-los com fonte.
+- Os passos 6 e 8 dependem do caderno de pesquisa, e não de manual; os Guias 3 e 7 os refazem com fonte de artigo.
 - Eu não sou um leitor leigo de verdade: a revisão dos pontos de dificuldade só vale com a sua leitura. Marque onde travar.

@@ -87,7 +87,7 @@ O número vem de um estudo de PET: [Smart et al. 2019](https://doi.org/10.1007/s
 
 1. **Quem foi medido:** 74 voluntários saudáveis, 25 homens e 49 mulheres, com idade média de 20 anos. O grupo é pequeno e jovem, e tem quase o dobro de mulheres.
 2. **O que foi medido:** a ligação de um traçador radioativo, o [11C]ABP688, que se prende ao mGlu5. A medida é o **BPND** (potencial de ligação não deslocável), calculado como fND × (Bavail / KD) no resumo.
-3. **O que a fórmula quer dizer em palavras:** Bavail é a quantidade de receptor disponível para o traçador; KD é o quão firme o traçador se prende (uma afinidade); fND é a fração do traçador livre no tecido. O BPND sobe se houver mais receptor disponível, ou se a ligação for mais firme, ou se mudar a fração livre. Ele não diz sozinho qual dessas três coisas mudou.
+3. **O que a fórmula quer dizer em palavras:** Bavail é a quantidade de receptor disponível para o traçador; KD é o quão firme o traçador se prende (uma afinidade); fND é a fração do traçador livre no tecido. O BPND sobe se houver mais receptor disponível, ou se a ligação for mais firme, ou se mudar a fração livre. Ele não diz sozinho qual dessas três coisas mudou. (O Guia 3, passo 3, explica o BPND com mais calma.)
 4. **O resultado:** o BPND foi maior em homens que em mulheres no córtex pré-frontal (p < 0,01), no estriado (p < 0,001) e no hipocampo (p < 0,05), e o BPND do cérebro inteiro foi 17% maior em homens. Não houve relação com a fase do ciclo menstrual nas mulheres.
 5. **A conclusão dos autores:** a disponibilidade de ligação do mGlu5 medida por esse PET é maior em homens saudáveis, o que provavelmente é uma fonte de variabilidade nos estudos com esse traçador e é relevante para diferenças de sexo no comportamento e em transtornos.
 
@@ -106,6 +106,23 @@ O caderno de pesquisa tem a leitura dos outros estudos do mesmo tipo, entre eles
 
 **Teste a si mesmo:** uma amiga lê “homens têm 17% mais mGlu5” numa matéria e conclui “por isso homens são mais ansiosos”. Escreva duas objeções, uma sobre o número e uma sobre a conclusão.
 
+## 6. Acetilcolina e nicotina: direções que as fontes não resolvem
+
+A acetilcolina apareceu no Guia 1 como neurotransmissor ligado a memória e alerta (tabela do passo 7). A **nicotina** é uma substância que age num dos receptores da acetilcolina, o nicotínico, que é ionotrópico (Guia 1, passo 4). O projeto usa os dois, e as fontes apontam em direções diferentes:
+
+- **Modelo, acetilcolina em geral.** O artigo de 2021 de [Coronel-Oliveros](https://doi.org/10.1371/journal.pcbi.1008737) (lido por trechos) trata mais acetilcolina como mais inibição local e, por isso, mais integração entre regiões. É uma hipótese de modelagem.
+- **Modelo, nicotina.** [Coronel-Oliveros 2022/23](https://doi.org/10.1016/j.neuroimage.2022.119782) (versão 4 do preprint, lida por resumo automático da página; o DOI veio do OpenAlex) ajustou 18 fumantes saudáveis, com goma de 4 mg de nicotina contra placebo, e achou que a nicotina **reduz** o acoplamento global e a inibição de retorno, o que dá mais segregação. Os autores dizem que a nicotina não é um fármaco pró-colinérgico completo, então as duas direções não são contradição direta: são cenários com substâncias e parâmetros diferentes. Colocar o mapa de receptor α4β2 no modelo **não melhorou o ajuste** (p = 0,4291 contra substitutos uniformes).
+- **EEG em pessoas, nicotina.** Efeito agudo: menos delta e teta, mais beta e frequência dominante do alfa mais alta ([PMC2788071](https://pmc.ncbi.nlm.nih.gov/articles/PMC2788071); resumo). Estudos de privação divergem sobre quais bandas mudam ([Foulds 2015](https://pubmed.ncbi.nlm.nih.gov/25491928/); resumo).
+- **EEG em pessoas, acetilcolina.** Bloquear o receptor muscarínico com escopolamina aumenta delta e teta e reduz alfa e beta ([Sci Rep 2017](https://doi.org/10.1038/s41598-017-06165-4); introdução, que cita trabalhos anteriores). A donepezila, que aumenta a acetilcolina ao impedir que ela seja quebrada, reduziu alfa e beta em adultos mais velhos saudáveis e, num segundo experimento, aumentou delta ([PMC3169575](https://pmc.ncbi.nlm.nih.gov/articles/PMC3169575); só resumo). Portanto o efeito de **mais** acetilcolina no EEG não é o inverso simétrico do efeito de menos: sem direção clara.
+
+**O que isso diz para o simulador:** para a nicotina, o modelo hoje **baixa** o pico alfa (de 9,03 para 8,67 Hz a partir do repouso experimental) e o EEG de pessoas aponta o contrário (pico mais alto). O projeto registra isso como "discorda", e não esconde. O Guia 7 mostra como.
+
+**Analogia (não é da fonte):** é como um equalizador de som em que girar um botão para cima não é o mesmo que girar outro para baixo. A analogia falha porque aqui os botões são moléculas diferentes, com receptores diferentes.
+
+**O que as fontes não dizem:** o tamanho do efeito da nicotina em cada região, e se os 4 mg da goma se parecem com um cigarro. As fontes de EEG são de populações e doses diferentes.
+
+**Teste a si mesmo:** por que "escopolamina deixa o EEG mais lento" não permite concluir que "donepezila deixa o EEG mais rápido"?
+
 ## Teste de compreensão e gabarito
 
 Responda sem olhar o texto. Se travar, o ponto em que travou é o trecho a reescrever, e vale me dizer qual foi.
@@ -114,6 +131,8 @@ Responda sem olhar o texto. Se travar, o ponto em que travou é o trecho a reesc
   - **Passo 1:** os dois se diferenciam pelo caminho: o neurotransmissor age de forma local, pela fenda, em milissegundos; o hormônio viaja pelo sangue e responde em segundos ou mais, até cerca de 48 horas no caso de alguns reprodutivos.
   - **Passo 2:** o manual afirma que a ocitocina é feita no hipotálamo e liberada pela hipófise posterior, que estimula contrações no parto e é necessária para a ejecção do leite; sobre vínculo e amor, ele só diz que ela “é tida como” contribuinte. A diferença importa no TCC porque uma hipótese não pode ser escrita como fato.
   - **Passo 3:** o barulho forte favorece James-Lange ou Cannon-Bard, conforme você interprete a ordem; não prova nenhuma, porque o manual diz que a ordem não é clara e que o caso depende de como se mede o que veio primeiro.
+- Gabarito do passo 6
+  - **Passo 6:** a escopolamina bloqueia um receptor e a donepezila aumenta a quantidade de acetilcolina por outro caminho; mexem em partes diferentes do sistema, e a donepezila, em adultos mais velhos saudáveis, reduziu alfa e beta em vez de acelerar o EEG.
 - Gabarito dos passos 4 e 5
   - **Passo 4:** o receptor ionotrópico de glutamato é um canal que abre direto; o mGlu5 ativa uma proteína G (Gq) e a célula é ajustada por dentro. Quem lê “mais mGlu5” não deve concluir “mais excitação” sem saber o que esse ajuste faz.
   - **Passo 5:** uma objeção ao número: o 17% é do BPND, que mistura receptor, afinidade e fração livre, medido em 74 jovens. Uma objeção à conclusão: o estudo não mediu ansiedade nem sentimento, e o resumo só aponta que a diferença pode ser relevante.
@@ -140,3 +159,9 @@ Limites:
 - Para o passo 4, a descrição do mGlu5 não vem de manual de graduação. Se o TCC precisar, vale achar uma página de livro-texto para ancorar.
 - As analogias são minhas e têm a falha anotada; não as cite.
 - Eu não sou um leitor leigo: marque onde travar.
+
+## Conexões com os outros guias
+
+- **Vem de:** Guia 1 (neurotransmissor, receptor, ionotrópico e metabotrópico).
+- **Segue em:** Guia 3 (o que é BPND, MRS e EEG por trás de cada número), Guia 4 (mGlu5 no borderline e GABA/glutamato nas quatro condições) e Guia 7 (como uma densidade de receptor vira parâmetro do modelo, e como a nicotina e a acetilcolina são checadas contra o EEG).
+- **Fontes novas do passo 6:** Coronel-Oliveros 2022/23, PMC2788071, Foulds 2015, Sci Rep 2017 e PMC3169575, todas em nível de resumo ou trechos; confira antes de citar.

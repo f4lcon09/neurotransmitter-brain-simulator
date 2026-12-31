@@ -8,7 +8,7 @@ Guides 1 to 3 gave the tools: what a neuron, a synapse and a receptor are, and h
 
 A caveat that holds for all four: the studies below compare **groups** on **an indirect measure** (step 1 of Guide 3). None of them says how a person with the condition feels, and none lets you point to a neurotransmitter as "the cause" of the condition. When a finding is explained by a mechanism, the guide says whether the mechanism was tested in humans or is a hypothesis.
 
-All the content comes from the research notebook, where each article has its DOI and reading level. I did not read new articles for this guide, and therefore the guide is no more certain than the notebook. The open textbooks have no page on these conditions that I have read; the definitions of technical terms are in Guides 1 to 3.
+All the content comes from the research notebook, where each article has its DOI and reading level. The body of this guide (steps 1 to 4) brings no new reading beyond the notebook; the Round 10 and 11 updates at the end bring new readings, with the level of each. The guide is never more certain than the notebook. The open textbooks have no page on these conditions that I have read; the definitions of technical terms are in Guides 1 to 3.
 
 In the notebook, the oldest table of conditions still carries syntheses that later rounds refined (for example, for bipolar disorder). In this guide the refinement holds, and the old table is what needs to be reconciled.
 
@@ -107,7 +107,7 @@ Three rules hold for all four and are project decisions of mine, for you to acce
 2. When sources diverge (Down syndrome, bipolar), the simulator offers the scenarios side by side and none is presented as the "real" brain.
 3. The simulator shows how a parameter changes the activity of a group of neurons, and does not claim what the person feels (Guide 1, step 8).
 
-Still missing, according to the notebook, are the full text of several abstracts (Du 2023, Sublette 2026, Tseng 2024), a check on whether there are new versions of articles already cited, and a wider search of PET by sex and menstrual cycle phase.
+Status on Dec 30, 2026: Du 2023 is closed access and stays at abstract level (the open regional source is Thomson 2024, read in full). Sublette 2026 and Tseng 2024 remain abstract only. Still open: a check for new versions of articles already cited and a wider search of PET by sex and menstrual cycle phase.
 
 ## Comprehension test and answer key
 
@@ -120,7 +120,7 @@ Still missing, according to the notebook, are the full text of several abstracts
 
 ## Sources and limits
 
-All the articles below come from the research notebook, with the reading level marked. I checked at Crossref the 19 linked DOIs (all resolve to the article cited, with no retraction recorded); the years follow the record, which for some articles is that of the online publication (Zhang is listed as 2027 in the journal issue, and here it is given as 2026). I did not open new articles for this guide.
+All the articles below come from the research notebook, with the reading level marked. I checked at Crossref the 19 linked DOIs (all resolve to the article cited, with no retraction recorded); the years follow the record, which for some articles is that of the online publication (Zhang is listed as 2027 in the journal issue, and here it is given as 2026). The Round 10 and 11 updates at the end cite articles opened later, each with its reading level.
 
 - Autism: [Thomson 2024](https://doi.org/10.1016/j.neubiorev.2024.105728), [Du 2023](https://doi.org/10.1038/s41380-023-02079-y) (abstract only), [Kubota 2025](https://doi.org/10.1038/s41380-025-03440-z) (passages).
 - Down syndrome: [Lin 2016](https://doi.org/10.1016/j.nicl.2016.06.001), [Dekker 2017](https://doi.org/10.1016/j.dadm.2017.11.001), [Belbin 2020](https://doi.org/10.1186/s13024-020-00398-0) (reading level not recorded); [Tan 2014](https://doi.org/10.1186/1866-1955-6-42), [Geiger 2024](https://doi.org/10.1016/j.nbd.2024.106643), [Goeldner 2022](https://doi.org/10.1186/s11689-022-09418-0), [Zorrilla de San Martín 2018](https://doi.org/10.1016/j.freeradbiomed.2017.10.002) (not read in full).
@@ -140,3 +140,11 @@ Limits:
 - **Borderline:** the mGlu5 increase (18 %) in [Davis 2025](https://doi.org/10.1016/j.bpsc.2024.11.014) is the **average** over several frontal and limbic regions (prefrontal, amygdala, insula, cingulate). The paper gives no per-region value, so the effect cannot be pinned to one region.
 - **Expected brain waves (EEG) by condition:** autism, lower relative alpha and higher gamma ([Neo 2023](https://doi.org/10.1038/s41398-023-02681-2)); bipolar, more power in several bands and alpha that varies across studies; Down syndrome, a slower spectrum ([Hamburg 2021](https://doi.org/10.1186/s11689-021-09392-z)); borderline, less alpha and more slow waves. All are group averages with much variation between studies, not rules for one person, and none is a diagnosis.
 - **From chemistry to the model:** no published formula yet converts the amount of GABA or glutamate measured by MRS into a parameter of our model. The 20 % used in the scenarios is our hypothesis.
+
+## Update of Round 11 (2026-12-30): age, bipolar in absolute numbers, sleep, nicotine and acetylcholine
+
+- **What this changes in each condition:** nothing changes in the findings for each condition above; what changes is **how to compare with the model**. The EEG of each condition can only be compared with the simulator if the measure is the same. The simulator computes the **relative share** of each band (delta 1 to 4 Hz, theta 4 to 8, alpha 8 to 13, beta 13 to 30, gamma 30 to 45), and many studies publish **absolute** power (see the end of Guide 3).
+- **Bipolar:** in [Su 2024](https://doi.org/10.3389/fnins.2024.1424666) (Table 4 read in full text), 10 studies, mean quality 5.6 of 9, power is mostly **absolute**. Alpha falls in 4 studies, rises in 4 and does not change in 2; delta, beta and gamma rise in most. For relative shares, there is no clear direction.
+- **Childhood and adolescence (bridge to Guide 7):** the alpha peak rises with age and relative power moves to higher frequencies, with delta and theta falling ([Miskovic 2015](https://pmc.ncbi.nlm.nih.gov/articles/PMC4554821), abstract; [Cellier 2021](https://doi.org/10.1016/j.dcn.2021.100969), abstract, 96 people aged 3 to 24: after separating the aperiodic signal, what rises is the peak frequency, not the power). In MEG at 9 to 17 years, in boys, delta and theta fall and beta and gamma rise ([Cerebral Cortex 2022](https://doi.org/10.1093/cercor/bhac023), abstract).
+- **Deep sleep, nicotine and acetylcholine:** these are states and substances, not conditions; they are in Guide 2, step 6, and in Guide 7.
+- **Healthy adults:** I found no source with a numeric table of band shares. The proposed solution is to compute them ourselves on an open dataset (LEMON, [Babayan 2019](https://doi.org/10.1038/sdata.2018.308)); not done yet.
