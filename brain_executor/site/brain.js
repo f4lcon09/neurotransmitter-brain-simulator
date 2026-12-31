@@ -224,8 +224,8 @@ class Brain {
   range(mesh, from, list) { const gl = this.gl; gl.bindVertexArray(mesh.vao); for (const r of list) if (from[r+1] > from[r]) gl.drawElements(gl.TRIANGLES, from[r+1] - from[r], gl.UNSIGNED_INT, from[r] * 4) }
   whole(mesh) { const gl = this.gl; gl.bindVertexArray(mesh.vao); gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0) }
   get theme() { return document.documentElement.dataset.theme }
-  // The wide stage of the cover has room for a larger brain.
-  tall(most) { const b = this.box; if (b.dataset.brain === "cover" && b.clientWidth > b.clientHeight * 1.5) most = Math.max(most, 1.42); return most - (most - 1) * Math.sin(this.view.pitch) ** 2 } // seen from above or below, its length needs the height
+  // The wide stage of the cover has room for a larger brain; the dark one leans and swings, so a little less.
+  tall(most) { const b = this.box; if (b.dataset.brain === "cover" && b.clientWidth > b.clientHeight * 1.5) most = Math.max(most, this.theme === "light" ? 1.42 : 1.34); return most - (most - 1) * Math.sin(this.view.pitch) ** 2 } // seen from above or below, its length needs the height
   // On a phone the small map sits in the top corner, so a part alone gives it room.
   scale(w, h) { const v = this.view, m = this.map, room = m?.clientWidth && !m.offsetTop ? .9 + .1 * v.rest : 1; return .475 * room * Math.min(w, h * this.tall(v.tall)) * (1 - .52 * v.open) * v.zoom / v.span }
   // Same move as the vertex shader: opening turns each half so that its inner side faces the viewer.
