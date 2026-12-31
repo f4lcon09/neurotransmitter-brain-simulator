@@ -89,3 +89,5 @@
 - 2026-12-31 (chat Claude): confirmed for 021/022. `data/schaefer` in the Hansen repo is a 100x100 symmetric 0-1 weighted network (22.7% density) consistent with the paper's consensus network; source people only by the paper's statement. FreeSurfer Part B read from LICENSE.txt: the prefaced sentence is required in every copy. Code untouched.
 
 - 2026-12-31 (chat Claude): Hansen LICENSE.md read in full (437 lines): CC BY-NC-SA 4.0 legal code, no added terms found; not diffed against the official text. Correction appended to `021-answer.md`. Code untouched.
+
+- 2026-12-31 (chat Claude): Vinicios approved using Hansen 2022 and the other open-license data openly. Conditions recorded at the end of `021-answer.md` (credit, modification note, derived data under CC BY-NC-SA 4.0, original code/text licensed separately). Code untouched.
