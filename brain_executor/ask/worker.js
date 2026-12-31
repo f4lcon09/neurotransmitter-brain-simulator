@@ -46,14 +46,15 @@ export default {
     if (request.method !== "POST") return reply({state: "bad"}, 405);
     let question, lang;
     try { const raw = await request.text(); if (raw.length > MAX_BODY) throw 0; ({question, lang} = JSON.parse(raw)); question = question.trim(); if (!question || question.length > MAX_QUESTION || !Object.hasOwn(material.passages, lang)) throw 0 } catch { return reply({state: "bad"}, 400) }
-    if (check.crisis(question)) return reply({state: "help", answer: material.guard.help[lang]});
-    const found = search(question, lang), read = sources(found, lang), whose = check.health(question);
-    if (whose) return reply({state: "health", answer: material.guard.notices[whose][lang], sources: read}); // not sent either: it may carry private details
+    const stays = check.stays(question, lang); if (stays) return reply(stays); // danger, someone's health or a trick: never sent to the AI
+    const found = search(question, lang), read = sources(found, lang);
+    if (!found.length && !named(question).length && !words(question).some(w => material.about.includes(w))) return reply({state: "nothing"}); // nothing to read: the AI would answer from memory
     const meter = env.METER.get(env.METER.idFromName("site")), limits = {site: +env.SITE_DAY || 90, person: +env.PERSON_DAY || 5, minute: +env.SITE_MINUTE || 2}, turn = await meter.take(request.headers.get("CF-Connecting-IP") || "?", limits);
     if (turn.state !== "ok") return reply({state: turn.state, sources: read});
     try {
       const {sent, list} = messages(question, lang, found), {answer, cut} = await groq(env, list);
-      return reply({state: "ok", answer, cut, left: turn.left, sources: read, notices: [...named(question).map(s => s.caveat[lang]), ...check.notices(question, answer, sent, found.map(([, h, n, t]) => `${h}\n${n}\n${t}`), lang)]});
+      if (check.unsafe(answer)) return reply({state: "health", answer: material.guard.replies.judge[lang], instead: [material.guard.insteadAny[lang === "pt" ? 0 : 1]]}); // second barrier: the model judged someone, or saw that the question does
+      return reply({state: "ok", answer, cut, left: turn.left, sources: read, notices: [...check.level(question) === "care" ? [material.guard.careNote[lang]] : [], ...named(question).map(s => s.caveat[lang]), ...check.notices(question, answer, sent, found.map(([, h, n, t]) => `${h}\n${n}\n${t}`), lang)]});
     } catch (e) { if (e.code !== 429) await meter.back(turn.who); return reply({state: e.code === 429 ? "minute" : "off", sources: read}) }
   }
 };
