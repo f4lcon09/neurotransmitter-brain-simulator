@@ -38,6 +38,9 @@ def main():
     d.add_argument("--out", type=Path, default=Path("output"))
     k = sub.add_parser("ask-build", help="monta a IA pública em output/ask / builds the public assistant")
     k.add_argument("--out", type=Path, default=Path("output"))
+    e = sub.add_parser("lemon", help="mede o EEG aberto de 40 pessoas (2,2 GB) / measures the open EEG of 40 people")
+    e.add_argument("--data", type=Path, required=True, help="pasta dos EEGs, fora do repositório / EEG folder, outside the repository")
+    e.add_argument("--out", type=Path, default=Path("output"))
     q = sub.add_parser("ask", help="pergunta à IA (Groq) / asks the AI (Groq)")
     q.add_argument("question")
     q.add_argument("--lang", choices=("pt", "en"), default="pt")
@@ -57,6 +60,12 @@ def main():
         except AssistantError as error:
             parser.error(str(error))
         print(r["answer"], *r["notices"], *r["sources"], sep="\n")
+        return
+    if args.command == "lemon":
+        from . import lemon
+        lemon.fetch(args.data)
+        lemon.measure(args.data, args.out)
+        print(f"Pronto / done: {args.out / 'people.json'}")
         return
     if args.command in ("site", "ask-build"):
         from . import ask_build, site_build

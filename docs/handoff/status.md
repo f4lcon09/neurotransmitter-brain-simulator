@@ -101,3 +101,10 @@
 - 2026-12-31 02:09 (Claude Code, design session): answer 023 and the reading audit applied to texts, credits and data license of the demo; assistant package rebuilt with the updated guides. One difference from audit H about the license of the brain shape. Details: `026-public-assistant.md`.
 - 2026-12-31 02:53 (Claude Code, design session): Vinicios chose the MIT license for the code (`LICENSE`, scope in the README). Texts and guides have no license yet; derived data stay CC BY-NC-SA 4.0. Names with guide lines are now allowed on the dark cover, as asked by the visual session.
 - 2026-12-31 03:32 (Claude Code, design session): visual touches joined to the design branch with the approval of Vinicios (new light theme, same cover in both themes); a blank Method page fixed. Details: `025-visual-touches.md`.
+
+- 2026-12-31 02:52 (Claude Code): measured the open LEMON EEG of 40 young adults (`lemon` command). Alpha share, eyes closed: 44% in people (highest 76%), 95% in the model; peak 10.0 against 9.0 Hz. Model and demo unchanged. Tests pass. Report and three requests: `027-people-at-rest-lemon.md`.
+
+## 2026-12-31 (chat Claude) — LEMON EC download and terms read from real text
+- LEMON EEG_Preprocessed eyes-closed (EC) downloaded to the user's disk `D:\Claudinho\LEMON\EEG_preprocessed_EC`: 203 subjects, `.set` + `.fdt` each (406 files, 5698 MB). All 406 file sizes match the remote Content-Length (S3 HEAD). Also `Participants_MPILMBB_LEMON.csv` and `EEG_Info`. EO not downloaded. `name_match.csv` NOT downloaded and must not be used. Data stay on the user's machine, not in this repo.
+- New `docs/handoff/audits/audit-J-terms-real-text.md`: HCP terms read from the real page (9 items, literal acknowledgement sentence); LEMON: INDI page says PDDL, paper CC BY 4.0, no terms-of-use clause found in the Usage Notes. The earlier claim "users agree to terms of data use" and "CC0 for metadata" is NOT confirmed from real text; treat as unconfirmed.
+- Open for the user: accepting the HCP terms is his decision. Reading of Le 2026, Williams 2023 and Schaefer 2018 in real text is in progress (audit-I).
