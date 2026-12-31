@@ -145,7 +145,7 @@ The review of [Oganesian 2024](https://doi.org/10.1038/s44222-024-00177-2) deals
 
 A decoder needs data with known ground truth to be tested, and invasive human data are rare and expensive. A neurochemical simulator that generates synthetic signals with controlled parameters (for example, more or less inhibition) would allow testing whether a decoder can recover that parameter and how much noise it tolerates. This is a working hypothesis, not a result; what needs to be checked is whether the synthetic signals of a neural mass model are realistic enough for this test, and the literature below helps delimit that.
 
-Read only from the abstract (see Guide 5): [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (deep learning for neural decoding across several architectures and modalities) and [Guetschel 2024](https://doi.org/10.1088/1741-2552/ad8962) (deep representation learning in BCI). Reading in full text remains a gap.
+Read in passages on 31/12 (see Guide 5): [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (deep learning for neural decoding across several architectures and modalities) and [Guetschel 2024](https://doi.org/10.1088/1741-2552/ad8962) (deep representation learning in BCI). Reading in full text remains a gap.
 
 ## Findings so far
 
@@ -250,10 +250,10 @@ Oxytocin, PET tracer: in the searches I did I found few studies, and the brain t
 
 ### Thesis axis: new readings
 
-- [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (review; I read the arXiv version from the abstract the reading tool returned, not the text): covers feedforward networks, CNN, RNN (LSTM, GRU) and others; inputs from neural firing to fMRI; says deep learning has surpassed linear methods, but gives no numbers. Limits stated: little data, interpretability, signal change between days (for example, a small electrode shift) and computational cost in real time.
+- [Livezey 2020](https://doi.org/10.1093/bib/bbaa355) (review; arXiv v1 of May 2020, read in passages on 31/12): covers feedforward networks, CNN, RNN (LSTM, GRU) and others; inputs from neural firing to fMRI; says deep learning has surpassed linear methods, but gives no numbers. Limits stated: little data, interpretability, signal change between days (for example, a small electrode shift) and computational cost in real time.
 - [Guetschel 2024](https://doi.org/10.1088/1741-2552/ad8962) (review; same form of reading): 81 articles on deep representation learning in EEG; most use transfer learning; there is no standard benchmark nor a foundation model adopted by the community. The abstract says 31 articles with autoencoders, but the methods say 34; use the number with caution.
-- [Pun 2024](https://doi.org/10.1038/s42003-024-06784-4) (abstract only): the performance of iBCI degrades when the relation between intention and neural activity changes relative to the decoder's training; relevant to the choice of robust decoders.
-- **Neuralink:** the OpenAlex search found commentaries, overviews and ethics ([Lavazza 2025](https://doi.org/10.3389/fhumd.2025.1553905), abstract only; [Drew 2024, Nature, news](https://doi.org/10.1038/d41586-024-00304-4)), and not a primary peer-reviewed report of the trial results. The company's performance numbers remain company information.
+- [Pun 2024](https://doi.org/10.1038/s42003-024-06784-4) (bioRxiv preprint, March 2024; read in passages on 31/12): the performance of iBCI degrades when the relation between intention and neural activity changes; it proposes an instability measure that needs no intention labels, tested on 2 participants (r = 0.93 and 0.72), to decide when to recalibrate; it does not propose a more robust decoder.
+- **Neuralink:** the OpenAlex search found commentaries, overviews and ethics ([Lavazza 2025](https://doi.org/10.3389/fhumd.2025.1553905), conceptual analysis read in passages (trial registered only on 21/05/2024); [Drew 2024, Nature, news](https://doi.org/10.1038/d41586-024-00304-4)), and not a primary peer-reviewed report of the trial results. The company's performance numbers remain company information.
 
 ## Round 6 (2026-12-30, part 2): childhood, hormonal cycle and fundamentals
 
@@ -288,7 +288,7 @@ Crossref lists [an "Author Correction"](https://doi.org/10.1038/s41593-021-00891
 - [ ] Open the studies of sex in dopamine, 5-HT1A and opioid PET, today only in abstract
 
 * [ ] Fundamentals: partly resolved in Guides 1 and 2 (OpenStax textbooks cover neuron, synapse, neurotransmitters, hormones, oxytocin and fear); still no open textbook page for mGlu5, for MRS and for the Hz ranges of alpha, theta and delta
-* [ ] Thesis: Livezey and Guetschel were only read from the abstract and need reading in text; I have not yet found a primary Neuralink publication in a journal or technical document; confirm whether a PET tracer exists for the oxytocin receptor; widen the prosthesis search (Guide 5: only Flesher 2021 read in text, and amputees only by abstract)
+* [ ] Thesis: Livezey and Guetschel were read in passages on 31/12 and still need a page-by-page reading; I have not yet found a primary Neuralink publication in a journal or technical document; confirm whether a PET tracer exists for the oxytocin receptor; widen the prosthesis search (Guide 5: only Flesher 2021 read in text, and amputees only by abstract)
 * [ ] Thesis: check the numbers of Willett 2023, Card 2024 and Wairagkar 2025 against the text of the articles before citing in the work
 
 ## Sources
@@ -441,6 +441,8 @@ Source: `docs/handoff/019-answer.md`. Read depth on each item; almost all abstra
 15. **Licence/data:** the `cortex.py` comment (line 24) calls OpenNeuroDerivatives CC0, but in ds000114-fmriprep the License field is empty; only the source ds000114 is CC0. Missing from the site credits: HCP acknowledgement and citations, Gorgolewski 2013, Esteban 2019, Fischl 1999 and TemplateFlow, and the CC BY-NC-SA link beside Hansen. The repository still has no LICENSE file. The Kuramoto chance level (0.886/√N) and Williams 2023's 0.05 ± 0.03 were not checked in the text.
 16. **Sources list:** 49 of the 82 DOIs in the body are not in it; Simmonite 2023, Patkee 2021 and Teng 2025 have no link; Dalla Porta 2026 has no title or DOI; the Round 3 line says "full reading" of Smart while the list said "abstract only" (now full text).
 
-**Still abstract-only or unread (keep the marks):** Du 2023, Zhang, Kaasinen, Jovanovic, Zubieta, Gao 2017, Livezey (limits), Guetschel (the 34 in the method), Le 2026 (read in real text in Edge: abstract, methods, discussion and E/I part; per-study result tables not read), Sublette, Herzog 2026 (closed), Jansen-Rit 1995 (closed), Deco 2018, Gendra 2024, Williams 2023 (read in real text in Edge, see audit-I), Schaefer 2018 (read in real text, see above) and the two Purves pages (NBK10795: by agreement with the publisher the book can only be searched, not browsed; not circumvented).
+**Still abstract-only or unread (keep the marks):** Du 2023, Zhang, Kaasinen, Jovanovic, Zubieta, Gao 2017, Le 2026 (read in real text in Edge: abstract, methods, discussion and E/I part; per-study result tables not read), Sublette, Herzog 2026 (closed), Jansen-Rit 1995 (closed), Deco 2018, Gendra 2024, Williams 2023 (read in real text in Edge, see audit-I), Schaefer 2018 (read in real text, see above) and the two Purves pages (NBK10795: by agreement with the publisher the book can only be searched, not browsed; not circumvented).
+
+**Read in passages on 31/12 (round 032; abstract, methods and the sections where each claim was checked, not page by page):** Livezey 2020 (arXiv v1), Guetschel 2024 (31 in the abstract, 34 in the body), Pun 2024 (bioRxiv preprint), Lavazza 2025, Okorokova 2018 (model evaluated against the TouchSim simulator, not in people), Flesher 2021 (bioRxiv preprint, 2019), Thomson 2024 (medRxiv preprint), Davis 2025, Le 2026, Oganesian 2024 and Merk 2022 (PMC accepted manuscripts).
 
 **Request 023 (sources and spreading):** see `docs/handoff/023-answer.md`.
