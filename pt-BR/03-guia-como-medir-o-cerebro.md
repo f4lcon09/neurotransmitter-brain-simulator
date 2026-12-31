@@ -33,13 +33,13 @@ As ondas recebem nomes pela frequência. O que as páginas que abri sustentam:
 - **Alfa e teta:** o sono leve (estágio 1) está associado a ondas alfa e teta, e as primeiras ondas alfa aparecem no começo do estágio (mesma fonte). Outro manual cita a onda alfa como típica de quem está acordado e relaxado, seguida da teta ao adormecer ([OpenStax Fundamentos de Enfermagem 28.1](https://openstax.org/books/fundamentals-nursing/pages/28-1-concepts-of-sleep-and-rest), trecho de busca).
 - **Delta:** começa num ciclo do sono não REM, junto com fusos e complexos K (mesma página de Enfermagem).
 
-As faixas de Hz de alfa, teta e delta **não** aparecem nas páginas que li; a faixa de beta (13 a 30 Hz) é a única que tenho com número. Para o TCC, esses valores precisam de uma fonte antes de serem escritos.
+Nas páginas de manual que abri, só a faixa de beta (13 a 30 Hz) tem número. Para o projeto, o simulador e o caderno usam estas faixas, que são **escolha nossa** (convenção da área, marcada como tal): delta 1 a 4 Hz, teta 4 a 8, alfa 8 a 13, beta 13 a 30, gama 30 a 45 (alguns artigos vão até 47,5; por exemplo, [Scientific Reports 2023](https://doi.org/10.1038/s41598-023-39700-7), que usa 1-4, 4-8, 8-13, 13-30, 30-47,5). Para o TCC, cite a fonte da faixa que você usar.
 
 **Por que o EEG não diz onde nem qual neurotransmissor:** ele soma o que muitas células fazem ao mesmo tempo, e a página diz que não dá localização. A leitura de que uma onda reflete “mais excitação” ou “mais inibição” é uma inferência, que o passo 5 discute.
 
 **Analogia (não é da fonte):** o EEG é o som de um estádio: dá para ouvir se a torcida está gritando ou em silêncio e em que ritmo, mas não dá para saber o que cada torcedor disse. A analogia falha porque o cérebro tem ondas de várias frequências ao mesmo tempo, o que não acontece com um estádio com um único canto.
 
-**O que as páginas não dizem:** número de eletrodos, faixas de alfa, teta e delta, e a origem física do sinal (que células o geram).
+**O que as páginas de manual não dizem:** número de eletrodos, faixas de alfa, teta e delta (cobertas acima por artigos e por convenção do projeto) e a origem física do sinal (que células o geram).
 
 **Teste a si mesmo:** duas pessoas têm o mesmo padrão de ondas em repouso. O que você pode e não pode concluir sobre os neurotransmissores delas?
 
@@ -141,10 +141,17 @@ Artigos: [Smart et al. 2019](https://doi.org/10.1007/s00259-018-4252-4) (só res
 Limites:
 
 - Nenhum manual que li explica MRS nem PET de receptor; o guia diz onde usa o caderno em vez de manual.
-- As faixas em Hz de alfa, teta e delta ainda precisam de fonte.
+- As faixas em Hz de alfa, teta e delta do projeto são convenção nossa (ver passo 2, atualizado); cite a fonte da faixa que usar.
 - As analogias são minhas; não as cite.
 - Eu não sou um leitor leigo: marque onde travar.
 
 ## Atualização da Rodada 11 (2026-12-30): potência absoluta ou relativa?
 
 Ao ler estudos de EEG, repare se a potência é **absoluta** (quanta energia há em cada banda) ou **relativa** (que fatia do total cada banda ocupa). Elas podem dizer coisas diferentes: no bipolar, por exemplo, a maioria dos estudos mede potência absoluta e vê aumento em várias bandas ao mesmo tempo ([Su 2024](https://doi.org/10.3389/fnins.2024.1424666)); isso não diz qual fatia sobe. Na infância, a potência total cai com a idade e o pico alfa fica mais rápido. E o modelo não tem o "fundo" 1/f do EEG real, então as fatias dele não são a mesma medida das de pessoas.
+
+## Atualização das Rodadas 8 a 11: como o modelo é medido com essas mesmas ferramentas
+
+O simulador (Guia 7) produz um sinal parecido com EEG e é checado com duas medidas deste guia: a **fatia relativa de cada banda** e o **pico** (a frequência com mais potência). Dois cuidados que vêm do que você leu acima:
+
+- O EEG real tem um "fundo" 1/f (passo 5); o modelo **não** tem. As fatias do modelo, portanto, não são a mesma medida das de pessoas, e o projeto não usa a inclinação 1/f como prova de equilíbrio E/I.
+- Na literatura de **sincronia entre regiões**, uma medida usada é o parâmetro de ordem de Kuramoto, que varia de 0 (fases sem relação ou que se cancelam) a 1 (fases iguais). [Williams 2023](https://doi.org/10.1016/j.neuroimage.2023.120318) (texto aberto, lido por trechos) reporta, em MEG de 75 pessoas, 148 regiões e alfa de 8 a 12 Hz, média 0,05 e desvio 0,03. É um número de **comparação**, e não uma meta: o número de regiões, o filtro e a reconstrução de fontes diferem dos nossos. Para N fases independentes, o acaso dá cerca de 0,886/√N (0,089 com 100 regiões); um valor abaixo disso significa que as fases tendem a se cancelar, e a medida de Kuramoto não distingue isso de fases sem relação.

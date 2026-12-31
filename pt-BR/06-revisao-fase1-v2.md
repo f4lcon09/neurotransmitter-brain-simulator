@@ -65,3 +65,25 @@ Esta seção acrescenta o que mudou depois do texto acima; o texto acima não fo
 **Guias** (documentos separados, com analogias marcadas como minhas): Guia 1, do neurônio ao sentimento; Guia 2, neurotransmissores, hormônios e receptores; Guia 3, como medir o cérebro; Guia 4, as quatro condições; Guia 5, IA e interfaces.
 
 **Lacunas atuais.** Texto integral de Du 2023, Sublette 2026, Tseng 2024, Livezey e Guetschel; página de livro-texto aberto para mGlu5, MRS e faixas de Hz de alfa, teta e delta; traçador de PET para receptor de oxitocina; publicação primária da Neuralink; busca ampliada de próteses, inclusive de amputados; PET por sexo e fase do ciclo; correção de Shine 2021 e nova versão de Coronel-Oliveros 2021.
+
+## Atualização de 30/12/2026 (noite): Rodadas 7 a 11 e o mapa dos guias
+
+Esta seção acrescenta o que mudou depois da seção anterior; o texto acima não foi reescrito.
+
+**O que entrou nas Rodadas 7 a 11 (resumo; detalhes e níveis de leitura no caderno):**
+- **7:** correção do Shine 2021 e "nova versão" do Coronel-Oliveros 2021 conferidas só por resumo; os valores numéricos dos parâmetros do artigo de 2021 **não** foram lidos.
+- **8:** pedidos do Claude Code. Nicotina e acetilcolina nos modelos; do receptor ao parâmetro (não há fórmula publicada); licença do mapa Schaefer e do Hansen; ponto de trabalho do cérebro típico; modelo ISP de 2026 (lido por trechos).
+- **9:** dois experimentos no modelo (atrasos e ISP) e o dado empírico de sincronia do Williams 2023 (Kuramoto 0,05 ± 0,03).
+- **10:** ISP lido por inteiro; ligação de neuroquímica a parâmetros (nenhum artigo converte MRS em parâmetro); regiões (Thomson 2024, Davis 2025); direção esperada do EEG por condição.
+- **11:** EEG por idade, sono profundo (N3), bipolar em potência absoluta, nicotina e acetilcolina.
+
+**Lacunas atuais (substituem a lista anterior onde divergirem):** fatias de banda de adultos saudáveis (proposta: calcular no conjunto aberto LEMON); Du 2023, que é de acesso fechado e fica só no resumo; Sublette 2026 e Tseng 2024, só resumo; publicação primária da Neuralink; PET por sexo e fase do ciclo; traçador de PET de oxitocina; figuras do artigo ISP de 2026 (não vistas).
+
+**Mapa dos guias (ordem de estudo sugerida):**
+1. [Guia 1](01-guia-neuronio-ao-sentimento.md): do neurônio ao sentimento (base de tudo).
+2. [Guia 2](02-guia-neurotransmissores-hormonios-receptores.md): neurotransmissores, hormônios, receptores; ocitocina, medo, mGlu5, acetilcolina e nicotina.
+3. [Guia 3](03-guia-como-medir-o-cerebro.md): como cada medida é feita (EEG, PET, MRS, E/I, Kuramoto).
+4. [Guia 4](04-guia-condicoes-e-nivel-de-evidencia.md): as quatro condições e o nível de evidência.
+5. [Guia 7](07-guia-o-modelo-e-seus-limites.md): o simulador, o que mostrou e onde erra (depende dos Guias 1 a 4).
+6. [Guia 5](05-guia-ia-e-interfaces-cerebro-computador.md): IA e interfaces para o TCC (usa o Guia 7).
+7. Este Guia 6, como mapa e resumo; depois, o [caderno](00-caderno-de-pesquisa.md), que é a fonte de tudo.

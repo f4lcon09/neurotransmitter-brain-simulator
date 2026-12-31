@@ -75,7 +75,7 @@ The message does not stay in the cleft. According to the same page, the neurotra
 
 This is where the medications mentioned in your research notebook come in. [OpenStax Psychology 3.2](https://openstax.org/books/psychology-2e/pages/3-2-cells-of-the-nervous-system) says that reuptake inhibitors do not bind to receptors: they stop the neurotransmitter from being taken back up, so it stays active in the synapse for longer. The examples the page gives are the SSRIs (selective serotonin reuptake inhibitors), such as Prozac, Paxil and Zoloft, used in depression.
 
-**What the textbooks do not say:** A&P does not give the transmission time in milliseconds, and neither one details what each neurotransmitter does in behavior beyond a summary table (step 7). The word **oxytocin** does not appear in either page, and so oxytocin stays out of this guide until I have a textbook source for it.
+**What the textbooks do not say:** A&P does not give the transmission time in milliseconds, and neither one details what each neurotransmitter does in behavior beyond a summary table (step 7). The word **oxytocin** does not appear in either page, and so oxytocin stays out of this guide; it is treated in Guide 2, step 2, with the Anatomy 17.3 textbook.
 
 **Test yourself:** if a drug blocks the reuptake of serotonin, what happens to the amount of serotonin in the cleft, and why is that not the same as the drug "manufacturing" serotonin?
 
@@ -96,9 +96,9 @@ The effect of each ligand on the cell's voltage is described this way on the pag
 
 **Analogy (not from the source):** the neurotransmitter is the same key and the receptor is the door it goes into: in one door it turns on the light (excites), in another it switches on the air conditioning (inhibits). The analogy fails because a key does not change shape, whereas one and the same molecule really does bind to receptors from different families.
 
-**This is the basis of the question you asked about "mGlu5 17% higher in men".** mGlu5 is a metabotropic glutamate receptor, which means: it is not glutamate's fast channel, it is a receptor that adjusts the cell from the inside. A 17% difference says there is more of that receptor available (or that it binds differently to the tracer used in the measurement), and does not on its own say what the person feels. Guide 2 takes that reading apart step by step.
+**This is the basis of the question you asked about "mGlu5 17% higher in men".** mGlu5 is a metabotropic glutamate receptor, which means: it is not glutamate's fast channel, it is a receptor that adjusts the cell from the inside. A 17% difference says there is more of that receptor available (or that it binds differently to the tracer used in the measurement), and does not on its own say what the person feels. Guide 2, steps 4 and 5, takes that reading apart step by step.
 
-**What the textbook does not say:** A&P does not explain how each type of receptor is chosen for each neurotransmitter beyond the key-and-lock picture, and does not tie the ions of the EPSP and IPSP to specific names. The characterization of mGlu5 as metabotropic is my own knowledge and does not yet have a textbook page here; I will anchor it in Guide 2.
+**What the textbook does not say:** A&P does not explain how each type of receptor is chosen for each neurotransmitter beyond the key-and-lock picture, and does not tie the ions of the EPSP and IPSP to specific names. The characterization of mGlu5 as metabotropic does not come from an undergraduate textbook; Guide 2, step 4, anchors it in review sources (which are not textbooks).
 
 **Test yourself:** why is saying "GABA is the neurotransmitter that calms" incomplete? And, using dopamine, explain how the same molecule can have opposite effects.
 
@@ -129,11 +129,11 @@ Three important warnings, all coming from the research notebook and not from a t
 - **The 1/f slope of the EEG** (the way power falls with frequency) is used as an E/I indicator, but the notebook records a review that does not consider it a reliable predictor, and the state of wakefulness confounds the measure.
 - **PET** measures available receptors and how the tracer binds, not the amount of neurotransmitter nor what the person feels.
 
-None of these three sentences is a textbook fact; the sources and conditions of each are in the [research notebook](00-research-notebook.md), in the MRS/E-I and fundamentals sections, and Guide 3 rewrites them more slowly.
+None of these three sentences is a textbook fact; the sources and conditions of each are in the [research notebook](00-research-notebook.md), in the MRS/E-I and fundamentals sections, and Guides 3 (how it is measured) and 7 (the model and its limits) rewrite them more slowly.
 
 **Analogy (not from the source):** think of an intersection with several traffic lights: if almost all turn green the traffic takes off, if almost all turn red it stops, and what matters is the proportion. The analogy fails because the brain's traffic lights are not two fixed groups: the effect depends on the receptor (step 4) and on the sum (step 5).
 
-**What still has no textbook source here:** the definition of E/I, what neural masses are, and why the simulator uses equations for groups and not for isolated neurons. I will anchor this in Guide 3.
+**Where this continues:** Guide 3, step 5, defines E/I and shows why it is measured indirectly; Guide 7 explains what a neural mass is and why the simulator uses equations for groups of neurons and not for isolated neurons. Neither is a textbook fact: they come from papers, with the reading level marked.
 
 **Test yourself:** if two people have the same measured level of glutamate, why does that not guarantee the same E/I? (Hint: reread steps 4 and 5.)
 
@@ -155,7 +155,7 @@ The same page defines **agonist** (imitates a neurotransmitter at the receptor) 
 
 **Read the table with care.** The right-hand column is the summary of an introductory textbook and not a map of cause and effect: a feeling does not come from a single molecule, and the research notebook shows that even the most used measures (PET, MRS, EEG) are indirect.
 
-**What the textbook does not say:** the page does not cover oxytocin or any neurotransmitter outside these seven, and does not explain how beta-endorphin or the others act at the molecular level. It also does not link brain regions to emotions. The complete example of an emotion (for instance, fear, from the regions to the body) still has no textbook source here, and I did not write it from memory; it goes into Guide 2 after I read and cite a textbook page on the limbic system and the body's responses.
+**What the textbook does not say:** the page does not cover oxytocin or any neurotransmitter outside these seven, and does not explain how beta-endorphin or the others act at the molecular level. It also does not link brain regions to emotions. The complete example of an emotion, fear, from the regions to the body, is in Guide 2, step 3, with textbook pages.
 
 **Test yourself:** the table says dopamine and serotonin are both linked to mood and to less appetite. What does that let you conclude about a person's sensation of pleasure, and what does it not let you conclude?
 
@@ -168,7 +168,7 @@ What steps 1 to 7 leave standing, in order:
 1. The textbooks describe **mechanisms** (pulse, synapse, receptor, summation) and a table of **possible effects**. The middle of the path is missing: how millions of sums become an emotion.
 2. The measures the project uses (PET, MRS, EEG) see **receptors, substances and waves**, and not released neurotransmitter or feeling. The notebook details each limit.
 3. The numbers for conditions (autism, bipolar disorder, borderline, Down syndrome) come from few studies, from small samples and, in the case of Down syndrome, from indirect measures and from mice. The notebook marks the reading depth of each one.
-4. Oxytocin, which your initial question mentioned, still has no textbook source in this guide, and the notebook did not find a validated PET tracer for it in humans (a limit of my search, and not proof that none exists).
+4. Oxytocin, which your initial question mentioned, has a textbook source in Guide 2, step 2 (tied to childbirth and milk; on bonding the textbook only says it is "thought to" contribute). The notebook did not find a validated PET tracer for it in humans (a limit of my search, and not proof that none exists).
 
 For the simulator this means: it will show how changes in parameters (for example, the strength with which inputs weigh in the sum) change the activity of groups of neurons, and it will not claim what someone feels. That is a project decision of mine, for you to accept or change.
 
@@ -230,5 +230,11 @@ Limits of the guide, in a single list:
 
 - Each "what the textbook does not say" lists what one page was silent about; that does not prove the subject is not in another chapter of the same book.
 - The analogies are mine and have their failure noted; do not cite any of them in the thesis.
-- Steps 6 and 8 depend on the research notebook, and not on a textbook; Guide 3 will redo them with a source.
+- Steps 6 and 8 depend on the research notebook, and not on a textbook; Guides 3 and 7 redo them with paper sources.
 - I am not a real lay reader: the review of the difficult points only counts with your reading. Mark where you get stuck.
+
+## Connections with the other guides
+
+- **Continues in:** Guide 2 (hormones, oxytocin, fear from body to feeling, mGlu5 and how to read a PET number) and Guide 3 (how each measure is made).
+- **Terms that return:** ionotropic and metabotropic receptor (Guides 2 and 7), E/I (Guides 3, 4 and 7), summation (Guide 7, where it becomes the model's gain parameter).
+- **Map of all guides:** see the end of Guide 6.

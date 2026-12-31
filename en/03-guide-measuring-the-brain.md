@@ -33,13 +33,13 @@ Waves are named by frequency. What the pages I opened support:
 - **Alpha and theta:** light sleep (stage 1) is associated with alpha and theta waves, and the first alpha waves appear at the start of the stage (same source). Another textbook cites the alpha wave as typical of someone awake and relaxed, followed by theta on falling asleep ([OpenStax Fundamentals of Nursing 28.1](https://openstax.org/books/fundamentals-nursing/pages/28-1-concepts-of-sleep-and-rest), search passage).
 - **Delta:** begins in a non-REM sleep cycle, together with spindles and K-complexes (same Nursing page).
 
-The Hz ranges for alpha, theta and delta do **not** appear in the pages I read; the beta range (13 to 30 Hz) is the only one I have with a number. For the thesis, these values need a source before they are written.
+In the textbook pages I opened, only the beta range (13 to 30 Hz) has a number. The simulator and the notebook use these ranges, which are **our choice** (a field convention, marked as such): delta 1 to 4 Hz, theta 4 to 8, alpha 8 to 13, beta 13 to 30, gamma 30 to 45 (some papers go up to 47.5, for example [Scientific Reports 2023](https://doi.org/10.1038/s41598-023-39700-7), which uses 1-4, 4-8, 8-13, 13-30, 30-47.5). For the thesis, cite the source of the range you use.
 
 **Why EEG does not say where, nor which neurotransmitter:** it sums what many cells do at the same time, and the page says it gives no localization. The reading that a wave reflects "more excitation" or "more inhibition" is an inference, which step 5 discusses.
 
 **Analogy (not from the source):** EEG is the sound of a stadium: you can hear whether the crowd is shouting or silent and at what rhythm, but you cannot know what each fan said. The analogy fails because the brain has waves of several frequencies at once, which does not happen in a stadium with a single chant.
 
-**What the pages do not say:** number of electrodes, the alpha, theta and delta ranges, and the physical origin of the signal (which cells generate it).
+**What the textbook pages do not say:** number of electrodes, the alpha, theta and delta ranges (covered above by papers and by project convention) and the physical origin of the signal (which cells generate it).
 
 **Test yourself:** two people have the same pattern of waves at rest. What can and can you not conclude about their neurotransmitters?
 
@@ -141,10 +141,17 @@ Articles: [Smart et al. 2019](https://doi.org/10.1007/s00259-018-4252-4) (abstra
 Limits:
 
 - No textbook I read explains MRS or receptor PET; the guide says where it uses the notebook instead of a textbook.
-- The Hz ranges for alpha, theta and delta still need a source.
+- The project's Hz ranges for alpha, theta and delta are our convention (see step 2, updated); cite the source of the range you use.
 - The analogies are mine; do not cite them.
 - I am not a lay reader: mark where you get stuck.
 
 ## Round 11 update (2026-12-30): absolute or relative power?
 
 When reading EEG studies, check whether power is **absolute** (how much energy each band has) or **relative** (what share of the total each band takes). They can tell different stories: in bipolar disorder, for example, most studies measure absolute power and see increases in several bands at once ([Su 2024](https://doi.org/10.3389/fnins.2024.1424666)); that does not say which share rises. In childhood, total power falls with age and the alpha peak gets faster. And the model has no 1/f background like real EEG, so its shares are not the same measure as those of people.
+
+## Update of Rounds 8 to 11: how the model is measured with these same tools
+
+The simulator (Guide 7) produces an EEG-like signal and is checked with two measures from this guide: the **relative share of each band** and the **peak** (the frequency with the most power). Two cautions that come from what you read above:
+
+- Real EEG has a 1/f "background" (step 5); the model does **not**. The model's shares are therefore not the same measure as those of people, and the project does not use the 1/f slope as proof of E/I balance.
+- In the literature on **synchrony between regions**, one measure used is the Kuramoto order parameter, which runs from 0 (phases unrelated or cancelling) to 1 (equal phases). [Williams 2023](https://doi.org/10.1016/j.neuroimage.2023.120318) (open text, read in passages) reports, in MEG of 75 people, 148 regions and alpha 8 to 12 Hz, a mean of 0.05 and a standard deviation of 0.03. It is a **comparison** number, not a target: the number of regions, the filter and the source reconstruction differ from ours. For N independent phases, chance gives about 0.886/√N (0.089 with 100 regions); a value below that means the phases tend to cancel, and the Kuramoto measure does not tell that apart from unrelated phases.
