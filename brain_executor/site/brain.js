@@ -1,7 +1,7 @@
 // 3D brain without libraries (WebGL 2). Every region is a real piece, cut along its border, with thickness,
 // so a part can be seen alone. Two looks: soft tissue in the dark theme, engraved paper in the light one.
-const RAMP = {dark: [[20,120,140],[38,170,172],[112,100,98],[240,140,72],[255,214,150]], light: [[30,78,156],[120,162,206],[236,233,224],[228,140,112],[184,44,26]]};
-const WALL = {dark: [51,43,43], light: [204,201,194]}, HOME = {dark: [Math.PI * .8, .22], light: [Math.PI, .1]};
+const RAMP = {dark: [[44,132,190],[92,158,192],[186,166,152],[226,142,88],[232,112,52]], light: [[30,78,156],[120,162,206],[236,233,224],[228,140,112],[184,44,26]]};
+const WALL = {dark: [150,132,120], light: [204,201,194]}, HOME = {dark: [Math.PI * .8, .22], light: [Math.PI, .1]};
 const SIDES = {left: [Math.PI, .05], right: [0, .05], top: [-Math.PI / 2, 1.45], front: [Math.PI / 2, .05], back: [-Math.PI / 2, .05], inside: [-Math.PI / 2, .05]};
 const LEFT_WALL = 0, RIGHT_WALL = 101, SLOTS = 102, STRIDE = 24; // the inner walls are not simulated; regions go from 1 to 100
 let MESH = null;
@@ -104,8 +104,9 @@ vec3 L=normalize(vec3(-.5,.62,.6)),H=normalize(L+vec3(0.,0.,1.)),c;float l=max((
 float near=edge/max(fwidth(edge),1e-5)/px,hover=float(abs(r-over)<.5&&over>.5),a=smoothstep(.04,.95,soft.a)*full,spec=max(dot(n,H),0.),depth=smoothstep(.55,1.,kind-2.);
 if(ink<.5){
 if(kind>.5){vec3 b=kind<1.5?vec3(.62,.54,.47):mix(soft.rgb*.55+.1,vec3(.70,.60,.52),depth);c=b*(.25+.8*l)*(.92+.16*grain);}
-else{vec3 tissue=mix(vec3(.30,.215,.21),vec3(.50,.385,.36),cave)*(.94+.12*grain);c=tissue*(.10+.95*l)*mix(.2,1.1,cave)*(1.-.72*a);vec3 vivid=max(mix(vec3(dot(soft.rgb,vec3(.3,.59,.11))),soft.rgb,1.45),0.);
-c+=vivid*a*mix(.12,1.,cave*cave)*(.30+.72*l);c+=(pow(spec,60.)*.3+pow(spec,10.)*.06)*cave;c+=pow(1.-z,3.)*vec3(1.,.6,.38)*.22*cave;c=mix(vec3(dot(c,vec3(.3,.59,.11)))*vec3(.42,.55,.56),c,full);}
+else{ // light and shadow show only the shape, color only the signal: colors of similar lightness, painted on and never added as light
+vec3 skin=mix(vec3(.36,.215,.19),vec3(.80,.69,.62),cave)*(.96+.08*grain);skin=mix(skin,soft.rgb*mix(.42,1.,cave),a*.74);
+c=skin*(.16+.92*l)*mix(.30,1.08,cave)*mix(.5,1.,smoothstep(.0,.5,z));c+=pow(spec,14.)*.035*cave;c=mix(vec3(dot(c,vec3(.3,.59,.11)))*vec3(.42,.5,.52),c,full);}
 c=mix(c,c*1.22+.05,hover);
 }else{
 vec3 dark=vec3(.08,.137,.23),paper=vec3(.955,.935,.89);float tone=clamp((.58-l)*1.2,0.,1.)+(1.-cave)*.62,y=(q0.y*88.+q0.z*18.)*dense,f=abs(fract(y)-.5)/fwidth(y)/px;
@@ -180,7 +181,8 @@ class Brain {
   range(mesh, from, list) { const gl = this.gl; gl.bindVertexArray(mesh.vao); for (const r of list) if (from[r+1] > from[r]) gl.drawElements(gl.TRIANGLES, from[r+1] - from[r], gl.UNSIGNED_INT, from[r] * 4) }
   whole(mesh) { const gl = this.gl; gl.bindVertexArray(mesh.vao); gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_INT, 0) }
   get theme() { return document.documentElement.dataset.theme }
-  scale(w, h) { const v = this.view; return .475 * Math.min(w, h * v.tall) * (1 - .52 * v.open) * v.zoom / v.span }
+  tall(most) { return most - (most - 1) * Math.sin(this.view.pitch) ** 2 } // seen from above or below, its length needs the height
+  scale(w, h) { const v = this.view; return .475 * Math.min(w, h * this.tall(v.tall)) * (1 - .52 * v.open) * v.zoom / v.span }
   // Same move as the vertex shader: opening turns each half so that its inner side faces the viewer.
   shift([x, y, z]) { const h = x < 0 ? -1 : 1, v = this.view, o = v.open, a = h * o * 1.5708, c = Math.cos(a), s = Math.sin(a), q = x - h * MESH.center; return [c*q - s*y + h * (MESH.center * (1 - o) + 1.04 * o) - v.x, s*q + c*y - v.y, z - v.z] }
   place(p) { const [X, Y, E] = this.view.axes(), q = this.shift(p), w = this.box.clientWidth, h = this.box.clientHeight, s = this.scale(w, h); return [w/2 + dot(X, q)*s, h/2 - dot(Y, q)*s, dot(E, q)] }
@@ -208,7 +210,7 @@ class Brain {
   // Small brain in the corner that shows where the part belongs. It turns together with the part.
   locate(set, rest, dpr) {
     const gl = this.gl, m = this.map, w = m.clientWidth * dpr, h = m.clientHeight * dpr, x = m.offsetLeft * dpr, y = this.canvas.height - (m.offsetTop + m.clientHeight) * dpr; gl.viewport(x, y, w, h); gl.enable(gl.SCISSOR_TEST); gl.scissor(x, y, w, h); gl.clear(gl.DEPTH_BUFFER_BIT);
-    this.setup(w, h, Math.min(w, h * 1.24) * .48, {x: 0, y: 0, z: 0, open: 0}); gl.uniform1f(this.at.glass, 2); this.range(this.skin, MESH.from, set.filter(r => r % RIGHT_WALL)); this.glass(rest, 1.4); gl.disable(gl.SCISSOR_TEST);
+    this.setup(w, h, Math.min(w, h * this.tall(1.24)) * .48, {x: 0, y: 0, z: 0, open: 0}); gl.uniform1f(this.at.glass, 2); this.range(this.skin, MESH.from, set.filter(r => r % RIGHT_WALL)); this.glass(rest, 1.4); gl.disable(gl.SCISSOR_TEST);
   }
   // Curves above the surface from the chosen region to others, thicker for the first ones.
   arc(links, w, h, dpr, mark) {

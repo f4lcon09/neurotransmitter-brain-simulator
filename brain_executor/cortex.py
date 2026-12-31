@@ -163,9 +163,8 @@ def shape(folder=DATA_DIR):
         halves.append((target, sphere, own, pial, white, normals(pial, own)))
         labels.append(np.array([index.get(x, 0) for x in surface.read_annot(_read(f"fsaverage6.{hemi}.annot", folder))]))
         places.append(surface.read_gifti(surface._read("pial_left.gii.gz" if side == "L" else "pial_right.gii.gz", folder))[0])
-    split = len(halves[0][3])
-    light = openness(np.concatenate([h[3] for h in halves]), np.concatenate([h[5] for h in halves]))
-    read = np.concatenate([on_sphere(t, s, f, np.c_[p, w, n, a]) for (t, s, f, p, w, n), a in zip(halves, (light[:split], light[split:]))])
+    light = [openness(h[3], h[5]) for h in halves]  # each half alone, or the inner side is black when the brain opens
+    read = np.concatenate([on_sphere(t, s, f, np.c_[p, w, n, a]) for (t, s, f, p, w, n), a in zip(halves, light)])
     points, white, normal, light = read[:, :3], read[:, 3:6], read[:, 6:9], read[:, 9]
     # Turned (never stretched) to the position of the average brain, whose points are the first ones of each half.
     n = len(points) // 2
@@ -186,6 +185,7 @@ def region_points(folder=DATA_DIR):
     for i in range(1, 101):
         own = np.flatnonzero(label == i)
         middle = s["points"][own].mean(0)
+        own = own[s["points"][own, 0] * (-1 if i <= 50 else 1) > 0]  # folds near the middle can cross it; the page tells the half by this point
         own = own[s["open"][own] >= np.quantile(s["open"][own], .7)]
         out.append(s["points"][own[np.linalg.norm(s["points"][own] - middle, axis=1).argmin()]] / s["size"])
     return np.array(out)

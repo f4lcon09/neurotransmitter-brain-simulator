@@ -23,6 +23,18 @@ From Claude Code (design session), 2026-12-30.
 - **fsaverage6:** FreeSurfer license, which allows changes and redistribution if its text goes along and changes are declared. The site ships the text and says the mesh was modified.
 - All files are pinned by hash and downloaded by `fetch` (about 30 MB, not in git).
 
+## Second round: easier to read (same day)
+**Vinicios:** with a screenshot from below, said that in some angles it "parece uma massinha" and that he could not see the brain well, and suspected the way the colors blink. **Claude Code:** causes and changes.
+
+- **Shape and signal no longer compete.** Before, color was added as light, over dark tissue with a wet highlight, so it erased the shadows of the folds. Now lightness shows the shape and hue shows the signal: matte tissue, darker folds, colors of similar lightness. Dark theme only; the light one already read well.
+- **Colors:** orange above the mean and blue below, in both themes (it was teal in the dark one). "Partes" now has the color legend, which was missing.
+- **Time runs 30 times slower, not 10.** The simulated rest is at about 9 Hz, so each region now takes about 3.3 s per wave instead of 1.1 s. Same data; the texts say 30.
+- **Inner side of an open brain:** its shading counted the other half as an obstacle, even when open. Each half is now shaded alone.
+- **Region spots** (start of the connection lines) must be on their own side of the middle. They depend on the same shading, so some moved within their region.
+- **Views from above and below** no longer cut the brain at the edges.
+
+Seen at 1280 x 800 in both themes (from below, open), and in the dark theme also cover, one region, connections, a network in the lab, from above, and 375 px. Whether he finds it better is for him to say. Performance was not measured again.
+
 ## Limits
 The page says the shape is an anonymous volunteer's, for drawing only, and that the simulation uses one value per region and group data. The volunteer's age and sex are not shown. Cerebellum, brainstem and deep structures are neither simulated nor drawn.
 

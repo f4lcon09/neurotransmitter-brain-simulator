@@ -5,7 +5,7 @@ const store = { get: k => { try { return localStorage.getItem(k) } catch { retur
 const ROUTES = ["inicio", "percurso", "partes", "laboratorio", "condicoes", "metodo"], PAGES = [null, "path", "parts", "lab", "conditions", "method"], BANDS = ["delta_pct", "theta_pct", "alpha_pct", "beta_pct", "gamma_pct"];
 const still = matchMedia("(prefers-reduced-motion: reduce)"), system = matchMedia("(prefers-color-scheme: light)");
 let lang = store.get("lang") || ((navigator.language || "pt").startsWith("pt") ? "pt" : "en"), D = null, route = "inicio", step = 1, chosen = null, freed = false, pushed = 0, playing = !still.matches, time = 0, last = 0;
-const brains = {}, movies = {};
+const SLOW = 30, brains = {}, movies = {}; // one alpha wave takes about 3 seconds; faster than that the whole brain seems to flicker
 const t = () => T[lang], num = (v, digits = 1) => v.toLocaleString(lang === "pt" ? "pt-BR" : "en", {minimumFractionDigits: digits, maximumFractionDigits: digits});
 const hz = n => num(D.scenarios[n].mean.peak_hz) + " Hz", mv = n => num(D.scenarios[n].mean.sd_mv) + " mV", title = n => D.scenarios[n]["title_" + lang];
 const heading = (tag, text) => el(tag, text);
@@ -85,8 +85,8 @@ function names(b) {
 }
 function tick(now) {
   const dt = Math.min(Math.max(now - last, 0), 100) / 1000; last = now; if (document.hidden) { moving = false; return } // the first frame can be older than `last`
-  let busy = playing; for (const v of Object.values(VIEWS)) busy = v.move(dt, still.matches) || busy; if (playing) time += dt / 10;
-  const c = VIEWS.cover; if (playing && route === "inicio" && !c.turned && !c.goal && root.dataset.theme === "dark") c.yaw = HOME.dark[0] + Math.sin(time * 10 / 9) * .45;
+  let busy = playing; for (const v of Object.values(VIEWS)) busy = v.move(dt, still.matches) || busy; if (playing) time += dt / SLOW;
+  const c = VIEWS.cover; if (playing && route === "inicio" && !c.turned && !c.goal && root.dataset.theme === "dark") c.yaw = HOME.dark[0] + Math.sin(time * SLOW / 9) * .45;
   paint(); if (busy) requestAnimationFrame(tick); else moving = false;
 }
 function wake() { if (moving) return; moving = true; last = performance.now(); requestAnimationFrame(tick) }
