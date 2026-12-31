@@ -121,3 +121,10 @@
 - Not done / failed: Le 2026, Williams 2023, Schaefer 2018 still not read in real text (Edge extension refuses tab creation in sidebar mode). Park 2025 and Jabès 2021 are "via fetch account", not my full-text reading.
 - Open questions for the user: opening the Edge extension in a normal window; inviting `micheleoliveiracod` manually; HCP terms decision.
 - Files touched: docs/handoff/024-answer.md, 026-answer.md, 027-answer.md, 028-answer.md, status.md. No code, scenarios or text.js changed.
+
+## 2026-12-31 (chat Claude) — Edge reads done
+- Done: read Le 2026, Williams 2023 and Schaefer 2018 in real text in the user's Edge (no captcha). Details in `docs/handoff/audits/audit-I-edge-reads.md`.
+- Found: Williams numbers confirmed (Kuramoto 0.05/0.03, wPLI 0.09, N=75 eyes open, 148 regions, 8 ± 2 m/s prior); Le 2026: bipolar evidence limited, no pooling, E/I only indirect; Schaefer 2018 paper publishes 400-1000 parcels, NOT 100.
+- Not done: Deco 2018, Gendra 2024; CBIG repo license; source of "0.886/√N".
+- For Code: do not cite Schaefer 2018 as the source of the 100-parcel map in code/UI text without "100-parcel version from the project repository".
+- Files touched: audit-I-edge-reads.md, both notebooks (Schaefer origin and unread lists), status.md. No code changed.
