@@ -207,7 +207,7 @@ function links(list) { const u = el("ul", "", "links"); for (const x of list) { 
 function tableOf(head, rows) { const w = el("div", "", "scroll"), tb = el("table"), h = el("thead"), r = el("tr"), b = el("tbody"); head.forEach(x => { const th = el("th", x); th.scope = "col"; r.append(th) }); h.append(r); rows.forEach(cells => { const tr = el("tr"); cells.forEach(c => { const td = c instanceof Node ? c : el("td", c); tr.append(td) }); b.append(tr) }); tb.append(h, b); w.append(tb); return w }
 function check(name) {
   const s = t(), c = D.scenarios[name].check, box = el("div"); if (!c) return box;
-  const p = el("p", "", "status"), i = el("i", {agrees: "✓", partly: "~", disagrees: "×", unclear: "?"}[c.status]); i.setAttribute("aria-hidden", "true"); p.append(i, el("span", s.status[c.status])); box.append(el("p", s.checkabout, "quiet"), p);
+  const p = el("p", "", "status"), i = el("i", {agrees: "✓", partly: "~", disagrees: "×", unclear: "?"}[c.status]); i.setAttribute("aria-hidden", "true"); p.append(i, el("span", s.status[c.status])); box.append(el("p", s.checkabout, "quiet"), p, ...(c.sources.length ? [el("p", fill(s.checkread, s.read[c.read]), "quiet")] : []));
   const d = el("details"), value = (x, m) => num(x) + (m === "peak_hz" ? " Hz" : "%"); d.append(el("summary", s.see));
   d.append(c.items.length ? tableOf([s.measure, s.studies, s.simulation, s.result], c.items.map(x => [s.band[x.metric], s.wanted[x.wanted], `${value(x.before, x.metric)} → ${value(x.after, x.metric)}`, s.results[x.result]])) : el("p", s.noeeg));
   d.append(el("p", c["note_" + lang])); if (c.sources.length) d.append(el("p", `${s.eeg} (${s.read[c.read]})`, "quiet"), links(c.sources)); box.append(d); return box;

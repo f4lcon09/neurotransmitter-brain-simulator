@@ -1,0 +1,38 @@
+DATA DERIVED FROM THE HANSEN 2022 CONNECTION MAP
+Dados derivados do mapa de conexoes de Hansen 2022
+
+License / licenca: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0) https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+ENGLISH
+Files under this license: data.json, local-*.json and size-*.json. They hold the five strongest
+connections of each region and the results of simulations that used the map.
+
+Source: Hansen, J. Y. et al. (2022), "Mapping neurotransmitter systems to the structural and
+functional organization of the human neocortex", Nature Neuroscience.
+https://doi.org/10.1038/s41593-022-01186-3
+Original data: https://github.com/netneurolab/hansen_receptors (CC BY-NC-SA 4.0)
+
+The original data were MODIFIED: we normalized the weights, kept only the strongest connections of
+each region for display, and used the map to simulate signals. The authors of the original data did
+not take part in this work and do not endorse it.
+
+You may share and adapt these files for non-commercial purposes if you give credit, link to the
+license, say what you changed, and share the result under the same license.
+
+This license covers only these files. The code, the texts, the shape of the brain, the fonts and
+the FreeSurfer mesh have their own terms.
+
+PORTUGUES
+Arquivos sob esta licenca: data.json, local-*.json e size-*.json. Eles trazem as cinco conexoes mais
+fortes de cada regiao e os resultados de simulacoes que usaram o mapa.
+
+Os dados originais foram MODIFICADOS: normalizamos os pesos, guardamos para exibicao so as conexoes
+mais fortes de cada regiao e usamos o mapa para simular sinais. Os autores dos dados originais nao
+participaram deste trabalho nem o endossam.
+
+Voce pode compartilhar e adaptar estes arquivos para fins nao comerciais se der credito, incluir o
+link da licenca, disser o que mudou e compartilhar o resultado com a mesma licenca.
+
+Esta licenca vale so para estes arquivos. O codigo, os textos, a forma do cerebro, as letras e a
+malha do FreeSurfer tem termos proprios.

@@ -150,5 +150,6 @@ def build(folder):
         (out / f"size-{size}.json").write_text(json.dumps(results), encoding="utf-8")
     (out / "brain.bin").unlink(missing_ok=True)  # name used until docs/handoff/022
     (out / "brain.bin.gz").write_bytes(cortex.brain_bytes())
+    shutil.copy(Path(__file__).parent / "DATA-LICENSE.txt", out / "data-license.txt")  # the JSON files derive from the Hansen 2022 map
     shutil.copy(cortex.DATA_DIR / cortex.LICENSE, out / cortex.LICENSE)  # must travel with the shape
     return out

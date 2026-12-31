@@ -155,6 +155,7 @@ Navegador ──> peça intermediária (guarda a chave, conta o uso) ──> Gro
 - **O Vinicios faz:** criar a conta e colocar a chave. Eu preparo o passo a passo.
 
 ## Dados e licenças
+**Decidido em 31/12/2026:** o Vinicios aprovou usar o mapa de Hansen 2022 de forma aberta. As cinco conexões de cada região e os resultados da simulação são publicados com crédito, aviso de modificação e licença CC BY-NC-SA 4.0 (`brain_executor/DATA-LICENSE.txt`). A licença do código e dos textos próprios ainda é decisão dele. O texto abaixo é o de antes.
 - Conexões e receptores vêm de Hansen 2022, com licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br): dar crédito, não usar para fins comerciais e, em material adaptado, manter a mesma licença.
 - Proposta: publicar só resultados da simulação, com crédito, sem o mapa A4B2. **Mudou em 30/12/2026:** o cérebro mostra as cinco conexões mais fortes de cada região, tiradas do mapa de Hansen 2022. Antes de publicar, é preciso confirmar que a página segue a licença. **A confirmar:** se os resultados contam como material adaptado. O repositório ainda não tem licença.
 

@@ -21,6 +21,13 @@ Same sentences in Python and JavaScript give the same results (32 questions, 12 
 ## Not tested
 The real Groq through the worker, Cloudflare itself (`wrangler` was not installed here), and the quality of real answers with these rules. Someone who is not a browser can fake the origin: the daily limit then protects the account, but could use up the day.
 
+## Your answers 020 and 021 applied (same day)
+- The connection map is "average" and "estimated by MRI of 326 young adults", no longer "real" or "measured in people". The size of the oscillation is called a unit of the model, not of an EEG. The Method page says that the thalamus, hippocampus and amygdala are left out.
+- Noradrenaline and nicotine warnings changed in the scenario files, so the local page and the assistant say the same.
+- **Down syndrome (your point 6):** the verdicts come from `eeg_check`, and the direction has a source in the notebook: Hamburg 2021 (10.1186/s11689-021-09392-z), abstract only, 25 against 25 adults. How each EEG source was read is now visible next to every verdict.
+- **Names:** `Cing` became "middle and posterior part". `Post` stays "posterior part": two of the eleven regions (16 and 67) lie low, near the occipito-temporal side, so "posterior parietal" would be wrong for them. `Med` stays, because the network name already comes before it.
+- **License:** the JSON files of the site are declared CC BY-NC-SA 4.0 in `data-license.txt`, with credit and a note of what was modified. The license of our own code and texts is still a decision of Vinicios.
+
 ## Requests for the chat Claude
 1. Review the texts of the page (`askprivacy`, `asklead`, `byai` in `text.js`) and the 20 suggested questions in `ask.js`: does our material answer each one?
 2. Is it right to keep every question about a relative's health away from the AI, as done here? It also stops harmless ones.
