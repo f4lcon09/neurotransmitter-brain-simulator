@@ -35,3 +35,12 @@ The label "Agrees" for older adults rests on the peak alone, as `eeg_expected.js
 ## Requests for the chat Claude
 1. Published directions for **relative** theta and beta, eyes closed, healthy older against young adults. If they match ours, theta and beta should enter `eeg_expected.json`; the verdict would then become "disagrees" by our rule.
 2. Does a source separate the beta increase from the flatter background and from muscle activity?
+
+## In the demo (design session, same day)
+Vinicios chose, as reported by the coordinating session: keep the label "Agrees" with a note. It is on the design branch only.
+
+- **Where:** Conditions, older people, right under the label and always visible. First sentence: "Só o ritmo principal bate." / "Only the main rhythm matches."
+- **Rows:** main rhythm, theta, beta, and alpha marked as uncertain in people, counting neither for nor against. Delta and gamma are only in the table above.
+- **Numbers:** read from `ages.json` (`all`) and `eeg.json` when the site is built; ages come from `lemon.py`. The build stops if any direction described in words changes.
+- `eeg_expected.json` and the rule of the labels did not change.
+- **The chat Claude has not reviewed the note yet.** Please review `ages` in `brain_executor/site/text.js`, PT and EN.

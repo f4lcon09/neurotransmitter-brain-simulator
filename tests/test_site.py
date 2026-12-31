@@ -62,12 +62,31 @@ class TestPeople(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.read(other)
 
+    def test_the_note_about_older_adults_stops_when_a_direction_changes(self):
+        row = lambda young, older, low, high: {"young": young, "older": older, "n": [137, 65], "change": older - young, "low": low, "high": high}
+        group = {"alpha_peak_hz": row(10.25, 9.5, -.88, 0), "theta_pct": row(15, 12, -5, -.7), "beta_pct": row(14, 25, 6, 14), "alpha_pct": row(48, 43, -16, 2)}
+        rest, older = {"peak_hz": 9, "theta_pct": 2, "beta_pct": 4, "alpha_pct": 95}, {"peak_hz": 8.2, "theta_pct": 26, "beta_pct": 3, "alpha_pct": 71}
+
+        def read(group, older):
+            with tempfile.TemporaryDirectory() as folder:
+                (Path(folder) / s.AGES_FILE).write_text(json.dumps({"all": group}), encoding="utf-8")
+                return s.ages_data(Path(folder), rest, older)
+
+        ages = read(group, older)
+        self.assertEqual((ages["n"], ages["young"], ages["older"]), ([137, 65], [20, 35], [55, 80]))
+        self.assertEqual(ages["rows"][1], ["theta_pct", [15, 12], [2, 26]])
+        for changed, model in ((group | {"alpha_pct": row(48, 40, -16, -1)}, older), (group, older | {"theta_pct": 1}), (group, older | {"beta_pct": 9})):
+            with self.assertRaises(ValueError):
+                read(changed, model)
+
     def test_the_text_about_people_has_no_typed_numbers_but_the_band_limits(self):
         text = (s.SOURCE / "text.js").read_text(encoding="utf-8")
         blocks = re.findall(r"people: \{title:.*?\]\},", text, re.S)
         self.assertEqual(len(blocks), 2)
         for block in blocks:
             self.assertEqual(re.findall(r"\b\d+", block), ["1", "45"])
+        notes = re.findall(r"ages: \{said:.*?\]\},", text, re.S)
+        self.assertEqual([re.findall(r"\b\d+", note) for note in notes], [[], []])
 
 
 if __name__ == "__main__":

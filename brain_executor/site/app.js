@@ -257,6 +257,14 @@ function showPlace(x) {
   $("labcheck").replaceChildren(); $("bandbox").hidden = true; showRegion(); paint();
 }
 
+// Our own measure next to the verdict, which rests on published studies and does not change here.
+function agesNote() {
+  const s = t(), A = D.ages, box = el("div", "", "note ages"), dl = el("dl"), put = x => x.replace(/\{(\w+)\}/g, (_, k) => ({young: A.n[0], older: A.n[1], y1: A.young[0], y2: A.young[1], o1: A.older[0], o2: A.older[1], py: A.peak_n[0], po: A.peak_n[1], size: D.size_percent})[k]);
+  const value = (m, v) => m === "peak_hz" ? num(v, Math.round(v * 100) % 10 ? 2 : 1) + " Hz" : num(v, 0) + "%", pair = (m, [a, b]) => `${value(m, a)} → ${value(m, b)}`;
+  for (const [m, people, model] of A.rows) { const row = el("div"), dd = el("dd"); dd.append(el("span", `${s.ages.people} ${pair(m, people)}`), el("span", `${s.ages.model} ${pair(m, model.map(v => Math.round(v * 10) / 10))}`)); row.append(el("dt", s.ages.rows[m]), dd); dl.append(row) }
+  box.append(el("p", s.ages.said, "strong"), el("p", put(s.ages.who)), dl, ...s.ages.limits.map(x => el("p", put(x), "quiet"))); return box;
+}
+
 function showConditions() {
   const s = t(), listed = D.conditions.flatMap(([, n]) => n), key = n => JSON.stringify(D.scenarios[n].mean);
   $("groups").replaceChildren(...D.conditions.map(([g, names]) => {
@@ -264,6 +272,7 @@ function showConditions() {
     for (const n of names) {
       const card = el("div"), short = title(n).split(", ").slice(1).join(", ") || title(n), d = check(n), more = d.querySelector("details"), twins = listed.filter(x => x !== n && !names.includes(x) && key(x) === key(n));
       card.append(heading("h3", short[0].toUpperCase() + short.slice(1)), d); if (twins.length) card.insertBefore(el("p", fill(s.twin, twins.map(title).join("; ")), "quiet"), null);
+      if (n === D.ages.scenario) d.querySelector(".status").after(agesNote());
       more.append(el("p", D.scenarios[n]["caveat_" + lang]), el("p", `${s.origins} (${s.read[D.scenarios[n].read]})`, "quiet"), links(D.scenarios[n].sources)); grid.append(card);
     } return box }));
 }

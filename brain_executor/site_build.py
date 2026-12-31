@@ -11,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import atlas, cortex, eeg_check, local, sizes, surface
+from . import atlas, cortex, eeg_check, lemon, local, sizes, surface
 from .measures import BANDS
 from .params import load_scenario
 
@@ -29,6 +29,7 @@ WAVE_REGION = 20  # shown until the visitor picks one
 PEOPLE_FILE = "people.json"  # group numbers of `lemon`; no single person is ever read here
 # Counts and the ranking against each person are not in people.json: docs/handoff/027 (measured 2026-12-31).
 PEOPLE = {"men": 28, "women": 12, "p50": 44.04}
+AGES_FILE = "ages.json"  # group numbers of `lemon --ages`, docs/handoff/028
 LINKS = 5  # strongest connections shown per region
 
 
@@ -103,6 +104,23 @@ def people_data(folder, model):
             "bands": {b: [group[b][q] for q in ("p25", "p50", "p75")] for b in BANDS}}
 
 
+def ages_data(folder, rest, older):
+    """Young and older people next to rest and the older-adults scenario: only the main rhythm agrees."""
+    path = folder / AGES_FILE
+    if not path.exists():
+        raise FileNotFoundError(f"{path} missing; run: python -m brain_executor lemon --data FOLDER --ages CSV")
+    group = json.loads(path.read_text(encoding="utf-8"))["all"]
+    pairs = {"peak_hz": "alpha_peak_hz", "theta_pct": "theta_pct", "beta_pct": "beta_pct", "alpha_pct": "alpha_pct"}
+    change = {m: older[m] - rest[m] for m in pairs}
+    # What the page says in words. Another measure or model must not keep the same words.
+    if not (group["alpha_peak_hz"]["change"] < 0 > change["peak_hz"] and group["theta_pct"]["high"] < 0 < change["theta_pct"]
+            and group["beta_pct"]["low"] > 0 > change["beta_pct"] and group["alpha_pct"]["low"] < 0 < group["alpha_pct"]["high"]):
+        raise ValueError(f"{path} or the model changed direction; review the note about older adults in the site (docs/handoff/028)")
+    span = lambda ages: [int(ages[0].split("-")[0]), int(ages[-1].split("-")[1])]
+    return {"scenario": "older-adults", "n": group["theta_pct"]["n"], "peak_n": group["alpha_peak_hz"]["n"], "young": span(lemon.YOUNG), "older": span(lemon.OLDER),
+            "rows": [[m, [group[p]["young"], group[p]["older"]], [rest[m], older[m]]] for m, p in pairs.items()]}
+
+
 def local_data(folder):
     """(summary for the page, {network number: its results}): one mechanism changed in one network."""
     path = folder / local.FILE
@@ -158,7 +176,8 @@ def build(folder):
     by_size, size_files = size_data(folder)
     base = site_data(folder)
     people = people_data(folder, base["scenarios"][BASE]["mean"])
-    data = json.dumps(base | {"local": summary, "sizes": by_size, "people": people}, ensure_ascii=False)
+    ages = ages_data(folder, *(base["scenarios"][n]["mean"] for n in (BASE, "older-adults")))
+    data = json.dumps(base | {"local": summary, "sizes": by_size, "people": people, "ages": ages}, ensure_ascii=False)
     out = folder / "site"
     shutil.copytree(SOURCE, out, dirs_exist_ok=True)
     (out / "data.json").write_text(data, encoding="utf-8")
