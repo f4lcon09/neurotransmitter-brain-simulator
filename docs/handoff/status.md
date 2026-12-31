@@ -159,3 +159,5 @@ Compared PDFs vs notebook (groups 1 and 4 done; 2 and 3 pending). PT-BR notebook
 - 2026-12-31 (chat Claude): EN notebook and guides 04/05 mirrored for audit J. Still pending: handoff-file fixes (023-q2, 019, 004-result), EN guide 06 equivalents, groups-2 Hansen licence check.
 - 2026-12-31 (chat Claude): read Deiber 2023, Sano 2024, Kubota 2025, Hargrove 2017 PDFs added by user; all claims confirmed, labels updated.
 - 2026-12-31 (chat Claude): 032 partly answered: Davis, Le, Oganesian, Merk read in full text; guides 04/05/06 PT+EN corrected (Davis is VT not BPND). Open: 032 item 2 reading of the other listed studies is mostly done in audit J; item 3 (open-license neuroscience source) pending.
+
+- 2026-12-31 09:40 (Claude Code): closed the open point of the 032 batch. In Davis 2025 (accepted manuscript, page 7) the 19-25% compares borderline with an attempt against borderline without (25.42%), depression with (19.69%) and depression without (24.26%); the group by attempt interaction was p = .07. Guide 04 updated in PT and EN. Notebooks untouched.
