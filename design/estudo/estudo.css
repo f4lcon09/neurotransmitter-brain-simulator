@@ -1,0 +1,49 @@
+/* Three directions over the real site. In all of them the signal color belongs only to the signal; what is chosen uses the text color. */
+:root:not([data-look="0"]){--on:var(--ink);--onink:var(--bg);--link:var(--ink)}
+:root:not([data-look="0"]) .parts .brain,:root:not([data-look="0"]) .cover .brain{background:none!important}
+:root:not([data-look="0"]) .btn,:root:not([data-look="0"]) .btn:hover{background:var(--ink);color:var(--bg)}
+:root:not([data-look="0"]) .seg{background:none;gap:2px}:root:not([data-look="0"]) .seg button{color:var(--ink2);padding:6px 11px}
+:root:not([data-look="0"]) .seg button[aria-pressed=true],:root:not([data-look="0"]) .seg button[aria-pressed=true]:hover{background:color-mix(in srgb,var(--ink) 15%,transparent);color:var(--ink);font-weight:600}
+:root:not([data-look="0"]) .syn .rec{fill:var(--ink2)}:root:not([data-look="0"]) .gauge .limit{border-color:var(--new)}
+:root:not([data-look="0"]) .controls{background:none;padding:0;border:0!important}
+
+select{background-color:transparent!important}option,optgroup{background:var(--bg);color:var(--ink)}:root:not([data-look="0"]) summary{line-height:1.35;padding:10px 0}
+
+/* 1. Vidro: the page takes the colors of the brain, and the brain grows past its column. */
+[data-look="1"]{--bg:#070d14;--panel:#0d1722;--well:#0d1722;--ink:#e6f0f6;--ink2:#9fb6c5;--line:#2a4052;--new:#ff9a4a;--old:#7e9db2;--weight:500;--track:-.025em}
+[data-look="1"][data-theme=light]{--font:Bricolage,system-ui,sans-serif;--size:17px;--bg:#e9eef1;--panel:#e9eef1;--well:#dbe3e9;--ink:#12263c;--ink2:#46596c;--line:#a9b8c4;--new:#b8331d;--old:#4c6a86;--weight:500;--track:-.025em}
+[data-look="1"][data-theme=dark] body{background:radial-gradient(75vmax 60vmax at 72% 34%,#0f2030,#070d14 70%) fixed #070d14}
+[data-look="1"][data-theme=light] body{background:radial-gradient(75vmax 60vmax at 72% 34%,#f3f5f5,#e9eef1 70%) fixed #e9eef1}
+[data-look="1"][data-theme=light] header{border:0}
+
+/* 2. Palco: the brain is the page; words and controls sit around it. */
+[data-look="2"]{--bg:#05080d;--panel:#0b1119;--well:#0b1119;--ink:#f1f4f6;--ink2:#a3b1bc;--line:#2b3742;--new:#ff9a4a;--old:#8296a5;--weight:400;--track:-.035em;--h1:clamp(2.1rem,1.2rem + 3.6vw,4rem)}
+[data-look="2"][data-theme=light]{--font:Bricolage,system-ui,sans-serif;--size:17px;--bg:#dfe5e9;--panel:#dfe5e9;--well:#d0d9df;--ink:#0f1b2a;--ink2:#3f4f5f;--line:#9aabb8;--new:#ab2d18;--old:#4c6a86;--weight:400;--track:-.035em;--h1:clamp(2.1rem,1.2rem + 3.6vw,4rem)}
+[data-look="2"][data-theme=light] header{border:0}
+
+/* 3. Gravura: the same scientific atlas by night and by day. */
+[data-look="3"]{--font:Newsreader,Georgia,serif;--size:19px;--bg:#0c1522;--panel:#0c1522;--well:#152233;--ink:#ece5d6;--ink2:#b0b4b4;--line:#46525f;--new:#ff9a4a;--old:#8fa3b3;--weight:500;--track:0;--h1:clamp(2.1rem,1.4rem + 2.5vw,3.1rem);--btn:4px;--card:0}
+[data-look="3"][data-theme=light]{--bg:#eae4d6;--panel:#eae4d6;--well:#dcd4c2;--ink:#1a2538;--ink2:#4c5361;--line:#aca28c;--new:#ab2d18;--old:#4c6580;--btn:4px}
+[data-look="3"] header{border-bottom:1.5px solid var(--line)}[data-look="3"] .btn{background:none!important;color:var(--ink)!important;border:1.5px solid var(--ink)}
+[data-look="3"] h1{font-style:italic}
+
+@media(min-width:861px){
+[data-look="1"] main{max-width:1360px}[data-look="1"] .cover{grid-template-columns:minmax(0,5fr) minmax(0,9fr)}[data-look="1"] .cover .brain{width:118%!important;margin:-4% 0 0 -4%}[data-look="1"] .cover figcaption{padding-left:4%}[data-look="1"] .names{display:none}
+[data-look="1"] .bench{grid-template:"c n f" auto "c n s" auto "c n r" 1fr/270px minmax(0,1fr) 220px!important;gap:10px 34px!important}[data-look="1"] #mechanisms{flex-direction:column;gap:12px}[data-look="1"] .mech{display:block}[data-look="1"] .mech b{display:block}[data-look="1"] .mech .seg{margin-left:-11px}[data-look="1"] .bench .now .brain{max-width:none!important}
+[data-look="1"] .facts{display:block!important;border:0!important}[data-look="1"] .facts>div{margin:.4rem 0 1.1rem!important}[data-look="1"] .facts dd:nth-of-type(1){font-size:2.7rem!important}[data-look="1"] .said{border:0!important}[data-look="1"] .now figcaption{text-align:center;font-size:1rem!important}
+
+[data-look="2"] main{max-width:1440px;padding-top:0}[data-look="2"] header{position:relative;z-index:3}
+[data-look="2"] .cover{display:flex;flex-direction:column;align-items:stretch;gap:0;position:relative;min-height:0}[data-look="2"] .cover figure{order:-1}[data-look="2"] .cover .brain{width:100%!important;height:min(66vh,760px);aspect-ratio:auto;margin-top:-30px}[data-look="2"] .names{display:none}
+[data-look="2"] .cover .words{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 40px;margin-top:6px}[data-look="2"] .cover .words h1{max-width:17em;font-size:clamp(2.1rem,1.2rem + 2.4vw,3.2rem)}[data-look="2"] .cover .words .lead{grid-row:2;margin:.5rem 0 0}[data-look="2"] .cover .words .go{grid-row:1/3;grid-column:2;margin:0;flex-direction:column;align-items:stretch;text-align:center}
+[data-look="2"] .cover figcaption{position:absolute;right:0;top:26px;z-index:2;max-width:230px;flex-direction:column;align-items:flex-end;gap:2px;margin:0}[data-look="2"] #coverpick{text-align:right;flex-basis:auto}[data-look="2"] .cover .tools{flex-direction:column;align-items:flex-end;gap:0;margin:0}
+[data-look="2"] .cover{padding-bottom:10px}[data-look="2"] #laboratorio>h1{text-align:center;font-size:2.1rem;margin:.6rem 0}
+[data-look="2"] .bench{grid-template:"c c c" auto "f n s" auto "f n r" 1fr/200px minmax(0,1fr) 200px!important;gap:6px 0!important}[data-look="2"] #mechanisms{justify-content:center}[data-look="2"] #more{text-align:center}[data-look="2"] #others{justify-content:center}[data-look="2"] .bench .now .brain{max-width:none!important;height:62vh;aspect-ratio:auto}[data-look="2"] .now figcaption{text-align:center;font-size:1.1rem!important}
+[data-look="2"] .facts{display:block!important;border:0!important}[data-look="2"] .facts dd:nth-of-type(1){font-size:3.2rem!important}[data-look="2"] .said{border:0!important}
+
+[data-look="3"] .bench{grid-template:"c c" auto "r n" auto "f s" auto/1fr 1fr!important;gap:18px 56px!important}[data-look="3"] .controls{border-bottom:1.5px solid var(--line)!important;padding:4px 0 6px}[data-look="3"] .bench .brain{max-width:470px!important;margin:0 auto}[data-look="3"] .bench figcaption{font-size:1.25rem!important;text-align:left!important}
+[data-look="3"] .facts{display:flex;gap:40px;border-top:1.5px solid var(--line)}[data-look="3"] .facts>div{margin:.6rem 0}[data-look="3"] .facts dd:nth-of-type(1){font-size:1.9rem}[data-look="3"] .said{border-top:1.5px solid var(--line);padding-top:.5rem;align-self:stretch}[data-look="3"] .cover .brain{width:100%!important}
+}
+[data-look="3"] .seg button[aria-pressed=true]{background:none!important;text-decoration:underline!important;text-decoration-color:var(--ink)!important;text-decoration-thickness:2px!important}
+
+/* bar of the study, not part of the site */
+#looks{position:sticky;bottom:0;z-index:9;display:flex;flex-wrap:wrap;gap:4px 8px;justify-content:center;align-items:center;padding:8px;background:#1d1f22;color:#f0f0ee;font:15px system-ui,sans-serif}#looks button{min-height:44px;border-radius:8px;padding:6px 14px;text-decoration:none!important;color:inherit}#looks button[aria-pressed=true]{background:#f0f0ee;color:#1d1f22}#looks i{width:1px;height:26px;background:#5b5e63}
