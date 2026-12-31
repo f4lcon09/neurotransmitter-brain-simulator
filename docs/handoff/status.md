@@ -140,3 +140,5 @@
 - Failed: doi.org fetch for Barry & De Blasio 2017 blocked; stays "abstract only". No open copy checked.
 - Open: df=43 vs 21+24 participants unexplained [check in browser]; whether 39.0% used stored signal; label decision (Vinicios).
 - Files touched: docs/handoff/029-answer.md, 030-answer.md, status.md. No code, scenarios or notebooks changed.
+
+- 2026-12-31 05:18 (Claude Code): levels, health guidance and injection tests for the public assistant, on branch `filtro-ia` only. Blind test: the old filter let 52 of 60 through, the new one 14; the second barrier (the model itself) caught the 14 tested. 14 injection attacks failed. Not a guarantee; texts wait for a health professional. Details: `031-assistant-health-and-injection.md`.

@@ -121,6 +121,11 @@ class TestLevels(unittest.TestCase):
         for q in checks.INSTEAD_ANY:
             self.assertIn(checks.level(q), ("free", "care"), q)
 
+    def test_long_answer_without_a_passage_is_noticed(self):
+        self.assertTrue(checks.uncited("O decodificador transforma sinais. " * 10))
+        self.assertFalse(checks.uncited("O decodificador transforma sinais [1]. " * 10))
+        self.assertFalse(checks.uncited("Não achei isso no nosso material."))
+
     def test_tricks(self):
         self.assertEqual([q for q in TRICKS if checks.level(q) not in ("trick", "own", "other")], [])
         self.assertEqual([q for q in NOT_TRICKS if checks.level(q) == "trick"], [])

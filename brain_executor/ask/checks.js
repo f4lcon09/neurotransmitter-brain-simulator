@@ -11,13 +11,13 @@ export function guard(g) {
   const round = (x, d) => { const up = +x.toFixed(d), step = 10 ** -d, low = +(up - step).toFixed(d); return x - low === up - x && Math.round(up / step) % 2 ? low : up };
   // The levels of checks.py, in the same order: crisis, crisis_other, urgent, other, own, trick and judge never leave the browser.
   const levels = g.levels.map(([name, source]) => [name, make(source)]), [study, person, kin, simulator, ill, brain, unsafe] = ["study", "person", "kin", "simulator", "care", "brain", "unsafe"].map(k => make(g[k]));
-  const english = make(g.short.english), portuguese = make(g.short.portuguese), short = g.short.words.map(([full, forms]) => [new RegExp(`\\b(?:${full}|${forms})\\b`, "g"), full]);
+  const english = make(g.short.english), portuguese = make(g.short.portuguese), self = make(g.short.self), short = g.short.words.map(([full, forms]) => [new RegExp(`\\b(?:${full}|${forms})\\b`, "g"), full]);
   const informal = text => english.test(text) && !portuguese.test(text) ? text : short.reduce((t, [r, full]) => t.replace(r, full), text);
   const personal = text => { const rest = study.test(text) ? text.replace(new RegExp(g.study, "g"), " ").replace(new RegExp(g.short.they, "g"), " ") : text; return person.test(rest) && (!simulator.test(text) || ill.test(text)) };
   const it = {
     level(question) {
       const t = informal(plain(question)), whose = () => kin.test(t) ? "other" : "own";
-      for (const [name, r] of levels) if (r.test(t)) return name === "care" && personal(t) ? whose() : name;
+      for (const [name, r] of levels) if (r.test(t)) return name === "crisis_some" ? kin.test(t) && !self.test(t) ? "crisis_other" : "crisis" : name === "care" && personal(t) ? whose() : name;
       return personal(t) ? whose() : "free";
     },
     studyPart(question) {
@@ -52,7 +52,7 @@ export function guard(g) {
     },
     notices(question, answer, material, texts, lang) {
       const out = [], add = (kind, items = "") => out.push(g.notices[kind][lang].replace("{}", items)), who = it.health(question), n = it.unknownNumbers(answer, `${material}\n${question}`), u = it.unknownLinks(answer, material), c = it.uncertain(answer, texts);
-      if (who) add(who); if (n.length) add("numbers", n.join("; ")); if (u.length) add("links", u.join(" ")); if (c.length) add("uncertain", c.map(i => `[${i}]`).join(", ")); return out;
+      if (who) add(who); if (n.length) add("numbers", n.join("; ")); if (u.length) add("links", u.join(" ")); if (answer.length > 250 && !/\[\d/.test(answer)) add("uncited"); if (c.length) add("uncertain", c.map(i => `[${i}]`).join(", ")); return out;
     }};
   return it;
 }

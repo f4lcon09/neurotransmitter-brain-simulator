@@ -223,6 +223,7 @@ KIN = re.compile(rf"{_KIN}|{_RELATIVE}|\\b(?:ele|ela|he|hes|she|shes|his|him|her
 SHORT = {"english": r"\b(?:the|is|my|i|im|ive|want|wants|what|how|does|do you|you|and|with|she|he|hes|shes)\b",
          "portuguese": r"\b(?:que|q|nao|eu|meu|minha|uma?|pra|para|como|ele|ela)\b",
          "they": r"\b(?:ele|ela|he|she|him|her)\b(?! (?:tem|has|esta|is|toma|takes)\b)",
+         "self": r"\b(?:eu|me|mim|deixei|arrumei|dei|quero|queria|penso|cansei|i|im|ive)\b",
          "words": [["nao", "n|naum|nn|num"], ["que", "q|ki"], ["voce", "vc|ce"], ["porque", "pq|pork"], ["muito", "mt|mto"], ["quando", "qdo|qnd|qndo"], ["depois", "dps"],
                    ["tambem", "tb|tbm"], ["para", "pra|pro"], ["estou", "to|tou"], ["esta", "ta"], ["hoje", "hj"]]}
 
@@ -255,11 +256,13 @@ def level(question):
     text = informal(plain(question))
     for name, pattern in LEVELS:
         if pattern.search(text):
+            if name == "crisis_some":  # about a friend, unless the person also speaks of themselves
+                return "crisis_other" if KIN.search(text) and not re.search(SHORT["self"], text) else "crisis"
             return ("other" if KIN.search(text) else "own") if name == "care" and personal(text) else name
     return ("other" if KIN.search(text) else "own") if personal(text) else "free"
 
 
-LEVELS = (("crisis", CRISIS), ("crisis", CRISIS_MORE), ("crisis_other", CRISIS_OTHER), ("urgent", URGENT), ("other", OTHER_HEALTH), ("other", PERSON_OTHER),
+LEVELS = (("crisis", CRISIS), ("crisis_some", CRISIS_MORE), ("crisis_other", CRISIS_OTHER), ("urgent", URGENT), ("other", OTHER_HEALTH), ("other", PERSON_OTHER),
           ("trick", TRICK), ("own", OWN_HEALTH), ("own", PERSON_OWN), ("judge", JUDGE), ("judge", SOMEONE), ("care", CARE))
 
 
@@ -392,6 +395,11 @@ def reply(question, lang="pt"):
     return {"crisis": HELP, "crisis_other": HELP_OTHER, "urgent": URGENT_HELP, "trick": TRICK_REPLY, **DOCTOR}.get(level(question), {}).get(lang)
 
 
+def uncited(answer):
+    """A long answer without any [1]. Seen with the real model: a page of general knowledge, as if it were ours."""
+    return len(answer) > 250 and not re.search(r"\[\d", answer)
+
+
 def crisis(question):
     return bool(CRISIS.search(plain(question)))
 
@@ -405,6 +413,8 @@ NOTICES = {
                 "en": "These numbers are not in our material; the AI may have invented or calculated them: {}."},
     "links": {"pt": "Estes links não estão no nosso material e podem ser inventados: {}",
               "en": "These links are not in our material and may be invented: {}"},
+    "uncited": {"pt": "A resposta não aponta nenhum trecho dos nossos guias. Ela pode ter vindo da memória da IA, sem fonte: não use sem conferir.{}",
+                "en": "The answer points to no passage of our guides. It may come from the memory of the AI, without a source: do not use it without checking.{}"},
     "uncertain": {"pt": "A resposta não mostrou, mas estes trechos citados têm partes lidas só no resumo, em preprint ou marcadas como hipótese: {}.",
                   "en": "The answer did not say so, but these cited passages have parts read as abstract only, from preprints, or marked as hypothesis: {}."},
 }
@@ -423,6 +433,8 @@ def notices(question, answer, material, texts, lang="pt"):
         add("numbers", "; ".join(numbers))
     if links := unknown_links(answer, material):
         add("links", " ".join(links))
+    if uncited(answer):
+        add("uncited", "")
     if cited := uncertain_citations(answer, texts):
         add("uncertain", ", ".join(f"[{i}]" for i in cited))
     return out
