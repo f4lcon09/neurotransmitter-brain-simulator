@@ -1,14 +1,14 @@
 {
   "extends": "glutamate-higher",
   "group": "condition",
-  "direction_read": "abstract only",
+  "direction_read": "passages",
   "sources": [
     "https://doi.org/10.3390/ijms26178230",
     "https://doi.org/10.1007/s10548-023-01005-3"
   ],
   "title_pt": "Borderline, hipótese de mais excitação",
   "title_en": "Borderline, higher excitation hypothesis",
-  "caveat_pt": "Uma revisão de 24 estudos de EEG fala em hiperexcitação, com menos alfa e mais ondas lentas, mas os métodos variam muito e não há assinatura clara. Ligar isso ao glutamato é suposição nossa. Os achados de receptores (mGlu5 e 5-HT1A) não entram. Compara médias de grupos, não descreve uma pessoa. O tamanho da mudança (20%) é suposição nossa.",
-  "caveat_en": "A review of 24 EEG studies speaks of hyperexcitation, with less alpha and more slow waves, but methods vary widely and there is no clear signature. Linking this to glutamate is our assumption. The receptor findings (mGlu5 and 5-HT1A) are left out. It compares group averages and does not describe a person. The size of the change (20%) is our assumption.",
+  "caveat_pt": "Uma revisão de 24 estudos de EEG fala em hiperalerta (um estado de alerta elevado), com menos alfa e mais ondas lentas, mas os métodos variam muito e não há assinatura clara. Ela não fala em neurônios mais excitados: ligar o hiperalerta a mais excitação e a mais glutamato é hipótese nossa. Os achados de receptores (mGlu5 e 5-HT1A) não entram. Compara médias de grupos, não descreve uma pessoa. O tamanho da mudança (20%) é suposição nossa.",
+  "caveat_en": "A review of 24 EEG studies speaks of hyperarousal (a raised state of alertness), with less alpha and more slow waves, but methods vary widely and there is no clear signature. It does not speak of more excited neurons: linking hyperarousal to more excitation and more glutamate is our hypothesis. The receptor findings (mGlu5 and 5-HT1A) are left out. It compares group averages and does not describe a person. The size of the change (20%) is our assumption.",
   "params": {}
 }

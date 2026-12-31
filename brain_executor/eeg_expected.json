@@ -4,14 +4,17 @@
       "older-adults"
     ],
     "checks": {
-      "peak_hz": "lower"
+      "peak_hz": "lower",
+      "theta_pct": "lower",
+      "beta_pct": "higher"
     },
     "read": "passages",
     "sources": [
-      "https://doi.org/10.1101/2021.08.31.458328"
+      "https://doi.org/10.1101/2021.08.31.458328",
+      "https://doi.org/10.3389/fnagi.2021.704362"
     ],
-    "note_pt": "A potência alfa fica fora: no estudo, a diferença some depois de uma correção do sinal de fundo.",
-    "note_en": "Alpha power is left out: in the study, the difference disappears after correcting for the background signal."
+    "note_pt": "Teta e beta vêm de um estudo com 21 jovens e 24 idosos, sem correção por fazer vários testes; a teta é o apoio mais fraco. A potência alfa fica fora: no estudo do ritmo principal, a diferença some depois de uma correção do sinal de fundo.",
+    "note_en": "Theta and beta come from one study of 21 young and 24 older people, with no correction for running several tests; theta is the weaker support. Alpha power is left out: in the study of the main rhythm, the difference disappears after correcting for the background signal."
   },
   {
     "scenarios": [

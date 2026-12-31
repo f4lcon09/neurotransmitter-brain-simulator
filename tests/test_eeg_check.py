@@ -29,6 +29,7 @@ class TestEegCheck(unittest.TestCase):
         self.assertEqual(status("autism-gaba-lower", alpha_pct=-3), "partly")
         self.assertEqual(status("autism-gaba-lower", alpha_pct=3, gamma_pct=-2), "disagrees")
         self.assertEqual(status("nicotine-2023", peak_hz=-1, theta_pct=2, beta_pct=2), "disagrees")  # more against than in favor
+        self.assertEqual(status("older-adults", peak_hz=-1, theta_pct=24), "disagrees")  # what the model does; the page says so
         self.assertEqual(status("bipolar-glutamate-higher", delta_pct=5), "unclear")
         self.assertIsNone(e.verdict("gaba-lower", REST, REST))
 
@@ -41,14 +42,14 @@ class TestEegCheck(unittest.TestCase):
     def test_words_carry_the_numbers(self):
         v = e.verdict("older-adults", moved(peak_hz=-1), REST)
         self.assertIn("de 10,1 Hz para 9,1 Hz (na mesma direção)", e.describe("older-adults", v))
-        self.assertIn("Isso não valida o cenário", e.describe("older-adults", v))
+        self.assertIn("Isso não valida o cenário", e.describe("older-adults", e.verdict("older-adults", moved(peak_hz=-1, theta_pct=-2, beta_pct=2), REST)))
         self.assertIn("from 10.1 Hz to 9.1 Hz (same direction)", e.describe("older-adults", v, "en"))
 
     def test_saved_verdicts_reach_the_assistant_and_expire(self):
         with tempfile.TemporaryDirectory() as folder:
             self.assertEqual(e.saved(folder), {})
             runs = lambda r: [{m: r[m][i] for m in r} for i in range(3)]
-            data = e.record({e.BASE: runs(REST), "older-adults": runs(moved(peak_hz=-1)), "gaba-lower": runs(REST)}, 3, 60)
+            data = e.record({e.BASE: runs(REST), "older-adults": runs(moved(peak_hz=-1, theta_pct=-2, beta_pct=2)), "gaba-lower": runs(REST)}, 3, 60)
             path = Path(folder) / e.FILE
             path.write_text(json.dumps(data), encoding="utf-8")
             self.assertEqual({n: v["status"] for n, v in e.saved(folder).items()}, {"older-adults": "agrees"})
