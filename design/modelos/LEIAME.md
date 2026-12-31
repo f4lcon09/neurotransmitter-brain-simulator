@@ -9,3 +9,12 @@ Rodada visual pedida por Vinicios depois de não gostar da superfície sólida: 
 **O que é dado:** o ritmo, a força e a fase de cada região (simulação) e quais regiões se ligam (mapa medido, Hansen 2022). **O que é desenho:** a forma, a curva das linhas, o sentido e a velocidade da luz.
 
 **Ver:** gere o site (`python -m brain_executor site`), copie esta pasta para `output/modelos` e abra `/modelos/` num servidor apontado para `output`. Usa `brain.js`, `data.json` e `brain.bin.gz` do site.
+
+## Escolha: vidro, mais rápido e interativo (`vidro.html`)
+
+Vinicios gostou do vidro e do movimento dos fios, e pediu "algo mais rapido e interativo com o mouse e cliques".
+
+- **Mais rápido:** o tempo passa 12 vezes mais devagar que o real, e não 30.
+- **Mouse:** a região apontada acende com as 5 ligações mais fortes dela; arrastar gira, a roda aproxima.
+- **Clique:** um impulso branco se espalha pelas ligações mais fortes, até 4 passos, perdendo força. Até 4 cliques ao mesmo tempo.
+- **Laranja é simulação; branco não é.** O clique só percorre o mapa medido (Hansen 2022). O mapa não diz o sentido das ligações. Velocidade, perda de força e número de passos são escolhas de desenho.
