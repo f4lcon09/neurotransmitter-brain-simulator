@@ -145,3 +145,6 @@
 - Done: 63 open-access PDFs downloaded to the user's disk (D:\Claudinho\PDFs_fontes); Deco 2018 read in full text (Eq. 12: g' = 1 + sE x 5-HT2A density, E-pool slope only; sE ~ 0.2); Jabès 2021 read from PDF text (see 030-answer addendum).
 - Failed/open: 46 PDFs refused by publisher sites (retry agents running), 21 have no open copy; Gendra 2024 thesis PDF sits behind the UPF repository's bot-check and was not fetched; Barry & De Blasio 2017 still abstract only.
 - Files touched: docs/handoff/030-answer.md, status.md. No code changed.
+
+## 2026-12-31 (chat Claude): audit J
+Compared PDFs vs notebook (groups 1 and 4 done; 2 and 3 pending). PT-BR notebook and guides 04/06 corrected; see docs/handoff/audits/audit-J-pdf-vs-notebook.md. EN mirror pending. Downloads: 68 PDFs on D:, rest need user browser.
