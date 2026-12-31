@@ -20,3 +20,6 @@ Method: sub-agents ran pdftotext on the open-access PDFs and compared each claim
 - handoff/019: Vakalopoulos is a Hypothesis and Theory article.
 - Coronel-Oliveros nicotine: disk PDF is the April 2022 preprint (map helped in task); the "no improvement" claim (v4) is unverified here.
 - Groups 2 and 3 still pending; EN notebook mirror pending.
+
+## New PDFs added by the user at 09:30 (read in full text, all claims CONFIRMED)
+Deiber 2023 (16 BPD, 15 female; single-channel results uncorrected and exploratory; microstate effects FDR-corrected), Sano 2024 (r = -0.546, P = 0.007; Bonferroni for 3 ROIs), Kubota 2025 (Bonferroni for 3 VOIs; no Glu or GABA effect), Hargrove 2017 (SHAP p = 0.041, clothespin p = 0.024). Labels upgraded to full text.
