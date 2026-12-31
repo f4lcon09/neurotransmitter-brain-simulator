@@ -41,7 +41,7 @@ class TestAssistant(unittest.TestCase):
             self.assertEqual({f[:2] for f, *_ in a.passages(lang)}, {"04", "05", "07"})
             self.assertNotIn("openstax", " ".join(a.build_messages("O que é um neurônio, a sinapse e a dopamina?", lang)[1]["content"].lower().split()))
         with mock.patch.dict(os.environ, KEY), mock.patch("brain_executor.assistant.OPENER.open") as sent:
-            for q, chapter in (("O que é uma sinapse?", 2), ("O que é ocitocina?", 5), ("Para que serve a mielina?", None), ("xyzabc", None)):
+            for q, chapter in (("O que é uma sinapse?", 2), ("O que é ocitocina?", 5), ("Para que serve a mielina?", "mielina"), ("xyzabc", None)):
                 answer = a.ask(q)
                 self.assertTrue(answer["guide"], q)  # the page keeps it out of what is sent later
                 self.assertEqual(answer.get("chapter"), chapter, q)

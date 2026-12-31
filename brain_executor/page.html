@@ -55,7 +55,7 @@ $("form").onsubmit=async e=>{e.preventDefault();const t=T[lang],q=$("q").value.t
 const a=el("article","");a.append(el("strong",q));
 const talk=history;
 try{const d=await post("/ask",{question:q,lang,history:talk.slice(-3).map(([x,y])=>[x.slice(0,300),y.slice(0,600)]),use_notes:$("use").checked});
-const p=el("p",d.help?"":d.answer,"answer");if(d.help)p.append(...linked(d.answer));a.append(p);if(d.chapter){const c=GUIDE[lang].chapters[d.chapter-1];p.textContent=[c.t,...c.p,...(c.list||[]).map(([x,y])=>"- "+x+": "+y),...(c.after?[c.after]:[]),t.cannot+" "+c.n].join("\n\n").replaceAll("**","");a.append(el("p",d.answer,"src"))}if(helped&&!d.help)a.append(el("p",t.still,"warn"));if(d.help)helped=true;{$("q").value="";if(!d.help&&!d.guide)talk.push([q,d.answer]);$("fresh").hidden=false;
+const p=el("p",d.help?"":d.answer,"answer");if(d.help)p.append(...linked(d.answer));a.append(p);if(d.chapter){const c=GUIDE[lang].chapters[d.chapter-1]||EXTRAS[lang][d.chapter];p.textContent=[c.t,...c.p,...(c.list||[]).map(([x,y])=>"- "+x+": "+y),...(c.after?[c.after]:[]),...(c.n?[t.cannot+" "+c.n]:[]),...(c.src?[c.src.join(": ")]:[])].join("\n\n").replaceAll("**","");a.append(el("p",d.answer,"src"))}if(helped&&!d.help)a.append(el("p",t.still,"warn"));if(d.help)helped=true;{$("q").value="";if(!d.help&&!d.guide)talk.push([q,d.answer]);$("fresh").hidden=false;
 d.notices.forEach(c=>a.append(el("p",t.note+" "+c,"warn")));
 if(d.sources.length){a.append(el("div",t.src,"src"));const u=el("ul","","src");d.sources.forEach(s=>u.append(el("li",s)));a.append(u)}
 if(d.notes.length)a.append(el("p",t.used+" "+d.notes.join("; "),"src"));

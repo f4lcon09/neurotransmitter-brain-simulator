@@ -48,7 +48,7 @@ Rules:
 - Answer in {language}, in short plain sentences, explaining technical terms once and keeping names such as A4B2 in their standard form. Write plain text, without Markdown."""
 
 
-FROM_GUIDE = {"pt": "Isto é explicado no capítulo {} do guia simples da demo, sem IA.", "en": "Chapter {} of the simple guide of the demo explains this, without AI."}
+FROM_GUIDE = {"pt": "Explicação pronta do guia simples da demo, sem IA.", "en": "Ready explanation from the simple guide of the demo, without AI."}
 NOTHING = {"pt": "Não achei nada sobre isso nos guias que a IA pode ler: 4 (condições), 5 (interfaces cérebro-computador) e 7 (o modelo). O básico está nos guias 1 a 3, na pasta pt-BR. A IA não lê esses porque eles usam livros da OpenStax, que não permite esse uso sem autorização.",
            "en": "I found nothing about this in the guides the AI may read: 4 (conditions), 5 (brain-computer interfaces) and 7 (the model). The basics are in guides 1 to 3, in the en folder. The AI does not read them because they use OpenStax books, and OpenStax does not allow that use without permission."}
 
@@ -254,7 +254,7 @@ def ask(question, lang="pt", history=(), notes=()):
     previous = history[-1][0] if history else ""
     chapter = checks.basic(question)
     if chapter:  # explained in the simple guide: no AI. The page keeps `guide` replies out of what is sent later
-        return {"answer": FROM_GUIDE[lang].format(chapter), "notices": [], "sources": [], "notes": [], "guide": True, "chapter": chapter}
+        return {"answer": FROM_GUIDE[lang], "notices": [], "sources": [], "notes": [], "guide": True, "chapter": chapter}
     found = search(question, lang, previous=previous)
     used = pick_notes(question, notes, previous)
     if not (found or used or history or named_scenarios(question)):  # nothing to read: the AI would answer from memory

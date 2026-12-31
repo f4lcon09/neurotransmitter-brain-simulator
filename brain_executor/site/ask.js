@@ -22,9 +22,9 @@ function showAsk(chapter) {
 }
 // A chapter of the simple guide, as it is: people may read it, the AI does not get it.
 function explained(chapter) {
-  const s = t(), c = GUIDE[lang].chapters[chapter - 1], box = el("div", "", "reply"), a = el("a", fill(s.openchapter, chapter)), p = el("p"); a.href = `#guia/${chapter}`; p.append(a);
+  const s = t(), extra = EXTRAS[lang][chapter], c = extra || GUIDE[lang].chapters[chapter - 1], box = el("div", "", "reply"), a = el("a", extra ? extra.src[0] : fill(s.openchapter, chapter)), p = el("p", extra ? `${s.sourcesof}: ` : ""); a.href = extra ? extra.src[1] : `#guia/${chapter}`; if (extra) a.rel = "noopener"; p.append(a); if (extra) p.append(". ", s.booklicense, ". ", s.bookchanged);
   box.append(...c.p.map(x => rich("p", x))); if (c.list) { const ul = el("ul"); for (const [name, text] of c.list) ul.append(el("li", `${name}: ${text}`)); box.append(ul) } if (c.after) box.append(rich("p", c.after));
-  return [el("h2", c.t), box, rich("p", `**${s.cannot}:** ${c.n}`), p];
+  return [el("h2", c.t), box, ...c.n ? [rich("p", `**${s.cannot}:** ${c.n}`)] : [], p];
 }
 // Everything from outside is written as text, never as HTML.
 function answered(out, q, r) {
