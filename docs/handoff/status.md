@@ -91,3 +91,5 @@
 - 2026-12-31 (chat Claude): Hansen LICENSE.md read in full (437 lines): CC BY-NC-SA 4.0 legal code, no added terms found; not diffed against the official text. Correction appended to `021-answer.md`. Code untouched.
 
 - 2026-12-31 (chat Claude): Vinicios approved using Hansen 2022 and the other open-license data openly. Conditions recorded at the end of `021-answer.md` (credit, modification note, derived data under CC BY-NC-SA 4.0, original code/text licensed separately). Code untouched.
+
+- 2026-12-31 (chat Claude): answered 020 in `020-answer.md`: science review of `design/PROPOSTA-DEMO.md` (6 sentences to reword, licence section out of date) and LEMON (PDDL on INDI page, no registration, ~55 MB per preprocessed person, 1-45 Hz band-pass, minimal plan for band shares). Not read: HCP data-use terms, LEMON agreement text. 023 requests still open. Code untouched.
